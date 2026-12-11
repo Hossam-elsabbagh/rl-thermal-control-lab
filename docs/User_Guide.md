@@ -1,0 +1,20 @@
+# Thermal Control Lab user guide
+
+Start with `.\.venv\Scripts\python.exe -m streamlit run app.py` from the project folder and open the URL printed by Streamlit.
+
+1. Choose **Goal challenge** to play to the 15-minute temperature goal, or **24-hour study** to replay the archived research objective. Select Thermostat, PID and optionally PPO. Choose a PPO checkpoint by mode and seed. Its label gives full, incomplete or smoke status.
+2. Choose an ambient profile and a disturbance. Reuse the seed to replay synthetic drivers. In Goal challenge, set the safe band, a goal band within it, and a consecutive hold time. Defaults are 20–24 °C, 21.8–22.2 °C and 15 minutes. The midpoint of the goal band is the control target. In the 24-hour study, enter a minimum below the target and a maximum above it. Zero capacity can disable one mode. At least one mode must be available.
+3. Enable or disable supervision and run the simulation. Every selected controller receives the same case and supervision rule.
+4. Compare completion, tracking error and violations before reviewing electricity use. Use the Temperature, Actuation, Electricity and Safety selector to switch metrics. Open **All metrics** to read the numeric summary.
+   In the goal challenge, **Safety** also shows the reward for each step and continuous time in the goal band. **All metrics** includes whether the controller reached the goal and its time to win.
+5. Hover or tap a chart to inspect the nearest recorded point. With the chart focused, use the arrow keys to move across points and **Home** or **End** to jump. The series chips show or hide each line. Select **Expand** for a larger view. On temperature plots, **Fit data** fits the vertical axis to the visible temperature series. Select **Reset** to show the full range again. Pinch over the plot to zoom around the pointer, then drag the plot to pan. The **+**, **−** and **Reset** buttons and the **+**, **−** and **0** keyboard shortcuts offer the same controls. The interface follows the system's reduced-motion setting.
+6. Download the per-interval CSV. Use **Research results** for the active run's metrics, thermal balance and settings export. That tab also provides archived comparisons, learning curves and BOPTEST accuracy. Simulation, Research results and RL Learning Lab display the same active experiment ID.
+
+The app flags changed plant, load and sensing conditions and cases where optimistic capacity bounds exclude the operating band. The latter shows when even an ideal controller cannot keep within limits for part of the episode.
+
+
+## RL Learning Lab
+
+Choose a concept, episode and decision. The lab loads two short Goal challenge examples and opens the latest experiment by controller, including 24-hour study runs. Use **Play calculation** or **Next step** to reveal the substitution and result. Adjust γ, α or the behavior action where applicable. The equations use recorded temperatures and rewards, with labeled teaching estimates for values and probabilities. **Functions in the project** shows the simulator and controller source.
+
+The saved PPO checkpoint was trained using its original objective. Custom goal bounds and duration are evaluated with the existing policy and frozen normalization. A short hold can complete within a step that began outside the safe band. The winning step still earns +10 total, while the time outside remains in the safety metrics.
