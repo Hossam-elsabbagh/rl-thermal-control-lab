@@ -1,0 +1,103 @@
+"""Render before-and-after comparisons from completed v3 evaluation artifacts."""
+import csv
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "results/v3"
+FINAL = OUT / "final"
+DEST = ROOT / "docs/V3_Final_Results.md"
+
+
+def read_csv(path):
+    with path.open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def table_rows(lock, before, after):
+    groups = lock["groups"]
+    cfg = {
+        "T1": (("goal", "test", "test_final_v3", groups["goal"]["policies"][0]["variant"],
+                "success", "successful", "PID", "Goal success"),),
+        "T2": tuple(("tariff", old, new, groups["randomized"]["policies"][0]["variant"], field,
+                     field, "PID", name)
+                    for old, new in (("test_v2", "randomized_final_v3"), ("test_ood", "ood_final_v3"))
+                    for field, name in (("cost", "Cost"), ("minutes_outside", "Minutes outside"))),
+        "T3": tuple(("tariff", "test", "test_final_v3", lock["nominal_primary_selection"],
+                     "cost", "cost", baseline, "Tariff cost")
+                    for baseline in ("PID", "Oracle MPC")),
+        "T4": tuple(("tariff", "robustness", "robustness_final_v3", groups["stress"]["policies"][0]["variant"],
+                     field, field, "PID", name)
+                    for field, name in (("successful", "Tariff success"), ("cost", "Tariff cost"))),
+    }
+    for target, specs in cfg.items():
+        for task, old, new, policy, old_metric, metric, baseline, label in specs:
+            old_base = "MPC (known plant)" if baseline == "Oracle MPC" else baseline
+            reference = next(row for row in before if
+                             (row["target"], row["split"], row["baseline"], row["metric"]) ==
+                             (target, old, old_base, old_metric))
+            final = next(row for row in after if
+                         (row["task"], row["split"], row["candidate"], row["baseline"], row["metric"]) ==
+                         (task, new, policy, baseline, metric))
+            yield target, label, new, baseline, metric == "successful", reference, final
+
+
+def contrast(row, rate):
+    scale = 100 if rate else 1
+    unit = " pp" if rate else ""
+    delta, low, high = (scale * float(row[key]) for key in ("ppo_minus_baseline", "ci95_lower", "ci95_upper"))
+    return f'{delta:+.2f}{unit} [{low:+.2f}, {high:+.2f}]'
+
+
+def render(lock, status, before, after, verification):
+    lines = [
+        "# V3 final results", "",
+        "Final controllers were locked using validation before replaying the frozen holdouts. The archive and final scenarios "
+        "are distinct. Their before-and-after contrasts describe the two studies and cannot isolate the effect of a code change.",
+        "",
+        "| Target | Metric and final split | Reference | Archived difference [95% CI] | Final difference [95% CI] | Final seed range of differences | Final scenarios | Holm adjusted p |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for target, label, split, baseline, rate, old, new in table_rows(lock, before, after):
+        scale = 100 if rate else 1
+        bounds = [float(new[f"seed_{side}_difference"]) * scale for side in ("min", "max")]
+        lines.append(f'| {target} | {label} on {split} | {baseline} | {contrast(old, rate)} | {contrast(new, rate)} | '
+                     f'{bounds[0]:+.2f} to {bounds[1]:+.2f} | {new["scenarios"]} | {float(new["p_holm"]):.4g} |')
+    lines.extend(("", "Differences are learned policy minus reference. Positive success differences favor the learned policy. "
+                  "Negative cost and comfort-violation differences favor the learned policy. Success differences are in percentage points.",
+                  "", "## Target decisions", ""))
+    for name, item in status.items():
+        lines.append(f'- **{name} {"met" if item["met"] else "not met"}.** See the target evidence.')
+    lines.extend(("", f'The confirmation reached the validation threshold in '
+                      f'{status["T1"]["confirmation_seeds_at_least_90_percent"]} seeds. The final goal test recorded '
+                      f'{status["T1"]["catastrophic_test_failures"]} catastrophic learned-policy episodes.', "",
+                  f'The verification snapshot at {verification["verified_commit"][:7]} contains '
+                  f'{verification["tests"]} local pytest tests. Its GitHub links identify the platform and Docker jobs. '
+                  "Size reduction remains pending review of the retention candidates.", "",
+                  "- [Final per-seed metrics](../results/v3/final/per_seed.csv)",
+                  "- [Final paired comparisons](../results/v3/final/paired_comparisons.csv)",
+                  "- [Target evidence](../results/v3/final/target_status.json)",
+                  "- [Archived paired reference intervals](../results/v3/target_baseline_intervals.csv)",
+                  "- [Build verification](../results/v3/build_verification.json)",
+                  "- [Manual verification checklist](Manual_Verification_Checklist.md)", ""))
+    return "\n".join(lines)
+
+
+def main():
+    status = FINAL / "target_status.json"
+    if not status.exists():
+        raise SystemExit("Final evaluation has no completed target report. The development evidence remains separate.")
+    report = render(read_json(FINAL / "evaluation_lock.json"), read_json(status),
+                    read_csv(OUT / "target_baseline_intervals.csv"), read_csv(FINAL / "paired_comparisons.csv"),
+                    read_json(OUT / "build_verification.json"))
+    DEST.write_text(report, encoding="utf-8", newline="\n")
+    print(f"Wrote {DEST.relative_to(ROOT)}.")
+
+
+if __name__ == "__main__":
+    main()
