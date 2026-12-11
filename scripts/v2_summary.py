@@ -52,6 +52,28 @@ def main():
         flag = "On" if supervised else "Off"
         lines.append(f"| {regime} | {name} | {flag} | {metric(values['success'], True)} | "
                      f"{metric(values['minutes_to_goal'])} | {metric(values['kwh'])} |")
+    goal = OUTPUT / "goal_challenge/episodes.csv"
+    if goal.is_file():
+        cases = read_csv(goal)
+        unsafe = [row for row in cases if row["split"] == "test" and row["controller"] == "PPO"
+                  and row["supervised"] == "False"]
+        stops = sum(row["end_reason"] == "catastrophic" for row in unsafe)
+        lines += ["", f"Without supervision, {stops} of {len(unsafe)} corrected PPO test runs ended "
+                  "catastrophically. Their electricity totals cover only the elapsed episode.",
+                  "The archived policy used a different transition budget and one seed, so the comparison "
+                  "does not isolate the reward change.", ""]
+    diagnostic = OUTPUT / "goal_training_diagnostic.csv"
+    if diagnostic.is_file():
+        selected = [row for row in read_csv(diagnostic) if row["checkpoint_role"] == "best"]
+        lines += ["## Validation checkpoint diagnostics", "",
+                  "| Variant | Seed | Selected steps | Validation wins | Action standard deviation | Value loss |",
+                  "|---|---:|---:|---:|---:|---:|"]
+        for row in selected:
+            lines.append(f"| {row['variant']} | {row['seed']} | {row['steps']} | "
+                         f"{float(row['goal_success_rate']):.1%} | {row['train/std']} | {row['train/value_loss']} |")
+        lines += ["", "The loss and exploration measurements are the nearest recorded values at or before "
+                  "the selected checkpoint. Their association with success is descriptive.",
+                  "The shaping run is a single-seed, 100,000-transition validation pilot.", ""]
     for summary in sorted(OUTPUT.glob("tariff_*/paired_summary.json")):
         payload = json.loads(summary.read_text())
         lines.extend(["", f"## {summary.parent.name.replace('_', ' ').title()}", "",
