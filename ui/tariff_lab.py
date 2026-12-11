@@ -62,7 +62,9 @@ def tariff_lab():
     if launch and selection:
         case = cases[name]
         applied_tariff = replace(tariff, hourly_prices=tuple(prices[p] for p in tariff.hourly_prices))
-        ordinary = baselines(case, params, applied_tariff, gain=1.)
+        tuning = ROOT / "results/v2" / f"tariff_{profile}_24_ppo" / "paired_summary.json"
+        gain = json.loads(tuning.read_text())["feedforward_gain"] if tuning.is_file() else 1.
+        ordinary = baselines(case, params, applied_tariff, gain=gain)
         records, traces = [], []
         with st.spinner("Running the matched tariff comparison…"):
             for controller in selection:

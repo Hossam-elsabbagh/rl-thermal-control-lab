@@ -91,9 +91,10 @@ class ThermalMPC:
             new_cost += self.tariff.smoothness * abs(actions - previous[:, None])
             new_breach = breach[:, None] + outside
             order = np.lexsort((new_cost.ravel(), new_breach.ravel()))
-            keys = np.column_stack((np.round(predicted.ravel()[order] * 10),
-                                    np.round(actions.ravel()[order] * 20)))
-            _, unique = np.unique(keys, axis=0, return_index=True)
+            temperature_bins = np.round(predicted.ravel()[order] * 10).astype(int)
+            action_bins = np.round(actions.ravel()[order] * 20).astype(int) + 20
+            # The 41 action bins form a unique scalar key within each temperature bin.
+            _, unique = np.unique(temperature_bins * 41 + action_bins, return_index=True)
             selected = order[np.sort(unique)[:self.beam_size]]
             first = actions.ravel()[selected] if step == 0 else first[selected // actions.shape[1]]
             temperature, previous = predicted.ravel()[selected], actions.ravel()[selected]
