@@ -108,7 +108,9 @@ def main():
             run("pytest", "-q")
         run("scripts.check_dashboard_v3")
         run("scripts.size_report_v3")
+        run("scripts.thermal_audit_v3")
         run("scripts.final_evaluation_v3")
+        run("scripts.render_final_docs_v3")
         run("pytest", "-q")
 
 

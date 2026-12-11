@@ -88,6 +88,18 @@ def render(lock, status, before, after, verification):
     return "\n".join(lines)
 
 
+def link_documentation():
+    files = ("README.md", "docs/Technical_Report.md", "docs/Mathematical_Background.md",
+             "docs/Experimental_Results.md", "docs/User_Guide.md", "docs/Oral_Defense.md")
+    for name in files:
+        path = ROOT / name
+        link = "docs/V3_Final_Results.md" if name == "README.md" else "V3_Final_Results.md"
+        paragraph = (f"[Locked V3 holdout results]({link}) give the target decisions, paired confidence intervals "
+                     "and seed ranges from the frozen holdouts.")
+        source = path.read_text(encoding="utf-8")
+        if paragraph not in source:
+            path.write_text(source.rstrip() + "\n\n" + paragraph + "\n", encoding="utf-8", newline="\n")
+
 def main():
     status = FINAL / "target_status.json"
     if not status.exists():
@@ -96,6 +108,7 @@ def main():
                     read_csv(OUT / "target_baseline_intervals.csv"), read_csv(FINAL / "paired_comparisons.csv"),
                     read_json(OUT / "build_verification.json"))
     DEST.write_text(report, encoding="utf-8", newline="\n")
+    link_documentation()
     print(f"Wrote {DEST.relative_to(ROOT)}.")
 
 
