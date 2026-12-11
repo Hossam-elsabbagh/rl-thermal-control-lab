@@ -130,6 +130,13 @@ archived smoke run. There are separately resumable stages for goal, cross_plant,
 control, stress and algorithms. Change the full-run flag to the desired stage,
 for example `--stage cross_plant`.
 
+### Residual policy comparison
+
+The full-budget residual trial adds a bounded correction to feed-forward PID.
+An MPC-based residual also passed the execution smoke. Its use of a beam search
+at every environment step would substantially extend the CPU run. It remains
+a smoke test and has no role in the efficacy comparison.
+
 ### Measured exploratory results
 
 Archived PPO's tariff savings persisted under flat pricing. They fell slightly

@@ -20,7 +20,7 @@ from matplotlib import pyplot as plt
 
 FAMILIES = {
     "algorithms": ("frozen_ppo_0", "frozen_ppo_12", "frozen_ppo_24", "frozen_recurrent", "frozen_sac_24"),
-    "control": ("frozen_ppo_24", "frozen_residual_ff", "frozen_residual_mpc", "frozen_bc_mpc"),
+    "control": ("frozen_ppo_24", "frozen_residual_ff", "frozen_bc_mpc"),
     "stress": ("stress_scheduled", "stress_lagrangian", "stress_projection"),
 }
 

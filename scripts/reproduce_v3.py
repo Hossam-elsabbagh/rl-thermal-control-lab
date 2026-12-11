@@ -12,7 +12,7 @@ GOAL = ("goal_normalized", "goal_optimizer", "goal_entropy", "goal_scaled",
         "goal_shaped", "goal_curriculum", "goal_reference")
 CROSS_PLANT = ("randomized_history", "randomized_recurrent", "randomized_identification",
                "randomized_curriculum", "randomized_reference")
-CONTROL = ("frozen_ppo_24", "frozen_residual_ff", "frozen_residual_mpc", "frozen_bc_mpc")
+CONTROL = ("frozen_ppo_24", "frozen_residual_ff", "frozen_bc_mpc")
 STRESS = ("stress_scheduled", "stress_lagrangian", "stress_projection")
 ALGORITHMS = ("frozen_ppo_0", "frozen_ppo_12", "frozen_ppo_24", "frozen_recurrent", "frozen_sac_24")
 
