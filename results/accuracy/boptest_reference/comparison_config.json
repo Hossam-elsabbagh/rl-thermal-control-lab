@@ -1,0 +1,15 @@
+{
+  "boptest_commit": "e25894864610548f3f1b3be517f73efb83752b22",
+  "reference_case": "testcase1 / SimpleRC",
+  "initial_c": 20.0,
+  "capacity_j_per_k": 1000000.0,
+  "conductance_w_per_k": 100,
+  "internal_load_w": 0,
+  "band_c": [
+    20,
+    24
+  ],
+  "input_energy": "Absolute thermal load divided by 0.99. The FMU categorizes its input as gas power.",
+  "reference_step_s": 50,
+  "command_interval_s": 300
+}
