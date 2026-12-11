@@ -1,0 +1,19 @@
+{
+  "transitions": 3456,
+  "scenarios": [
+    "nominal-10042",
+    "nominal-10045",
+    "nominal-10058",
+    "nominal-10069",
+    "nominal-10078",
+    "nominal-10085",
+    "nominal-10095",
+    "nominal-10099",
+    "nominal-10100",
+    "nominal-10107",
+    "nominal-10108",
+    "nominal-10127"
+  ],
+  "teacher": "nominal MPC",
+  "seconds": 22.431907600001068
+}

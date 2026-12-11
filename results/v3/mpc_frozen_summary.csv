@@ -1,0 +1,7 @@
+split,controller,scenarios,cost,successful,minutes_outside,selected_margin_c
+test,nominal_mpc,16,27.66596922755983,1,0.0,0.35
+test,adaptive_mpc,16,27.69346218039262,1,0.0,0.35
+test,oracle_mpc,16,27.701201593296844,1,0.0,0.35
+robustness,nominal_mpc,30,23.466309257159956,0.6666666666666666,24.656067357577612,0.35
+robustness,adaptive_mpc,30,23.49164959099302,0.8,16.646891244403168,0.35
+robustness,oracle_mpc,30,23.52420859142342,0.7,23.691501108509648,0.35
