@@ -6,7 +6,7 @@ from streamlit.testing.v1 import AppTest
 from controllers.ppo_controller import PPOController
 from environment.plant import Plant
 from environment.scenarios import ROOT, generate
-from environment.temperature_env import GoalSettings, TemperatureEnv, goal_hold
+from environment.temperature_env import GoalSettings, RewardWeights, TemperatureEnv, goal_hold
 from scripts.evaluation import simulate
 from scripts.train import load_record, settings
 from ui.rl_lab import examples, lab_payload
@@ -183,3 +183,15 @@ def test_time_penalty_mode_runs_through_the_environment():
     env = TemperatureEnv(goal=GoalSettings(reward_mode="time_penalty"))
     env.reset(options={"scenario": stationary(22.)})
     assert [env.step([0.])[1] for _ in range(3)] == [-.01, -.01, 10.]
+
+
+def test_explicit_task_preserves_archived_observations():
+    scenario = stationary(22.)
+    for explicit, archived in [(TemperatureEnv(task="goal"), TemperatureEnv()),
+                               (TemperatureEnv(task="study"), TemperatureEnv(weights=RewardWeights()))]:
+        obs, _ = explicit.reset(options={"scenario": scenario})
+        old_obs, _ = archived.reset(options={"scenario": scenario})
+        assert obs.tolist() == old_obs.tolist()
+        assert explicit.step([0.])[1:4] == archived.step([0.])[1:4]
+    with pytest.raises(ValueError, match="Unknown"):
+        TemperatureEnv(task="unknown")

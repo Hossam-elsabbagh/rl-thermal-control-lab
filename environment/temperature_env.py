@@ -6,6 +6,7 @@ import numpy as np
 
 from .plant import DECISION_SECONDS, HORIZON, band_interval, deviation, kwh
 from .scenarios import generate
+from .tariff import BASE_FEATURES, FORECAST_WIDTH, TARIFF_OBSERVATION, forecast_table, load_tariff
 
 
 SAFE_BAND = (20.0, 24.0)
@@ -101,15 +102,35 @@ def fallback(plant, measured, valid):
 class TemperatureEnv(gym.Env):
     metadata = {"render_modes": ["ansi"]}
 
-    def __init__(self, scenarios=None, supervise=True, weights=None, render_mode=None, *, goal=DEFAULT_GOAL):
+    def __init__(self, scenarios=None, supervise=True, weights=None, render_mode=None, *, goal=DEFAULT_GOAL, task=None,
+                 tariff=None, forecast_steps=12, observation_spec=None):
         self.scenarios = tuple(scenarios or ())
         self.supervise = supervise
-        self.weights = weights
-        self.goal_task = weights is None
+        # Calls without a task retain the archived weight-based API.
+        self.task = ("goal" if weights is None else "study") if task is None else task
+        if self.task not in ("goal", "study", "tariff"):
+            raise ValueError(f"Unknown temperature task: {self.task}")
+        if self.task == "goal" and weights is not None:
+            raise ValueError("Weighted rewards are only available in study and tariff tasks.")
+        self.weights = None if self.task == "goal" else weights or RewardWeights()
+        self.goal_task = self.task == "goal"
         self.goal = goal
         self.render_mode = render_mode
         self.action_space = gym.spaces.Box(-1., 1., (1,), np.float32)
-        size = 18 if self.goal_task else 17
+        self.tariff = (tariff or load_tariff()) if self.task == "tariff" else None
+        self.forecast_steps = forecast_steps
+        if observation_spec is None:
+            observation_spec = (TARIFF_OBSERVATION if self.tariff else
+                                "legacy_goal" if self.goal_task else "legacy_study")
+        allowed = ("legacy_study", TARIFF_OBSERVATION) if self.tariff else (
+            ("legacy_goal",) if self.goal_task else ("legacy_study",))
+        if observation_spec not in allowed:
+            raise ValueError(f"Unsupported observation spec for {self.task}: {observation_spec}")
+        self.observation_spec = observation_spec
+        if self.tariff and forecast_steps not in (12, 24):
+            raise ValueError("A forecast must contain 12 or 24 decisions.")
+        size = BASE_FEATURES + FORECAST_WIDTH * forecast_steps if observation_spec == TARIFF_OBSERVATION else (
+            18 if self.goal_task else 17)
         self.observation_space = gym.spaces.Box(-1e12, 1e12, (size,), np.float32)
 
     def reset(self, *, seed=None, options=None):
@@ -132,6 +153,8 @@ class TemperatureEnv(gym.Env):
         self.energy = 0.
         self.elapsed = 0.
         self.done = False
+        if self.observation_spec == TARIFF_OBSERVATION:
+            self.forecasts = forecast_table(self.scenario, self.tariff, self.forecast_steps)
         return self.observe(), {"scenario": self.scenario.identifier}
 
     def observe(self):
@@ -147,6 +170,10 @@ class TemperatureEnv(gym.Env):
             self.sensor_valid, p.capacity / 1e6, p.conductance, p.heat_w,
             p.cool_w, p.efficiency / p.cop, p.ramp,
         ]
+        if self.observation_spec == TARIFF_OBSERVATION:
+            features = [(self.last_good - 22.) / 10., self.applied, self.sensor_valid,
+                        sin(angle), cos(angle), self.tariff.price(i) / self.tariff.price_scale]
+            return np.concatenate((np.array(features, dtype=np.float32), self.forecasts[i]))
         if self.goal_task:
             observation.append(self.goal_seconds / self.goal.hold_seconds)
         return np.array(observation, dtype=np.float32)
@@ -187,12 +214,13 @@ class TemperatureEnv(gym.Env):
                 proposed = p.advance(before, ambient, q, load, dt)
                 used = dt
                 catastrophic = not p.cat_low < proposed < p.cat_high
-                if self.goal_task:
+                if self.goal_task or self.tariff:
                     if catastrophic:
                         boundary = p.cat_low if proposed <= p.cat_low else p.cat_high
                         used = dt * (boundary - before) / (proposed - before)
                         proposed = boundary
-                    self.goal_seconds, used, won = goal_hold(before, proposed, used, self.goal_seconds, self.goal)
+                    if self.goal_task:
+                        self.goal_seconds, used, won = goal_hold(before, proposed, used, self.goal_seconds, self.goal)
                     if won:
                         proposed = p.advance(before, ambient, q, load, used)
                     entry, exit = band_interval(before, proposed, p.lower, p.upper, used)
@@ -204,7 +232,7 @@ class TemperatureEnv(gym.Env):
                 duration += used
                 if catastrophic or won:
                     break
-        if not self.goal_task:
+        if self.task == "study":
             duration = (len(samples) - 1) * dt
             outside = sum(deviation(temp, p) > 0 for temp in samples[1:]) * dt
         severity = max(deviation(temp, p) for temp in samples)
@@ -214,6 +242,15 @@ class TemperatureEnv(gym.Env):
         safe = severity == 0
         if self.goal_task:
             terms = goal_reward_terms(self.goal, i + 1, safe, won)
+        elif self.tariff:
+            price = self.tariff.price(i)
+            cost = price * interval_energy
+            terms = {
+                "reward_cost": -cost,
+                "reward_comfort": -self.tariff.comfort_per_hour * outside / 3600,
+                "reward_variation": -self.tariff.smoothness * abs(applied - previous),
+                "reward_emergency": -self.tariff.emergency_penalty if catastrophic else 0.,
+            }
         else:
             terms = reward_terms(p, self.weights, self.temperature, interval_energy, applied, previous, safe)
         self.index += 1
@@ -237,6 +274,8 @@ class TemperatureEnv(gym.Env):
             "end_reason": "catastrophic" if catastrophic else "goal" if won else "horizon" if truncated else "",
             "reward": reward, **terms,
         }
+        if self.tariff:
+            info.update(price=price, electricity_cost=cost)
         if self.goal_task:
             info.update(goal_hold_s=self.goal_seconds, goal_reached=won,
                         goal_lower=self.goal.goal_band[0], goal_upper=self.goal.goal_band[1],

@@ -11,8 +11,8 @@ from environment.temperature_env import DEFAULT_GOAL, RewardWeights, Temperature
 DAY = HORIZON * DECISION_SECONDS
 
 
-def simulate(controller, scenario, supervise=True, weights=RewardWeights(), *, goal=DEFAULT_GOAL):
-    env = TemperatureEnv(supervise=supervise, weights=weights, goal=goal)
+def simulate(controller, scenario, supervise=True, weights=RewardWeights(), *, goal=DEFAULT_GOAL, task=None, **task_options):
+    env = TemperatureEnv(supervise=supervise, weights=weights, goal=goal, task=task, **task_options)
     obs, _ = env.reset(options={"scenario": scenario})
     controller.reset()
     rows = []
@@ -60,6 +60,9 @@ def summarize(rows):
     for mode, name in [(-1, "cooling"), (0, "idle"), (1, "heating")]:
         result[f"{name}_min"] = sum(s for m, s in zip(modes, durations) if m == mode) / 60
     result["successful"] = result["completed"] and mae <= .8 and outside <= .01 * DAY
+    if "electricity_cost" in rows[-1]:
+        result.update(cost=sum(row["electricity_cost"] for row in rows),
+                      successful=result["completed"] and outside <= .01 * DAY)
     if "goal_reached" in rows[-1]:
         won = rows[-1]["goal_reached"]
         result.update(successful=won, goal_reached=won, minutes_to_goal=elapsed / 60 if won else None,

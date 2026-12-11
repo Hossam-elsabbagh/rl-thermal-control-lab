@@ -1,0 +1,33 @@
+{
+  "hourly_prices": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    3,
+    3,
+    3,
+    3,
+    3,
+    1.5,
+    1.5,
+    1
+  ],
+  "ambient_noise_c": 0.6,
+  "load_noise_w": 250,
+  "comfort_per_hour": 65,
+  "smoothness": 0.025,
+  "emergency_penalty": 1000
+}

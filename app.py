@@ -158,7 +158,8 @@ def inputs(models, goal_task):
         with st.spinner("Running each controller on the selected scenario…"):
             for name in selection:
                 controller = open_policy(models[checkpoint][0]) if name == "PPO" else BASELINES[name](**tuned.get(name, {}))
-                rows, metrics = simulate(controller, scenario, supervise, weights=weights, goal=goal or DEFAULT_GOAL)
+                rows, metrics = simulate(controller, scenario, supervise, weights=weights,
+                                         goal=goal or DEFAULT_GOAL, task="goal" if goal_task else "study")
                 records.append({"Controller": name, **metrics})
                 traces.extend({"experiment_id": identifier, "Controller": name, **row} for row in rows)
         nominal = replace(plant, capacity=BASE.capacity, conductance=BASE.conductance)

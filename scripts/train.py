@@ -84,7 +84,8 @@ class ValidationCallback(BaseCallback):
         policy = PPOController(self.model, norm)
         # normalize_obs is read-only. Evaluation never calls the training vec env.
         goal = GOALS.get(self.variant, DEFAULT_GOAL)
-        metrics = [simulate(policy, scenario, False, TRAINING_VARIANTS[self.variant], goal=goal)[1]
+        task = "goal" if self.variant in GOALS else "study"
+        metrics = [simulate(policy, scenario, False, TRAINING_VARIANTS[self.variant], goal=goal, task=task)[1]
                    for scenario in self.validation]
         key = goal_selection_key(metrics) if self.variant in GOALS else selection_key(metrics)
         checkpoint = f"steps_{steps:07d}"
@@ -92,6 +93,9 @@ class ValidationCallback(BaseCallback):
         path.mkdir(exist_ok=True)
         self.model.save(path / "policy.zip")
         norm.save(path / "normalization.pkl")
+        if self.variant == FIXED_GOAL_VARIANT:
+            save_json(path / "checkpoint.json", {"task": task, "observation_spec": "legacy_goal",
+                                                 "observation_size": 18, "reward_mode": goal.reward_mode})
         if self.best_key is None or key < self.best_key:
             self.best, self.best_key = checkpoint, key
         summary = {"steps": steps, "seed": self.seed, "variant": self.variant, "mode": self.mode,
@@ -140,9 +144,10 @@ def train(mode, variant, seed, *, resume=False, model_root=None, steps=None, wor
     validation = read_split("validation")
     weights = TRAINING_VARIANTS[variant]
     goal = GOALS.get(variant, DEFAULT_GOAL)
+    task = "goal" if variant in GOALS else "study"
     def make_env(rank):
         monitor_file = directory / f"episodes_{previous.get('steps', 0)}_{rank}"
-        return lambda: Monitor(TemperatureEnv(train_scenarios, supervise=False, weights=weights, goal=goal),
+        return lambda: Monitor(TemperatureEnv(train_scenarios, supervise=False, weights=weights, goal=goal, task=task),
                                filename=str(monitor_file))
 
     vec = DummyVecEnv([make_env(rank) for rank in range(workers)])
@@ -172,7 +177,7 @@ def main():
     parser.add_argument("--mode", choices=("quick", "full"), default="quick")
     parser.add_argument("--variant", choices=tuple(TRAINING_VARIANTS), default=GOAL_VARIANT)
     parser.add_argument("--steps", type=int, help="Override the transition budget per seed.")
-    parser.add_argument("--workers", type=int, help="Override the number of parallel environments.")
+    parser.add_argument("--workers", type=int, help="Number of environments batched sequentially by DummyVecEnv.")
     parser.add_argument("--seed", type=int, action="append")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()

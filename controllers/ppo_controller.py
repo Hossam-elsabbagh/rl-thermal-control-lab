@@ -1,8 +1,10 @@
+import json
+
 import numpy as np
 from stable_baselines3 import PPO
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
-from environment.temperature_env import RewardWeights, TemperatureEnv
+from environment.temperature_env import TemperatureEnv
 
 
 class PPOController:
@@ -13,9 +15,22 @@ class PPOController:
     @classmethod
     def load(cls, directory):
         model = PPO.load(directory / "policy.zip", device="cpu")
-        weights = RewardWeights() if model.observation_space.shape == (17,) else None
+        metadata = directory / "checkpoint.json"
+        if metadata.is_file():
+            spec = json.loads(metadata.read_text(encoding="utf-8"))
+            task = spec["task"]
+            expected = {"goal": ("legacy_goal", 18), "study": ("legacy_study", 17)}
+            if expected.get(task) != (spec["observation_spec"], spec["observation_size"]):
+                raise ValueError("Unsupported PPO checkpoint observation specification.")
+            if model.observation_space.shape != (spec["observation_size"],):
+                raise ValueError("PPO checkpoint metadata does not match the policy.")
+        else:
+            try:
+                task = {(17,): "study", (18,): "goal"}[model.observation_space.shape]
+            except KeyError as error:
+                raise ValueError("Unknown archived PPO observation shape.") from error
         normalization = VecNormalize.load(directory / "normalization.pkl",
-                                          DummyVecEnv([lambda: TemperatureEnv(weights=weights)]))
+                                          DummyVecEnv([lambda: TemperatureEnv(task=task)]))
         normalization.training = False
         normalization.norm_reward = False
         return cls(model, normalization)
