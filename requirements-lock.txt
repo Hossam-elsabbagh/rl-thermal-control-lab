@@ -71,6 +71,7 @@ rpds-py==2026.9.1
 setuptools==78.1.0
 six==1.17.0
 smmap==5.0.3
+sb3-contrib==2.6.0
 stable-baselines3==2.6.0
 stack-data==0.6.3
 streamlit==1.45.1

@@ -69,3 +69,40 @@ python -m scripts.goal_report_v3 --select
 python -m scripts.train_goal_v3 --stage confirm --variant SELECTED_VARIANT --resume
 python -m scripts.goal_report_v3 --evaluate-confirmation
 \`\`\`
+
+## Cross-plant experiments
+
+The randomized reference and diagnostic oracle use identical train and validation
+splits and training budgets. The oracle receives seven true plant and equipment
+parameters, including the ramp limit. It has diagnostic value only. An oracle
+gain would support partial observability as a contributor. A weak oracle would
+leave training, reward and objective choices open as alternative explanations.
+
+All deployable candidates receive the same measured temperature, applied
+command, sensor validity, hour features and tariff forecast as the randomized
+reference. The finite-history candidate adds past measurements, applied
+commands, nominal thermal power estimates, measurement validity and a
+temperature difference. The recurrent variant carries an LSTM state within each
+episode. The identification variant uses forecast forcing and nominal command
+power to update two effective thermal response coefficients. Those estimates
+combine envelope and equipment uncertainty. The curriculum changes only
+training scenario resets. The test and validation plants remain explicit.
+
+The [feature audit](../results/v3/forecast_feature_ranges.csv) records ranges
+for the training and validation splits. These are fixed-scale continuous
+transforms without clipping. The audit fails if over 1% of a feature reaches
+its declared numerical bounds or any feature is non-finite.
+
+\`\`\`text
+python -m scripts.check_forecast_features_v3
+python -m scripts.train_tariff_v3 --smoke --variant randomized_oracle --resume
+python -m scripts.train_tariff_v3 --variant randomized_oracle --resume
+python -m scripts.train_tariff_v3 --smoke --variant randomized_history --variant randomized_recurrent --variant randomized_identification --variant randomized_curriculum --variant randomized_reference --resume
+python -m scripts.train_tariff_v3 --variant randomized_history --variant randomized_recurrent --variant randomized_identification --variant randomized_curriculum --variant randomized_reference --resume
+python -m scripts.tariff_report_v3 --evaluate --sensitivity
+\`\`\`
+
+The archived contrast table can be generated independently with
+\`python -m scripts.target_baseline_v3\`. Confidence intervals resample scenarios,
+with each scenario retaining all learned seeds. The table gives per-seed ranges
+beside these intervals.

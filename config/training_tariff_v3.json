@@ -1,0 +1,78 @@
+{
+  "workers": 8,
+  "full_steps": 500000,
+  "smoke_steps": 4000,
+  "validation_every": 25000,
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "reference": {
+    "learning_rate": 0.0003,
+    "n_steps": 1000,
+    "batch_size": 125,
+    "n_epochs": 5,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "policy_kwargs": {
+      "net_arch": [
+        32,
+        32
+      ]
+    }
+  },
+  "variants": {
+    "randomized_reference": {},
+    "randomized_oracle": {
+      "environment": {
+        "oracle": true
+      }
+    },
+    "randomized_history": {
+      "environment": {
+        "history_steps": 6
+      }
+    },
+    "randomized_recurrent": {
+      "algorithm": "recurrent_ppo"
+    },
+    "randomized_identification": {
+      "environment": {
+        "history_steps": 6,
+        "identify": true
+      }
+    },
+    "randomized_curriculum": {
+      "environment": {
+        "history_steps": 6,
+        "curriculum": true
+      }
+    },
+    "frozen_ppo_24": {
+      "profile": "frozen"
+    },
+    "frozen_ppo_12": {
+      "profile": "frozen",
+      "environment": {
+        "forecast_steps": 12
+      }
+    },
+    "frozen_ppo_0": {
+      "profile": "frozen",
+      "environment": {
+        "forecast_steps": 0
+      }
+    },
+    "frozen_recurrent": {
+      "profile": "frozen",
+      "algorithm": "recurrent_ppo"
+    }
+  }
+}
