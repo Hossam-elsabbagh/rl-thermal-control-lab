@@ -146,5 +146,8 @@ def test_scenario_and_seed_variability_are_distinct(tmp_path):
 
 def test_saved_test_trace_matches_generator():
     stored = read_split("test")[0]
-    assert stored == generate(stored.seed)
+    replay = generate(stored.seed)
+    # Vectorized cosine can differ by a few ULPs between Windows and Linux.
+    np.testing.assert_allclose(stored.ambient, replay.ambient, rtol=0, atol=1e-12)
+    assert replace(stored, ambient=replay.ambient) == replay
 
