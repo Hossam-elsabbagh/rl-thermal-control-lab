@@ -48,9 +48,17 @@ def main():
     splits = ("validation_v2",) if args.validation_only else ("train_v2", "validation_v2")
     for split in splits:
         cases = read_split_v2(split)
+        cached = {}
         for variant, setting in config["variants"].items():
-            rows.extend({"split": split, "variant": variant, **stats}
-                        for stats in audit(cases, setting.get("environment", {})))
+            options = setting.get("environment", {})
+            # Control variants are verified by the control tests. This audit covers the
+            # randomized observation ablations and their forecast-only references.
+            if not options.keys() <= {"forecast_steps", "history_steps", "oracle", "identify", "curriculum"}:
+                continue
+            key = tuple(sorted(options.items()))
+            if key not in cached:
+                cached[key] = list(audit(cases, options))
+            rows.extend({"split": split, "variant": variant, **stats} for stats in cached[key])
     path = ROOT / "results/v3/forecast_feature_ranges.csv"
     write_csv(path, rows)
     print(f"Audited {len(rows)} feature/variant/split combinations.")
