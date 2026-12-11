@@ -21,7 +21,7 @@ from scripts.evidence_v3 import holm
 from scripts.evaluation import simulate
 from scripts.final_splits_v3 import final_path, verify
 from scripts.paired_statistics import paired_summary
-from scripts.tariff_report_v3 import success_rules
+from scripts.tariff_report_v3 import rank, success_rules
 from scripts.train_tariff_v3 import TariffPolicyV3, tariff_episode
 
 
@@ -69,16 +69,34 @@ def checkpoint_family(task, variant, category):
     return result
 
 
+def primary_nominal(variants):
+    candidates = {}
+    for family in ("control", "algorithms"):
+        path = SOURCE / f"{family}_500000_validation_per_seed.csv"
+        with path.open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                name, seed = row["variant"], int(row["seed"])
+                if name in variants:
+                    candidates[name, seed] = {"variant": name, "oracle_only": False,
+                                              **{key: float(row[key]) for key in
+                                                 ("catastrophic", "successful", "minutes_outside", "cost")}}
+    if set(candidates) != {(variant, seed) for variant in variants for seed in SEEDS}:
+        raise ValueError("Every shortlisted nominal candidate needs a complete validation record.")
+    return rank(list(candidates.values()))
+
+
 def preparation():
     goal = full_selection(SOURCE / "goal_selection.json")
     randomized = full_selection(SOURCE / "randomized_selection.json")
     algorithm = full_selection(SOURCE / "algorithms_500000_selection.json")
     control = full_selection(SOURCE / "control_500000_selection.json")
     stress = full_selection(SOURCE / "stress_500000_selection.json")
+    nominal_variants = tuple(sorted({algorithm, control}))
+    primary = primary_nominal(nominal_variants)
     groups = {}
     for label, split, variants in (
         ("goal", GOAL_SPLITS, (goal,)),
-        ("nominal", ("test_final_v3",), tuple(sorted({algorithm, control}))),
+        ("nominal", ("test_final_v3",), nominal_variants),
         ("stress", ("robustness_final_v3",), (stress,)),
         ("randomized", ("randomized_final_v3", "ood_final_v3"), (randomized,)),
     ):
@@ -95,7 +113,8 @@ def preparation():
         source = ROOT / "results/v2" / f"tariff_{profile}_24_ppo/paired_summary.json"
         baseline_calibration[profile] = {"margins": margins,
                                          "feedforward_gain": json_file(source)["feedforward_gain"]}
-    return {"scenarios": verify(), "groups": groups, "baseline_parameters_sha256": sha(params_path),
+    return {"scenarios": verify(), "groups": groups, "nominal_primary_selection": primary,
+            "baseline_parameters_sha256": sha(params_path),
             "baseline_parameters": json_file(params_path), "baseline_calibration": baseline_calibration,
             "nominal_plant": asdict(default_plant()), "tariff": asdict(load_tariff()),
             "supervised": False, "goal_metric": "terminated in the goal after the required hold",
@@ -284,15 +303,25 @@ def target_outcomes(results, lock):
         changes = {label: 100 * (cost / target - 1.) for label, target in reference.items()}
         changes["met"] = changes["PID"] <= base["PID"] and changes["Oracle MPC"] < base["MPC (known plant)"]
         nominal_deltas[name] = changes
+    archived = SOURCE / "randomized_archived_episodes.csv"
+    with archived.open(newline="", encoding="utf-8") as handle:
+        archived_rows = [{**row, "cost": float(row["cost"]), "minutes_outside": float(row["minutes_outside"])}
+                         for row in csv.DictReader(handle) if row["supervised"] == "False"]
+    archived_cross_deltas = {split: {field: compare(archived_rows, split, cross, "PID", field)
+                                    for field in ("cost", "minutes_outside")}
+                            for split in ("test_v2", "test_ood")}
     stress_success = compare(tariff, robust, stress, "PID", "successful")
     stress_cost = compare(tariff, robust, stress, "PID", "cost")
     return {
         "T1": {"met": threshold_seeds >= 4 and goal_gap >= -.100000000001 and goal_catastrophic == 0,
                "confirmation_seeds_at_least_90_percent": threshold_seeds, "test_success_gap_fraction": goal_gap,
                "catastrophic_test_failures": goal_catastrophic},
-        "T2": {"met": all(value <= 0. for deltas in cross_deltas.values() for value in deltas.values()),
-               "final_cost_and_outside_deltas": cross_deltas},
-        "T3": {"met": any(changes["met"] for changes in nominal_deltas.values()),
+        "T2": {"met": all(value <= 0. for deltas in (cross_deltas | archived_cross_deltas).values()
+                          for value in deltas.values()),
+               "final_cost_and_outside_deltas": cross_deltas,
+               "archived_cost_and_outside_deltas": archived_cross_deltas},
+        "T3": {"met": nominal_deltas[lock["nominal_primary_selection"]]["met"],
+               "validation_selected_primary": lock["nominal_primary_selection"],
                "candidate_cost_changes_percent": nominal_deltas},
         "T4": {"met": stress_success >= 0. and stress_cost < 0., "success_gap_fraction": stress_success,
                "cost_difference": stress_cost},
