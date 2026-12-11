@@ -23,8 +23,11 @@ class GoalSettings:
     safe_band: tuple[float, float] = SAFE_BAND
     goal_band: tuple[float, float] = GOAL_BAND
     hold_seconds: float = GOAL_SECONDS
+    reward_mode: str = "legacy"
 
     def __post_init__(self):
+        if self.reward_mode not in ("legacy", "terminal_bonus", "time_penalty"):
+            raise ValueError("Unknown goal reward mode.")
         low, high = self.safe_band
         goal_low, goal_high = self.goal_band
         if not all(isfinite(x) for x in (low, high, goal_low, goal_high, self.hold_seconds)):
@@ -40,6 +43,20 @@ class GoalSettings:
 
 
 DEFAULT_GOAL = GoalSettings()
+FIXED_GOAL_VARIANT = "goal_reward_fixed"
+FIXED_GOAL = GoalSettings(reward_mode="time_penalty")
+
+
+def goal_reward_terms(settings, decision, safe, won):
+    """Calculate the reward for a one-based decision index."""
+    safe_reward = -.01 if settings.reward_mode == "time_penalty" else SAFE_REWARD
+    bonus = SAFE_REWARD * (HORIZON - decision) if settings.reward_mode == "terminal_bonus" else 0.
+    return {
+        "reward_safe": safe_reward if safe and not won else 0.,
+        "reward_tracking": 0., "reward_energy": 0., "reward_variation": 0.,
+        "reward_unsafe": 0. if safe or won else UNSAFE_REWARD,
+        "reward_goal": GOAL_REWARD + bonus if won else 0.,
+    }
 
 
 def goal_hold(start, end, duration, held, settings=DEFAULT_GOAL):
@@ -196,12 +213,7 @@ class TemperatureEnv(gym.Env):
         self.elapsed += duration
         safe = severity == 0
         if self.goal_task:
-            terms = {
-                "reward_safe": SAFE_REWARD if safe and not won else 0.,
-                "reward_tracking": 0., "reward_energy": 0., "reward_variation": 0.,
-                "reward_unsafe": 0. if safe or won else UNSAFE_REWARD,
-                "reward_goal": GOAL_REWARD if won else 0.,
-            }
+            terms = goal_reward_terms(self.goal, i + 1, safe, won)
         else:
             terms = reward_terms(p, self.weights, self.temperature, interval_energy, applied, previous, safe)
         self.index += 1

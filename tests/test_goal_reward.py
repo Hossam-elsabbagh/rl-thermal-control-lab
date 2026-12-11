@@ -155,3 +155,31 @@ def test_emergency_cutoff_uses_crossing_time_for_energy():
     assert row["outside_s"] == pytest.approx(30.)
     assert row["temperature"] == pytest.approx(38.)
     assert row["hvac_j"] == pytest.approx(row["stored_j"])
+
+
+@pytest.mark.parametrize("reward_mode", ["terminal_bonus", "time_penalty"])
+@pytest.mark.parametrize("gamma", [.99, 1.])
+def test_corrected_reward_prefers_earlier_safe_wins(reward_mode, gamma):
+    from environment.plant import HORIZON
+    from environment.temperature_env import goal_reward_terms
+    from scripts.diagnose_goal_reward import discounted
+
+    goal = GoalSettings(reward_mode=reward_mode)
+
+    def total(win):
+        end = win or HORIZON
+        rewards = [sum(goal_reward_terms(goal, step, True, step == win).values())
+                   for step in range(1, end + 1)]
+        return discounted(rewards, gamma)
+
+    assert total(3) >= total(8) > total(None)
+    if gamma < 1 or reward_mode == "time_penalty":
+        assert total(3) > total(8)
+    else:
+        assert total(3) == total(8)
+
+
+def test_time_penalty_mode_runs_through_the_environment():
+    env = TemperatureEnv(goal=GoalSettings(reward_mode="time_penalty"))
+    env.reset(options={"scenario": stationary(22.)})
+    assert [env.step([0.])[1] for _ in range(3)] == [-.01, -.01, 10.]

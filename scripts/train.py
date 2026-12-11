@@ -12,7 +12,9 @@ from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
 from controllers.ppo_controller import PPOController
 from environment.scenarios import ROOT, read_split
-from environment.temperature_env import GOAL_VARIANT, RewardWeights, TemperatureEnv
+from environment.temperature_env import (
+    DEFAULT_GOAL, FIXED_GOAL, FIXED_GOAL_VARIANT, GOAL_VARIANT, RewardWeights, TemperatureEnv,
+)
 from scripts.evaluation import goal_selection_key, selection_key, simulate
 
 VARIANTS = {
@@ -20,7 +22,8 @@ VARIANTS = {
     "no_energy": replace(RewardWeights(), energy=0.),
     "no_variation": replace(RewardWeights(), variation=0.),
 }
-TRAINING_VARIANTS = VARIANTS | {GOAL_VARIANT: None}
+TRAINING_VARIANTS = VARIANTS | {GOAL_VARIANT: None, FIXED_GOAL_VARIANT: None}
+GOALS = {GOAL_VARIANT: DEFAULT_GOAL, FIXED_GOAL_VARIANT: FIXED_GOAL}
 
 
 def settings():
@@ -80,8 +83,10 @@ class ValidationCallback(BaseCallback):
         norm = self.model.get_vec_normalize_env()
         policy = PPOController(self.model, norm)
         # normalize_obs is read-only. Evaluation never calls the training vec env.
-        metrics = [simulate(policy, s, False, TRAINING_VARIANTS[self.variant])[1] for s in self.validation]
-        key = goal_selection_key(metrics) if self.variant == GOAL_VARIANT else selection_key(metrics)
+        goal = GOALS.get(self.variant, DEFAULT_GOAL)
+        metrics = [simulate(policy, scenario, False, TRAINING_VARIANTS[self.variant], goal=goal)[1]
+                   for scenario in self.validation]
+        key = goal_selection_key(metrics) if self.variant in GOALS else selection_key(metrics)
         checkpoint = f"steps_{steps:07d}"
         path = self.directory / checkpoint
         path.mkdir(exist_ok=True)
@@ -96,7 +101,7 @@ class ValidationCallback(BaseCallback):
                    "torch_device": str(self.model.device), "environments": norm.num_envs}
         val = {k: sum(m[k] for m in metrics) / len(metrics)
                for k in ("kwh", "mae", "minutes_outside", "fallback", "return")}
-        if self.variant == GOAL_VARIANT:
+        if self.variant in GOALS:
             val["goal_success_rate"] = sum(m["goal_reached"] for m in metrics) / len(metrics)
         with (self.directory / "validation.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps({"steps": steps, **val, "key": key}) + "\n")
@@ -117,8 +122,14 @@ def train(mode, variant, seed, *, resume=False, model_root=None, steps=None, wor
         raise ValueError("The rollout transition budget must be divisible by the environment count.")
     ppo_config["n_steps"] //= workers
     budget = steps or cfg[f"{mode}_steps"]
-    model_root = model_root or ROOT / "models"
-    directory = model_root / mode / variant / f"seed_{seed}"
+    if variant == FIXED_GOAL_VARIANT:
+        model_root = model_root or ROOT / "models/v2"
+        if mode == "quick":
+            model_root /= "smoke"
+        directory = model_root / variant / f"seed_{seed}"
+    else:
+        model_root = model_root or ROOT / "models"
+        directory = model_root / mode / variant / f"seed_{seed}"
     directory.mkdir(parents=True, exist_ok=True)
     previous = load_record(directory) if (directory / "progress.json").exists() else {}
     if previous and not resume:
@@ -128,9 +139,10 @@ def train(mode, variant, seed, *, resume=False, model_root=None, steps=None, wor
     train_scenarios = read_split("train")
     validation = read_split("validation")
     weights = TRAINING_VARIANTS[variant]
+    goal = GOALS.get(variant, DEFAULT_GOAL)
     def make_env(rank):
         monitor_file = directory / f"episodes_{previous.get('steps', 0)}_{rank}"
-        return lambda: Monitor(TemperatureEnv(train_scenarios, supervise=False, weights=weights),
+        return lambda: Monitor(TemperatureEnv(train_scenarios, supervise=False, weights=weights, goal=goal),
                                filename=str(monitor_file))
 
     vec = DummyVecEnv([make_env(rank) for rank in range(workers)])
@@ -144,7 +156,7 @@ def train(mode, variant, seed, *, resume=False, model_root=None, steps=None, wor
         model = PPO("MlpPolicy", norm, seed=seed, device="cpu", verbose=0,
                     tensorboard_log=str(directory / "tensorboard"), **ppo_config)
     interval = cfg["validation_every"] if mode == "full" else 2000
-    if variant == GOAL_VARIANT and mode == "quick":
+    if variant in GOALS and mode == "quick":
         interval = max(interval, budget // 10)
     callback = ValidationCallback(directory, validation, interval, budget, seed, variant, mode, previous)
     try:

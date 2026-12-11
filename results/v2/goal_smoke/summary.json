@@ -1,0 +1,623 @@
+[
+  {
+    "split": "test",
+    "supervised": false,
+    "controller": "Thermostat",
+    "per_seed": [
+      {
+        "seed": null,
+        "wins": 2,
+        "episodes": 2
+      }
+    ],
+    "success": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 2
+    },
+    "minutes_to_goal": {
+      "estimate": 338.82207848240125,
+      "ci95": [
+        61.16165020350805,
+        616.4825067612944
+      ],
+      "n": 2
+    },
+    "kwh": {
+      "estimate": 13.076443150367096,
+      "ci95": [
+        1.7282100580404605,
+        24.42467624269373
+      ],
+      "n": 2
+    },
+    "minutes_outside": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    },
+    "violations": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    }
+  },
+  {
+    "split": "test",
+    "supervised": false,
+    "controller": "PID",
+    "per_seed": [
+      {
+        "seed": null,
+        "wins": 2,
+        "episodes": 2
+      }
+    ],
+    "success": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 2
+    },
+    "minutes_to_goal": {
+      "estimate": 46.172843489799064,
+      "ci95": [
+        23.102345495077415,
+        69.24334148452071
+      ],
+      "n": 2
+    },
+    "kwh": {
+      "estimate": 2.029712651908387,
+      "ci95": [
+        0.6464367296832112,
+        3.412988574133562
+      ],
+      "n": 2
+    },
+    "minutes_outside": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    },
+    "violations": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    }
+  },
+  {
+    "split": "test",
+    "supervised": false,
+    "controller": "PPO",
+    "per_seed": [
+      {
+        "seed": 11,
+        "wins": 1,
+        "episodes": 2
+      }
+    ],
+    "success": {
+      "estimate": 0.5,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "n": 2
+    },
+    "minutes_to_goal": {
+      "estimate": 713.787249622806,
+      "ci95": [
+        713.787249622806,
+        713.787249622806
+      ],
+      "n": 1
+    },
+    "kwh": {
+      "estimate": 0.5853199997672471,
+      "ci95": [
+        0.5719259374957242,
+        0.5987140620387702
+      ],
+      "n": 2
+    },
+    "minutes_outside": {
+      "estimate": 979.323016912859,
+      "ci95": [
+        541.7367474144052,
+        1416.9092864113127
+      ],
+      "n": 2
+    },
+    "violations": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 2
+    }
+  },
+  {
+    "split": "test",
+    "supervised": true,
+    "controller": "Thermostat",
+    "per_seed": [
+      {
+        "seed": null,
+        "wins": 2,
+        "episodes": 2
+      }
+    ],
+    "success": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 2
+    },
+    "minutes_to_goal": {
+      "estimate": 338.82207848240125,
+      "ci95": [
+        61.16165020350805,
+        616.4825067612944
+      ],
+      "n": 2
+    },
+    "kwh": {
+      "estimate": 13.076443150367096,
+      "ci95": [
+        1.7282100580404605,
+        24.42467624269373
+      ],
+      "n": 2
+    },
+    "minutes_outside": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    },
+    "violations": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    }
+  },
+  {
+    "split": "test",
+    "supervised": true,
+    "controller": "PID",
+    "per_seed": [
+      {
+        "seed": null,
+        "wins": 2,
+        "episodes": 2
+      }
+    ],
+    "success": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 2
+    },
+    "minutes_to_goal": {
+      "estimate": 46.172843489799064,
+      "ci95": [
+        23.102345495077415,
+        69.24334148452071
+      ],
+      "n": 2
+    },
+    "kwh": {
+      "estimate": 2.029712651908387,
+      "ci95": [
+        0.6464367296832112,
+        3.412988574133562
+      ],
+      "n": 2
+    },
+    "minutes_outside": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    },
+    "violations": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    }
+  },
+  {
+    "split": "test",
+    "supervised": true,
+    "controller": "PPO",
+    "per_seed": [
+      {
+        "seed": 11,
+        "wins": 1,
+        "episodes": 2
+      }
+    ],
+    "success": {
+      "estimate": 0.5,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "n": 2
+    },
+    "minutes_to_goal": {
+      "estimate": 687.5002198372855,
+      "ci95": [
+        687.5002198372855,
+        687.5002198372855
+      ],
+      "n": 1
+    },
+    "kwh": {
+      "estimate": 20.028514030670063,
+      "ci95": [
+        6.427224454380805,
+        33.62980360695932
+      ],
+      "n": 2
+    },
+    "minutes_outside": {
+      "estimate": 238.89652519400428,
+      "ci95": [
+        58.59567481872007,
+        419.1973755692885
+      ],
+      "n": 2
+    },
+    "violations": {
+      "estimate": 25.0,
+      "ci95": [
+        16.0,
+        34.0
+      ],
+      "n": 2
+    }
+  },
+  {
+    "split": "robustness",
+    "supervised": false,
+    "controller": "Thermostat",
+    "per_seed": [
+      {
+        "seed": null,
+        "wins": 2,
+        "episodes": 2
+      }
+    ],
+    "success": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 2
+    },
+    "minutes_to_goal": {
+      "estimate": 119.9227237508964,
+      "ci95": [
+        61.698311198946975,
+        178.1471363028458
+      ],
+      "n": 2
+    },
+    "kwh": {
+      "estimate": 1.9290524050979845,
+      "ci95": [
+        1.0169377125850338,
+        2.8411670976109353
+      ],
+      "n": 2
+    },
+    "minutes_outside": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    },
+    "violations": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    }
+  },
+  {
+    "split": "robustness",
+    "supervised": false,
+    "controller": "PID",
+    "per_seed": [
+      {
+        "seed": null,
+        "wins": 2,
+        "episodes": 2
+      }
+    ],
+    "success": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 2
+    },
+    "minutes_to_goal": {
+      "estimate": 55.74586156594599,
+      "ci95": [
+        51.24116604511754,
+        60.25055708677443
+      ],
+      "n": 2
+    },
+    "kwh": {
+      "estimate": 0.7442618935542373,
+      "ci95": [
+        0.6258217320363083,
+        0.8627020550721664
+      ],
+      "n": 2
+    },
+    "minutes_outside": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    },
+    "violations": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    }
+  },
+  {
+    "split": "robustness",
+    "supervised": false,
+    "controller": "PPO",
+    "per_seed": [
+      {
+        "seed": 11,
+        "wins": 0,
+        "episodes": 2
+      }
+    ],
+    "success": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    },
+    "minutes_to_goal": {
+      "estimate": null,
+      "ci95": null,
+      "n": 0
+    },
+    "kwh": {
+      "estimate": 2.0375182727251993,
+      "ci95": [
+        1.4589061897519655,
+        2.616130355698433
+      ],
+      "n": 2
+    },
+    "minutes_outside": {
+      "estimate": 1016.5684928223366,
+      "ci95": [
+        861.1422094280462,
+        1171.9947762166269
+      ],
+      "n": 2
+    },
+    "violations": {
+      "estimate": 3.0,
+      "ci95": [
+        2.0,
+        4.0
+      ],
+      "n": 2
+    }
+  },
+  {
+    "split": "robustness",
+    "supervised": true,
+    "controller": "Thermostat",
+    "per_seed": [
+      {
+        "seed": null,
+        "wins": 2,
+        "episodes": 2
+      }
+    ],
+    "success": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 2
+    },
+    "minutes_to_goal": {
+      "estimate": 119.9227237508964,
+      "ci95": [
+        61.698311198946975,
+        178.1471363028458
+      ],
+      "n": 2
+    },
+    "kwh": {
+      "estimate": 1.9290524050979845,
+      "ci95": [
+        1.0169377125850338,
+        2.8411670976109353
+      ],
+      "n": 2
+    },
+    "minutes_outside": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    },
+    "violations": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    }
+  },
+  {
+    "split": "robustness",
+    "supervised": true,
+    "controller": "PID",
+    "per_seed": [
+      {
+        "seed": null,
+        "wins": 2,
+        "episodes": 2
+      }
+    ],
+    "success": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 2
+    },
+    "minutes_to_goal": {
+      "estimate": 55.74586156594599,
+      "ci95": [
+        51.24116604511754,
+        60.25055708677443
+      ],
+      "n": 2
+    },
+    "kwh": {
+      "estimate": 0.7442618935542373,
+      "ci95": [
+        0.6258217320363083,
+        0.8627020550721664
+      ],
+      "n": 2
+    },
+    "minutes_outside": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    },
+    "violations": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 2
+    }
+  },
+  {
+    "split": "robustness",
+    "supervised": true,
+    "controller": "PPO",
+    "per_seed": [
+      {
+        "seed": 11,
+        "wins": 1,
+        "episodes": 2
+      }
+    ],
+    "success": {
+      "estimate": 0.5,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "n": 2
+    },
+    "minutes_to_goal": {
+      "estimate": 300.2360602360945,
+      "ci95": [
+        300.2360602360945,
+        300.2360602360945
+      ],
+      "n": 1
+    },
+    "kwh": {
+      "estimate": 8.34983694421366,
+      "ci95": [
+        1.4306620305305704,
+        15.269011857896748
+      ],
+      "n": 2
+    },
+    "minutes_outside": {
+      "estimate": 88.87600732462977,
+      "ci95": [
+        12.145499145304495,
+        165.60651550395505
+      ],
+      "n": 2
+    },
+    "violations": {
+      "estimate": 14.5,
+      "ci95": [
+        2.0,
+        27.0
+      ],
+      "n": 2
+    }
+  }
+]
