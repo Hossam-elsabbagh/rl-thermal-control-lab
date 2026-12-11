@@ -1,0 +1,1193 @@
+{
+  "eligible_rule": "Both complete successfully and candidate outside minutes do not exceed the baseline.",
+  "resamples": 10000,
+  "forecast_steps_for_models": 24,
+  "baseline_forecast_steps": 24,
+  "feedforward_gain": 1.0,
+  "comparisons": [
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 30.43525784423612,
+        "ci95": [
+          22.563205191110683,
+          38.307310497361556
+        ],
+        "effect_dz": 2.7338456889355234,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 30.43525784423612
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 19.488772848063313,
+        "ci95": [
+          12.797337658825896,
+          26.18020803730073
+        ],
+        "effect_dz": 2.059445103799971,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 19.488772848063313
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 24.978792632430117,
+        "ci95": [
+          14.135070432876882,
+          35.822514831983355
+        ],
+        "effect_dz": 1.6288386341151024,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 24.978792632430117
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 16.995137556904684,
+        "ci95": [
+          8.841514103218394,
+          25.148761010590974
+        ],
+        "effect_dz": 1.4738695111376974,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 16.995137556904684
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 25.79931255750847,
+        "ci95": [
+          14.644445767585163,
+          36.954179347431776
+        ],
+        "effect_dz": 1.635417903497072,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 25.79931255750847
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 17.47823762553894,
+        "ci95": [
+          9.201039911670648,
+          25.755435339407235
+        ],
+        "effect_dz": 1.4931358142504196,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 17.47823762553894
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 11.317137186254982,
+        "ci95": [
+          4.5272947989126155,
+          18.106979573597346
+        ],
+        "effect_dz": 1.1785876595511957,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 11.317137186254982
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 8.161842409942297,
+        "ci95": [
+          1.9471968616382922,
+          14.376487958246301
+        ],
+        "effect_dz": 0.9286602220815563,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 8.161842409942297
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 15.114953748821845,
+        "ci95": [
+          13.33364208580689,
+          16.8962654118368
+        ],
+        "effect_dz": 6.000009158994217,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 15.114953748821845
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 9.140218446429678,
+        "ci95": [
+          8.18316997530148,
+          10.097266917557874
+        ],
+        "effect_dz": 6.753169395253188,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 9.140218446429678
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 9.658488537015844,
+        "ci95": [
+          4.905507327573087,
+          14.4114697464586
+        ],
+        "effect_dz": 1.436905058022972,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 9.658488537015844
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 6.646583155271048,
+        "ci95": [
+          4.227346419693978,
+          9.065819890848118
+        ],
+        "effect_dz": 1.942697029892515,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 6.646583155271048
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 10.479008462094194,
+        "ci95": [
+          5.414882662281368,
+          15.54313426190702
+        ],
+        "effect_dz": 1.4631899436486924,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 10.479008462094194
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 7.129683223905306,
+        "ci95": [
+          4.586872228146232,
+          9.67249421966438
+        ],
+        "effect_dz": 1.9826276367939204,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 7.129683223905306
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -4.003166909159292,
+        "ci95": [
+          -4.702268306391179,
+          -3.304065511927405
+        ],
+        "effect_dz": -4.049007023725364,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": -1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -4.003166909159292
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -2.1867119916913396,
+        "ci95": [
+          -2.6669708218861246,
+          -1.7064531614965546
+        ],
+        "effect_dz": -3.2195948946940938,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": -1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -2.1867119916913396
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "test",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 20.143888408913014,
+        "ci95": [
+          17.66497630367019,
+          22.62280051415584
+        ],
+        "effect_dz": 5.746020628679049,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 20.143888408913014
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 13.659394209377165,
+        "ci95": [
+          13.485308905424933,
+          13.833479513329399
+        ],
+        "effect_dz": 55.48228398992873,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 13.659394209377165
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 15.960573153653177,
+        "ci95": [
+          14.358547251447071,
+          17.562599055859284
+        ],
+        "effect_dz": 7.044723492317266,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 15.960573153653177
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 11.001745869290467,
+        "ci95": [
+          9.466405614416027,
+          12.537086124164905
+        ],
+        "effect_dz": 5.066895813073424,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 11.001745869290467
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 16.19967801831188,
+        "ci95": [
+          14.499373185374864,
+          17.899982851248897
+        ],
+        "effect_dz": 6.7369697232468555,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 16.19967801831188
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 11.078148301655947,
+        "ci95": [
+          9.684577141843674,
+          12.471719461468219
+        ],
+        "effect_dz": 5.62112220243306,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 11.078148301655947
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 5.500812642604108,
+        "ci95": [
+          -0.03340716930825671,
+          11.035032454516474
+        ],
+        "effect_dz": 0.7028383500867802,
+        "wilcoxon": {
+          "p": 1.0,
+          "rank_biserial": 0.3333333333333333,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "no significant difference",
+        "per_seed": {
+          "11": 5.500812642604108
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 3.6722914895633645,
+        "ci95": [
+          2.2922709999805164,
+          5.0523119791462126
+        ],
+        "effect_dz": 1.8816403338683998,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 3.6722914895633645
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 9.380723847272348,
+        "ci95": [
+          8.119602258710763,
+          10.641845435833932
+        ],
+        "effect_dz": 5.2597414119366,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 9.380723847272348
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 7.139769622994914,
+        "ci95": [
+          6.459481926523452,
+          7.820057319466375
+        ],
+        "effect_dz": 7.421241840350133,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 7.139769622994914
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 5.1974085920125095,
+        "ci95": [
+          3.059400800414206,
+          7.335416383610813
+        ],
+        "effect_dz": 1.7189473651365283,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 5.1974085920125095
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 4.4821212829082135,
+        "ci95": [
+          2.0924080276100803,
+          6.871834538206347
+        ],
+        "effect_dz": 1.326242111357226,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 4.4821212829082135
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": 5.4365134566712126,
+        "ci95": [
+          3.396784595803819,
+          7.476242317538606
+        ],
+        "effect_dz": 1.8846600668234847,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 5.4365134566712126
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": 4.558523715273694,
+        "ci95": [
+          2.3105795550377266,
+          6.806467875509661
+        ],
+        "effect_dz": 1.4339159701063777,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": 1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "savings",
+        "per_seed": {
+          "11": 4.558523715273694
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -5.198703163485011,
+        "ci95": [
+          -7.056538037144515,
+          -3.340868289825508
+        ],
+        "effect_dz": -1.9786679173673096,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": -1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -5.198703163485011
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": null
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -2.8341850657067704,
+        "ci95": [
+          -3.3729805859780413,
+          -2.2953895454354996
+        ],
+        "effect_dz": -3.719539980751687,
+        "wilcoxon": {
+          "p": 0.5,
+          "rank_biserial": -1.0,
+          "nonzero": 2
+        },
+        "cases": 2,
+        "pairs": 2,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -2.8341850657067704
+        },
+        "seed_sd": null
+      }
+    },
+    {
+      "split": "robustness",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": null
+    }
+  ]
+}
