@@ -342,6 +342,9 @@ def main():
         print("All full-budget selections, checkpoints and frozen input hashes are present.")
         return
     OUT.mkdir(parents=True, exist_ok=True)
+    ledger_path = OUT / "evaluation_ledger.sqlite"
+    if (OUT / "target_status.json").is_file() and not ledger_path.is_file():
+        parser.exit(2, "This checkout has published final results and no local execution ledger. Reuse the published episode measurements.\n")
     path = OUT / "evaluation_lock.json"
     current = json.loads(json.dumps(locked))
     if path.exists():
@@ -351,7 +354,7 @@ def main():
         with path.open("x", encoding="utf-8") as handle:
             json.dump(current, handle, indent=2)
     torch.set_num_threads(1)
-    ledger = EpisodeLedger(OUT / "evaluation_ledger.sqlite")
+    ledger = EpisodeLedger(ledger_path)
     try:
         results = evaluate(current, ledger)
     finally:

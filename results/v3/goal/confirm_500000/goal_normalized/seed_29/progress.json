@@ -1,0 +1,20 @@
+{
+  "steps": 500000,
+  "variant": "goal_normalized",
+  "seed": 29,
+  "expected_steps": 500000,
+  "best": "steps_0500000",
+  "latest": "steps_0500000",
+  "best_key": [
+    -4,
+    4,
+    286.9635559151588,
+    -4207.493456495218,
+    339.48391802047627
+  ],
+  "seconds": 297.65128790000017,
+  "validation_wins": 4,
+  "validation_scenarios": 8,
+  "validation_catastrophic": 4,
+  "device": "cpu"
+}
