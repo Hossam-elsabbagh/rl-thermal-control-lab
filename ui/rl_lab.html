@@ -1,0 +1,60 @@
+<main class="lab">
+  <header class="lab-header">
+    <div>
+      <h1>Reinforcement learning lab</h1>
+      <p class="lesson-copy">Choose a concept and a simulation step, then play the calculation to see where each number comes from.</p>
+    </div>
+    <span class="lab-mode" id="lab-mode">Goal challenge</span>
+  </header>
+  <section class="setup" aria-label="Learning controls">
+    <label>Concept <select id="concept"></select></label>
+    <label>Episode <select id="episode"></select></label>
+    <label>Decision step <input id="step" type="number" min="1" value="1"></label>
+    <label>Discount γ <input id="gamma" type="number" min="0" max="1" step="0.01"></label>
+    <label id="alpha-control">Learning rate α <input id="alpha" type="number" min="0" max="1" step="0.05" value="0.2"></label>
+    <label id="action-control">Next behavior action <select id="action">
+      <option value="0">Cooling −0.5</option><option value="1">Idle 0</option><option value="2">Heating +0.5</option>
+    </select></label>
+  </section>
+  <section class="trace" aria-label="Selected simulation transition">
+    <div><span>Room before</span><strong id="before"></strong></div>
+    <div><span>Applied command</span><strong id="applied"></strong></div>
+    <div><span>Room after</span><strong id="after"></strong></div>
+    <div class="reward"><span>Reward</span><strong id="reward"></strong></div>
+    <div><span>Goal hold</span><strong id="hold"></strong></div>
+  </section>
+  <div class="timeline">
+    <label for="trace-range" id="step-caption">Decision step</label>
+    <input id="trace-range" type="range" min="1" value="1">
+  </div>
+  <p class="trace-note" id="trace-note" aria-live="polite"></p>
+  <section class="lesson" aria-labelledby="topic">
+    <div class="lesson-head">
+      <h2 id="topic"></h2>
+      <p id="meaning" class="lesson-copy"></p>
+    </div>
+    <div class="equations" aria-label="Functions and equations">
+      <p id="equation"></p>
+      <p id="function"></p>
+    </div>
+    <p class="estimate" id="estimate"></p>
+    <div class="work">
+      <p class="frame-label">Calculation</p>
+      <ol id="work-steps"></ol>
+    </div>
+    <div class="playback" aria-label="Calculation playback">
+      <button type="button" id="play" class="primary">Play calculation</button>
+      <button type="button" id="prev">Previous</button>
+      <button type="button" id="next">Next step</button>
+      <button type="button" id="restart">Restart</button>
+      <span id="counter" role="status"></span>
+    </div>
+  </section>
+  <details class="references"><summary>References</summary>
+    <ul>
+      <li><a href="https://mitpress.ublish.com/book/reinforcement-learning-an-introduction-2" target="_blank" rel="noopener noreferrer">Sutton and Barto · Reinforcement Learning, 2nd ed.</a></li>
+      <li><a href="https://www.nature.com/articles/nature14236" target="_blank" rel="noopener noreferrer">Mnih et al. · Deep Q-Network</a></li>
+      <li><a href="https://arxiv.org/abs/1707.06347" target="_blank" rel="noopener noreferrer">Schulman et al. · Proximal Policy Optimization</a></li>
+    </ul>
+  </details>
+</main>

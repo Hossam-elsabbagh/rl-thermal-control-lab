@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# Frozen manifests validate the exact bytes of these inputs.
+config/training.json -text
+data/**/synthetic.json -text
+
+# Keep exported evidence in its original byte format.
+*.csv -text

@@ -1,0 +1,24 @@
+.venv/
+.venv-rehearsal/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.playwright-cli/
+
+
+# Local browser captures, configuration and course materials
+.playwright-mcp/
+output/
+.streamlit/secrets.toml
+.env
+.env.*
+/RL_Proposal (1).pdf
+/docs/private/
+
+# Regenerated notebook replays and local diagnostic logs
+/results/final_notebook/*
+!/results/final_notebook/coverage.csv
+!/results/final_notebook/dashboard_presets.csv
+!/results/final_notebook/goal_challenge_episodes.csv
+/results/logs/release_*.txt
+/models/pilot_single_env/
