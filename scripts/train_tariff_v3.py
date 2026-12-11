@@ -1,6 +1,7 @@
 """Train full-budget CPU tariff candidates using development validation scenarios only."""
 import argparse
 import gzip
+import io
 import json
 from time import perf_counter
 
@@ -28,6 +29,20 @@ MODELS = ROOT / "models/v3/tariff"
 RESULTS = ROOT / "results/v3/tariff"
 ALGORITHMS = {"ppo": (PPO, "MlpPolicy"), "recurrent_ppo": (RecurrentPPO, "MlpLstmPolicy"),
               "sac": (SAC, "MlpPolicy")}
+
+
+def save_replay(model, checkpoint):
+    temporary = checkpoint / "resume_replay.pkl.gz.writing"
+    with gzip.open(temporary, "wb", compresslevel=1) as compressed:
+        with io.BufferedWriter(compressed) as stream:
+            model.save_replay_buffer(stream)
+    temporary.replace(checkpoint / "resume_replay.pkl.gz")
+
+
+def restore_replay(model, checkpoint):
+    with gzip.open(checkpoint / "resume_replay.pkl.gz", "rb") as compressed:
+        with io.BufferedReader(compressed) as stream:
+            model.load_replay_buffer(stream)
 
 
 def configuration():
@@ -167,10 +182,7 @@ class Validation(BaseCallback):
         directory.mkdir(exist_ok=True)
         self.model.save(directory / "policy.zip")
         if self.metadata["algorithm"] == "sac":
-            temp = directory / "resume_replay.tmp"
-            with gzip.open(temp, "wb", compresslevel=1) as file:
-                self.model.save_replay_buffer(file)
-            temp.replace(directory / "resume_replay.pkl.gz")
+            save_replay(self.model, directory)
         save_json(directory / "checkpoint.json", self.metadata)
         if self.best_key is None or key < self.best_key:
             self.best, self.best_key = label, key
@@ -219,7 +231,10 @@ def run(variant, seed, budget, smoke, resume):
         raise ValueError(f"Use --resume for {model_dir}")
     if previous.get("steps") == budget:
         if smoke:
-            TariffPolicyV3.load(model_dir / previous["latest"])
+            checkpoint = model_dir / previous["latest"]
+            policy, _ = TariffPolicyV3.load(checkpoint)
+            if is_sac:
+                restore_replay(policy.model, checkpoint)
             save_json(result_dir / "progress.json", previous | {"checkpoint_reloaded": True})
         return
     profile = setting.get("profile", "randomized")
@@ -245,9 +260,7 @@ def run(variant, seed, budget, smoke, resume):
             model = checked.model
             model.set_env(vector)
             if is_sac:
-                replay = model_dir / previous["latest"] / "resume_replay.pkl.gz"
-                with gzip.open(replay, "rb") as file:
-                    model.load_replay_buffer(file)
+                restore_replay(model, model_dir / previous["latest"])
         else:
             model = model_class(policy_name, vector, seed=seed, device="cpu", **params)
         vector.seed(seed + previous.get("steps", 0))
@@ -260,8 +273,7 @@ def run(variant, seed, budget, smoke, resume):
             checkpoint = model_dir / record["latest"]
             policy, _ = TariffPolicyV3.load(checkpoint)
             if is_sac:
-                with gzip.open(checkpoint / "resume_replay.pkl.gz", "rb") as file:
-                    policy.model.load_replay_buffer(file)
+                restore_replay(policy.model, checkpoint)
             tariff_episode(policy, validation[0], environment)
             save_json(result_dir / "progress.json", record | {"checkpoint_reloaded": True})
     finally:
@@ -285,8 +297,17 @@ def main():
         history = json.loads((ROOT / "results/v3/cpu_budget.json").read_text())
         floor = history["tariff_cpu_observed_seconds"]
         if any(cfg["variants"][name].get("algorithm") == "sac" for name in args.variant):
-            estimate = history["sac_4000_steps_measured_seconds"] * budget / cfg["smoke_steps"] * len(seeds) / 3600
-            print(f"Archived SAC smoke projects about {estimate:.2f} hours for one SAC variant at this budget. "
+            audit = ROOT / "results/v3/sac_resume_verification.json"
+            if audit.exists():
+                measure = json.loads(audit.read_text(encoding="utf-8"))
+                steps = measure["completed_transitions"] - measure["restored_transitions"]
+                timed_steps = max(budget - cfg["sac"]["learning_starts"], 0)
+                estimate = measure["resumed_segment_seconds"] / steps * timed_steps * len(seeds) / 3600
+                source = "Timed v3 SAC smoke segment after warm-up"
+            else:
+                estimate = history["sac_4000_steps_measured_seconds"] * budget / cfg["smoke_steps"] * len(seeds) / 3600
+                source = "Archived SAC smoke"
+            print(f"{source} projects about {estimate:.2f} CPU hours across {len(seeds)} seeds. "
                   "Full-run speed is unmeasured.", flush=True)
         scale = budget / cfg["full_steps"] * len(seeds) * len(args.variant) / 3600
         print(f"Archived feed-forward PPO projects {min(floor) * scale:.2f}ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ{max(floor) * scale:.2f} hours "

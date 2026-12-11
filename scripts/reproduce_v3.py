@@ -1,9 +1,11 @@
 """Run v3 CPU reproduction with the current Python environment."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 from pathlib import Path
 import subprocess
 import sys
+from threading import Lock
 from time import perf_counter
 
 
@@ -14,7 +16,9 @@ CROSS_PLANT = ("randomized_history", "randomized_recurrent", "randomized_identif
                "randomized_curriculum", "randomized_reference")
 CONTROL = ("frozen_ppo_24", "frozen_residual_ff", "frozen_bc_mpc")
 STRESS = ("stress_scheduled", "stress_lagrangian", "stress_projection")
-ALGORITHMS = ("frozen_ppo_0", "frozen_ppo_12", "frozen_ppo_24", "frozen_recurrent", "frozen_sac_24")
+ALGORITHMS = ("frozen_sac_24", "frozen_recurrent", "frozen_ppo_0", "frozen_ppo_12", "frozen_ppo_24")
+JOURNAL_LOCK = Lock()
+WORKER_LIMIT = 3
 
 
 def run(*parts):
@@ -24,7 +28,7 @@ def run(*parts):
     result = subprocess.run(command, cwd=ROOT, check=False)
     log = ROOT / "results/v3/reproduction_steps.jsonl"
     log.parent.mkdir(parents=True, exist_ok=True)
-    with log.open("a", encoding="utf-8") as handle:
+    with JOURNAL_LOCK, log.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps({"module_and_arguments": parts, "seconds": perf_counter() - start,
                                  "exit_code": result.returncode}) + "\n")
     result.check_returncode()
@@ -32,10 +36,37 @@ def run(*parts):
 
 def train(module, variants, *, smoke_only=False):
     options = [part for name in variants for part in ("--variant", name)]
-    proof = ["--seed", "11"] if smoke_only else []
-    run(module, "--smoke", "--resume", *options, *proof)
-    if not smoke_only:
+    if smoke_only:
+        run(module, "--smoke", "--resume", *options, "--seed", "11")
+        return
+    if WORKER_LIMIT == 1:
+        run(module, "--smoke", "--resume", *options)
         run(module, "--resume", *options)
+        return
+
+    config_name = "training_v3.json" if module == "scripts.train_goal_v3" else "training_tariff_v3.json"
+    config = json.loads((ROOT / "config" / config_name).read_text(encoding="utf-8"))
+    seeds = config.get("goal", config)["seeds"]
+
+    def seed_run(variant, seed):
+        args = ("--variant", variant, "--seed", str(seed), "--resume")
+        run(module, "--smoke", *args)
+        run(module, *args)
+
+    print(f"Running at most {WORKER_LIMIT} independent CPU seeds at once. Budgets and seeds are unchanged.", flush=True)
+    # The cross-plant and goal ablations are tried in the declared variant order.
+    sequential_variants = module == "scripts.train_goal_v3" or any(name.startswith("randomized_") for name in variants)
+    batches = [(name,) for name in variants] if sequential_variants else [variants]
+    with ThreadPoolExecutor(max_workers=WORKER_LIMIT) as pool:
+        for batch in batches:
+            jobs = [pool.submit(seed_run, name, seed) for name in batch for seed in seeds]
+            try:
+                for done in as_completed(jobs):
+                    done.result()
+            except BaseException:
+                for job in jobs:
+                    job.cancel()
+                raise
 
 
 def smoke():
@@ -82,12 +113,18 @@ def algorithms():
 
 
 def main():
+    global WORKER_LIMIT
     parser = argparse.ArgumentParser(description=__doc__)
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument("--smoke", action="store_true")
     target.add_argument("--full", action="store_true")
     target.add_argument("--stage", choices=("goal", "cross_plant", "control", "stress", "algorithms"))
+    parser.add_argument("--jobs", type=int, default=WORKER_LIMIT,
+                        help="Maximum parallel CPU seeds, with one Torch thread per training process.")
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be at least one.")
+    WORKER_LIMIT = args.jobs
     phases = {"goal": goal, "cross_plant": cross_plant, "control": control, "stress": stress, "algorithms": algorithms}
     if args.smoke:
         smoke()

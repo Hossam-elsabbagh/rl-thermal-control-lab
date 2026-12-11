@@ -113,7 +113,13 @@ beside these intervals.
 Use the Python interpreter from the 3.11 CPU environment. The stage commands
 use the same five training seed identities and checkpoint every validation
 interval. Re-running a stage resumes partial runs. Run only one copy of a
-given stage in the same workspace.
+given stage in the same workspace. The full and stage commands default to
+three independent CPU seed workers. Use --jobs 1 when memory is constrained.
+Every seed still runs its own smoke and full transition budget. Independent
+SAC runs are scheduled early in the algorithm stage because they take the
+longest on this CPU. The [SAC resume check](../results/v3/sac_resume_verification.json)
+records the initial checkpoint failure and recovery. On resume, the optimizer
+and replay buffer are restored and the simulator starts a fresh episode.
 
 | Workflow | Windows PowerShell | Linux |
 | --- | --- | --- |

@@ -83,3 +83,22 @@ def test_online_identification_recovers_effective_coefficients_under_excitation(
     assert estimator.beta == pytest.approx(target, rel=.025)
     assert estimator.updates >= 150
     assert np.linalg.eigvalsh(estimator.covariance).min() > 0.
+
+
+def test_sac_replay_checkpoint_round_trip(tmp_path):
+    from stable_baselines3 import SAC
+
+    from scripts.train_tariff_v3 import restore_replay, save_replay
+
+    env = TariffEnvV3()
+    obs, _ = env.reset(seed=11)
+    policy = SAC("MlpPolicy", env, buffer_size=8, seed=11, device="cpu")
+    buffer = policy.replay_buffer
+    action = np.array([[.23]], dtype=np.float32)
+    buffer.add(obs[None], obs[None], action, np.array([3.]), np.array([False]), [{}])
+    save_replay(policy, tmp_path)
+    buffer.reset()
+    restore_replay(policy, tmp_path)
+    assert policy.replay_buffer.pos == 1
+    assert policy.replay_buffer.rewards[0, 0] == 3.
+    np.testing.assert_array_equal(policy.replay_buffer.actions[0], action)

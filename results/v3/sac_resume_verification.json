@@ -1,0 +1,15 @@
+{
+  "variant": "frozen_sac_24",
+  "seed": 11,
+  "restored_transitions": 2000,
+  "completed_transitions": 4000,
+  "checkpoint_reloaded": true,
+  "seconds_including_first_segment": 60.2067014000022,
+  "failed_initial_checkpoint": {
+    "observed": true,
+    "bytes": 38,
+    "relative_artifact": "models/v3/tariff/smoke/frozen_sac_24/seed_11/steps_0002000/resume_replay.tmp",
+    "cause": "SB3 open_path rejected gzip.GzipFile as a replay-buffer stream"
+  },
+  "resumed_segment_seconds": 39.43588000000091
+}
