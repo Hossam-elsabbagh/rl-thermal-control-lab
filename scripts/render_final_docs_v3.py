@@ -2,6 +2,7 @@
 import csv
 import json
 from pathlib import Path
+from statistics import mean
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,6 +80,9 @@ def render(lock, status, before, after, verification):
                   f'The verification snapshot at {verification["verified_commit"][:7]} contains '
                   f'{verification["tests"]} local pytest tests. Its GitHub links identify the platform and Docker jobs. '
                   "Size reduction remains pending review of the retention candidates.", "",
+                  "- [Algorithm and forecast learning curves](../results/v3/algorithms_500000_curves.csv)",
+                  "- [Algorithm validation per seed](../results/v3/algorithms_500000_validation_per_seed.csv)",
+                  "- [Robustness cost and comfort frontier](../results/v3/stress_500000_archived_pareto.png)",
                   "- [Final per-seed metrics](../results/v3/final/per_seed.csv)",
                   "- [Final paired comparisons](../results/v3/final/paired_comparisons.csv)",
                   "- [Target evidence](../results/v3/final/target_status.json)",
@@ -100,6 +104,38 @@ def link_documentation():
         if paragraph not in source:
             path.write_text(source.rstrip() + "\n\n" + paragraph + "\n", encoding="utf-8", newline="\n")
 
+
+def append_defense_results(lock, status):
+    validation = read_csv(OUT / "algorithms_500000_validation_per_seed.csv")
+    reference = [row for row in validation if row["variant"] == "frozen_ppo_24"]
+    sac = [row for row in validation if row["variant"] == "frozen_sac_24"]
+    paired = read_csv(FINAL / "paired_comparisons.csv")
+    primary = lock["nominal_primary_selection"]
+    costs = {row["baseline"]: float(row["ppo_minus_baseline"]) for row in paired
+             if row["split"] == "test_final_v3" and row["candidate"] == primary and row["metric"] == "cost"}
+    cross = lock["groups"]["randomized"]["policies"][0]["variant"]
+    path = ROOT / "docs/Oral_Defense.md"
+    text = path.read_text(encoding="utf-8").split("\n## Evidence from the locked evaluation", 1)[0].rstrip()
+    block = [
+        "", "## Evidence from the locked evaluation", "",
+        f'- **PPO and SAC.** On the matched tariff validation split, 24-step PPO averaged '
+        f'{mean(float(r["cost"]) for r in reference):.2f} cost units and SAC averaged '
+        f'{mean(float(r["cost"]) for r in sac):.2f}. Each seed used the full training budget. '
+        '[Per-seed algorithm evidence](../results/v3/algorithms_500000_validation_per_seed.csv).',
+        f'- **Goal reliability.** The locked goal test recorded '
+        f'{status["T1"]["catastrophic_test_failures"]} catastrophic learned-policy episodes. '
+        '[Goal episode outcomes](../results/v3/final/goal_episodes.csv).',
+        f'- **MPC comparison.** The primary tariff controller was {primary}. On the final nominal test, '
+        f'its mean cost difference was {costs["PID"]:+.2f} against PID and '
+        f'{costs["Oracle MPC"]:+.2f} against oracle MPC. '
+        '[Final paired contrasts](../results/v3/final/paired_comparisons.csv).',
+        f'- **Generalization.** Validation selected {cross}. The cross-plant target was '
+        f'{"met" if status["T2"]["met"] else "not met"} across the required development and frozen splits. '
+        '[Target details](../results/v3/final/target_status.json).', "",
+    ]
+    path.write_text(text + "\n" + "\n".join(block), encoding="utf-8", newline="\n")
+
+
 def main():
     status = FINAL / "target_status.json"
     if not status.exists():
@@ -109,6 +145,7 @@ def main():
                     read_json(OUT / "build_verification.json"))
     DEST.write_text(report, encoding="utf-8", newline="\n")
     link_documentation()
+    append_defense_results(read_json(FINAL / "evaluation_lock.json"), read_json(status))
     print(f"Wrote {DEST.relative_to(ROOT)}.")
 
 
