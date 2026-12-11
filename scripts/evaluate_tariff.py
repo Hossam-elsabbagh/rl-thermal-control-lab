@@ -54,8 +54,11 @@ def run(algorithms, smoke=False, forecast=24, profile="frozen"):
     gain = tune_feedforward(validation[:2] if smoke else validation, tariff)
     splits = ("test_v2", "test_ood") if profile == "randomized" else ("test", "robustness")
     suffix = "_".join((profile, str(forecast), *algorithms))
-    output = ROOT / "results/v2" / ("tariff_smoke" if smoke else f"tariff_{suffix}")
-    rows, samples = [], []
+    name = "tariff_smoke" if smoke and suffix == "frozen_24_ppo" else (
+        f"tariff_smoke_{suffix}" if smoke else f"tariff_{suffix}")
+    output = ROOT / "results/v2" / name
+    rows, samples, failures = [], [], []
+    recorded_failures = set()
     for split, supervised in product(splits, (False, True)):
         cases = case_set(split, profile)
         if smoke:
@@ -71,9 +74,15 @@ def run(algorithms, smoke=False, forecast=24, profile="frozen"):
                 rows.append(tags | metrics)
                 if case == cases[0] and (seed is None or seed == seeds[0]):
                     samples.extend(tags | row for row in trace)
+                failure_key = (split, name)
+                if not metrics["successful"] and failure_key not in recorded_failures:
+                    recorded_failures.add(failure_key)
+                    failures.extend(tags | row for row in trace)
         print(f"Evaluated {split}, supervision={supervised}, cases={len(cases)}", flush=True)
     write_csv(output / "episodes.csv", rows)
     write_csv(output / "example_traces.csv", samples)
+    if failures:
+        write_csv(output / "failure_traces.csv", failures)
 
     comparisons = []
     totals = []
@@ -94,9 +103,13 @@ def run(algorithms, smoke=False, forecast=24, profile="frozen"):
             eligible = [p for p in pairs if p[2]["successful"] and p[3]["successful"]
                         and p[3]["minutes_outside"] <= p[2]["minutes_outside"] + 1e-8]
             for metric, subset in product(("cost", "kwh"), ("all", "eligible")):
+                selected = pairs if subset == "all" else eligible
+                positive = [(case, seed, {"percent": 100.}, {"percent": 100. * model[metric] / base[metric]})
+                            for case, seed, base, model in selected if base[metric] > 0]
                 comparisons.append({"split": split, "supervised": supervised, "baseline": baseline,
                                     "candidate": algorithm.upper(), "metric": metric, "subset": subset,
-                                    "summary": paired_summary(pairs if subset == "all" else eligible, metric)})
+                                    "summary": paired_summary(selected, metric),
+                                    "percent_savings_positive_baseline": paired_summary(positive, "percent")})
     write_csv(output / "controller_summary.csv", totals)
     (output / "paired_summary.json").write_text(json.dumps({
         "eligible_rule": "Both complete successfully and candidate outside minutes do not exceed the baseline.",
