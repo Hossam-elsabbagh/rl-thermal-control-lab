@@ -1,0 +1,10 @@
+{
+  "observation_size": 78,
+  "task": "tariff",
+  "observation_spec": "tariff_forecast_v1",
+  "forecast_steps": 24,
+  "algorithm": "ppo",
+  "seed": 47,
+  "split_profile": "randomized",
+  "normalization": "physical"
+}

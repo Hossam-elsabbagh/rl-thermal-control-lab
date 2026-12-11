@@ -1,0 +1,11 @@
+supervised,controller,unique_runs,pair_budget,study_successes,tariff_successes
+False,Thermostat,64,320,320,320
+False,PID,64,320,320,320
+False,Feed-forward PID,64,320,320,320
+False,MPC (known plant),64,320,0,315
+False,PPO,320,320,308,320
+True,Thermostat,64,320,320,320
+True,PID,64,320,320,320
+True,Feed-forward PID,64,320,320,320
+True,MPC (known plant),64,320,0,320
+True,PPO,320,320,308,320

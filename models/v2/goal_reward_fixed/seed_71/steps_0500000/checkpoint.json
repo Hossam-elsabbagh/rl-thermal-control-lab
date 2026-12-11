@@ -1,0 +1,6 @@
+{
+  "task": "goal",
+  "observation_spec": "legacy_goal",
+  "observation_size": 18,
+  "reward_mode": "time_penalty"
+}

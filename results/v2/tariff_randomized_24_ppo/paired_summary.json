@@ -1,0 +1,3593 @@
+{
+  "eligible_rule": "Both complete successfully and candidate outside minutes do not exceed the baseline.",
+  "resamples": 10000,
+  "forecast_steps_for_models": 24,
+  "baseline_forecast_steps": 24,
+  "feedforward_gain": 0.5,
+  "comparisons": [
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -2.7147028296215137,
+        "ci95": [
+          -4.6343686547769405,
+          -0.9421527324247904
+        ],
+        "effect_dz": -0.6852511151165296,
+        "wilcoxon": {
+          "p": 0.009185791015625,
+          "rank_biserial": -0.7205882352941176,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -2.718608094003838,
+          "29": -5.612433607882043,
+          "47": -0.722379615372386,
+          "71": -0.3993704023893949,
+          "101": -4.120722428459905
+        },
+        "seed_sd": 2.219451850419067
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -7.438550341550944,
+        "ci95": [
+          -12.695010315834633,
+          -2.6498396413350243
+        ],
+        "effect_dz": -0.6902599367074154,
+        "wilcoxon": {
+          "p": 0.009185791015625,
+          "rank_biserial": -0.7205882352941176,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -8.340279844196376,
+          "29": -13.915362747911255,
+          "47": -3.438848714798662,
+          "71": -1.6975154158806935,
+          "101": -9.800744984967736
+        },
+        "seed_sd": 4.932019710456394
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -2.105382056526705,
+        "ci95": [
+          -4.491313467500528,
+          0.015471173296602738
+        ],
+        "effect_dz": -0.48397664486558295,
+        "wilcoxon": {
+          "p": 0.146484375,
+          "rank_biserial": -0.4725274725274725,
+          "nonzero": 13
+        },
+        "cases": 13,
+        "pairs": 60,
+        "conclusion": "no significant difference",
+        "per_seed": {
+          "11": -2.2689265182109626,
+          "29": -3.5758871282405393,
+          "47": -0.41144949088256766,
+          "71": 0.26752622597140757,
+          "101": -3.412204668922611
+        },
+        "seed_sd": 1.742373198221127
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -6.947989028538808,
+        "ci95": [
+          -13.62296262387737,
+          -1.112914124714979
+        ],
+        "effect_dz": -0.5708294874052582,
+        "wilcoxon": {
+          "p": 0.09423828125,
+          "rank_biserial": -0.5384615384615384,
+          "nonzero": 13
+        },
+        "cases": 13,
+        "pairs": 60,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -7.666171717220783,
+          "29": -9.40254464120616,
+          "47": -3.2739243869202896,
+          "71": -0.941329572927883,
+          "101": -8.058685870377728
+        },
+        "seed_sd": 3.5891099279716534
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -2.2176884221011024,
+        "ci95": [
+          -3.610744753624445,
+          -0.904960332725629
+        ],
+        "effect_dz": -0.7658731644922767,
+        "wilcoxon": {
+          "p": 0.010986328125,
+          "rank_biserial": -0.7058823529411765,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -2.1913464442555037,
+          "29": -3.5253603107885203,
+          "47": -1.45387720430183,
+          "71": -0.9124205565203385,
+          "101": -3.005437594639319
+        },
+        "seed_sd": 1.074520847220815
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -9.634994835016354,
+        "ci95": [
+          -15.970444096546473,
+          -3.7834485645894547
+        ],
+        "effect_dz": -0.7364429346075787,
+        "wilcoxon": {
+          "p": 0.009185791015625,
+          "rank_biserial": -0.7205882352941176,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -10.612247944124626,
+          "29": -14.861282160781647,
+          "47": -6.99397506180743,
+          "71": -3.713129744989409,
+          "101": -11.994339263378663
+        },
+        "seed_sd": 4.355429960673267
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -1.6661025392478224,
+        "ci95": [
+          -3.2333787803065657,
+          -0.25214578198412485
+        ],
+        "effect_dz": -0.5737735740351575,
+        "wilcoxon": {
+          "p": 0.146484375,
+          "rank_biserial": -0.4725274725274725,
+          "nonzero": 13
+        },
+        "cases": 13,
+        "pairs": 60,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -1.6605070212787352,
+          "29": -2.213216316905254,
+          "47": -1.0246213503583013,
+          "71": -0.4932132255432762,
+          "101": -2.0588643581790893
+        },
+        "seed_sd": 0.7221291901317334
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -8.847614393244637,
+        "ci95": [
+          -16.926891302649516,
+          -1.784519109992832
+        ],
+        "effect_dz": -0.5990239849461423,
+        "wilcoxon": {
+          "p": 0.10986328125,
+          "rank_biserial": -0.5164835164835165,
+          "nonzero": 13
+        },
+        "cases": 13,
+        "pairs": 60,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -9.443210991523397,
+          "29": -10.076580213816133,
+          "47": -6.203628244855115,
+          "71": -3.002263982815978,
+          "101": -8.513202888153298
+        },
+        "seed_sd": 2.886952873945342
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -7.516215734579898,
+        "ci95": [
+          -13.027312219809529,
+          -2.921975860955837
+        ],
+        "effect_dz": -0.6970050072909657,
+        "wilcoxon": {
+          "p": 0.005157470703125,
+          "rank_biserial": -0.7647058823529411,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -7.520120998962223,
+          "29": -10.413946512840427,
+          "47": -5.5238925203307705,
+          "71": -5.200883307347779,
+          "101": -8.92223533341829
+        },
+        "seed_sd": 2.219451850419067
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -28.408221541506563,
+        "ci95": [
+          -53.13485861474091,
+          -10.357369160950096
+        ],
+        "effect_dz": -0.6165064523500117,
+        "wilcoxon": {
+          "p": 0.004180908203125,
+          "rank_biserial": -0.7794117647058824,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -29.994926687908425,
+          "29": -37.5769235927969,
+          "47": -22.4699936424684,
+          "71": -20.42420739434758,
+          "101": -31.57505639001149
+        },
+        "seed_sd": 6.993186075881455
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -7.301821836598078,
+        "ci95": [
+          -12.838030871070103,
+          -2.74358893395831
+        ],
+        "effect_dz": -0.6795393028047039,
+        "wilcoxon": {
+          "p": 0.00762939453125,
+          "rank_biserial": -0.7352941176470589,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 74,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -7.520120998962223,
+          "29": -9.675719164511197,
+          "47": -5.5238925203307705,
+          "71": -5.342136001843845,
+          "101": -8.892700189720996
+        },
+        "seed_sd": 1.9477969182687742
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -28.18446390489862,
+        "ci95": [
+          -52.961932297503445,
+          -10.097988750701843
+        ],
+        "effect_dz": -0.6097979414362696,
+        "wilcoxon": {
+          "p": 0.004180908203125,
+          "rank_biserial": -0.7794117647058824,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 74,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -29.994926687908425,
+          "29": -38.320280670554126,
+          "47": -22.4699936424684,
+          "71": -21.74612361681066,
+          "101": -31.096091949379478
+        },
+        "seed_sd": 6.839846871612391
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -5.088285672097689,
+        "ci95": [
+          -8.652126762331607,
+          -2.153052261038652
+        ],
+        "effect_dz": -0.7354582151469947,
+        "wilcoxon": {
+          "p": 0.004180908203125,
+          "rank_biserial": -0.7794117647058824,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -5.06194369425209,
+          "29": -6.3959575607851065,
+          "47": -4.324474454298416,
+          "71": -3.7830178065169244,
+          "101": -5.876034844635905
+        },
+        "seed_sd": 1.074520847220815
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -30.9668300749384,
+        "ci95": [
+          -57.18404190217236,
+          -12.104681809693322
+        ],
+        "effect_dz": -0.641006093461249,
+        "wilcoxon": {
+          "p": 0.002685546875,
+          "rank_biserial": -0.8088235294117647,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -32.57288179519259,
+          "29": -38.194045597761786,
+          "47": -27.133629491100866,
+          "71": -23.251138170676043,
+          "101": -33.68245531996071
+        },
+        "seed_sd": 5.839777287925998
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -5.051598913394112,
+        "ci95": [
+          -8.651027721358584,
+          -2.115359356789321
+        ],
+        "effect_dz": -0.7266336279088776,
+        "wilcoxon": {
+          "p": 0.004180908203125,
+          "rank_biserial": -0.7794117647058824,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 74,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -5.06194369425209,
+          "29": -6.299478949716444,
+          "47": -4.324474454298416,
+          "71": -3.9155490281542162,
+          "101": -5.734231006558658
+        },
+        "seed_sd": 0.9799758388242876
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -31.126791522159927,
+        "ci95": [
+          -57.50652676817884,
+          -12.075096287287392
+        ],
+        "effect_dz": -0.6407424171680045,
+        "wilcoxon": {
+          "p": 0.002685546875,
+          "rank_biserial": -0.8088235294117647,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 74,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -32.57288179519259,
+          "29": -39.61566240961345,
+          "47": -27.133629491100866,
+          "71": -24.61177763469036,
+          "101": -32.01871623739865
+        },
+        "seed_sd": 5.773172210148402
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -6.8666716982957965,
+        "ci95": [
+          -12.454669949990967,
+          -2.1480981333348748
+        ],
+        "effect_dz": -0.6247249144003177,
+        "wilcoxon": {
+          "p": 0.03863525390625,
+          "rank_biserial": -0.5882352941176471,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -6.870576962678122,
+          "29": -9.764402476556327,
+          "47": -4.874348484046669,
+          "71": -4.551339271063678,
+          "101": -8.272691297134187
+        },
+        "seed_sd": 2.219451850419068
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -26.61781632644263,
+        "ci95": [
+          -50.67228305260492,
+          -8.98023507179837
+        ],
+        "effect_dz": -0.5944596462403519,
+        "wilcoxon": {
+          "p": 0.010986328125,
+          "rank_biserial": -0.7058823529411765,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -28.180010177844334,
+          "29": -35.666324345345494,
+          "47": -20.769216552458545,
+          "71": -18.732325534096965,
+          "101": -29.741205022467817
+        },
+        "seed_sd": 6.900336736282867
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -6.652277800313977,
+        "ci95": [
+          -12.249736006815413,
+          -1.972874744770083
+        ],
+        "effect_dz": -0.6073676958236774,
+        "wilcoxon": {
+          "p": 0.03863525390625,
+          "rank_biserial": -0.5882352941176471,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 74,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -6.870576962678122,
+          "29": -9.01801633244672,
+          "47": -4.874348484046669,
+          "71": -4.612988057120757,
+          "101": -8.209002900118286
+        },
+        "seed_sd": 1.9600105588830439
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -26.395415934221496,
+        "ci95": [
+          -50.39966985098049,
+          -8.693858410483323
+        ],
+        "effect_dz": -0.587700109959105,
+        "wilcoxon": {
+          "p": 0.010986328125,
+          "rank_biserial": -0.7058823529411765,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 74,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -28.180010177844334,
+          "29": -36.202012354893185,
+          "47": -20.769216552458545,
+          "71": -19.864689656040955,
+          "101": -29.19223155482245
+        },
+        "seed_sd": 6.717239921292086
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -4.678630636887971,
+        "ci95": [
+          -8.323998228111888,
+          -1.6547277196985244
+        ],
+        "effect_dz": -0.6596805492280976,
+        "wilcoxon": {
+          "p": 0.013092041015625,
+          "rank_biserial": -0.6911764705882353,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -4.652288659042372,
+          "29": -5.98630252557539,
+          "47": -3.9148194190886985,
+          "71": -3.373362771307207,
+          "101": -5.466379809426188
+        },
+        "seed_sd": 1.0745208472208154
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -29.355127851257464,
+        "ci95": [
+          -54.85564221933521,
+          -10.959490850748088
+        ],
+        "effect_dz": -0.6254969717654655,
+        "wilcoxon": {
+          "p": 0.00762939453125,
+          "rank_biserial": -0.7352941176470589,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -30.944611572393647,
+          "29": -36.506904072429144,
+          "47": -25.567437700478056,
+          "71": -21.711134930765247,
+          "101": -32.04555098022123
+        },
+        "seed_sd": 5.781218787530515
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -4.641943878184394,
+        "ci95": [
+          -8.308321208424848,
+          -1.6037502223567452
+        ],
+        "effect_dz": -0.6511934050569114,
+        "wilcoxon": {
+          "p": 0.01824951171875,
+          "rank_biserial": -0.6617647058823529,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 74,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -4.652288659042372,
+          "29": -5.9240216426352115,
+          "47": -3.9148194190886985,
+          "71": -3.451149561793424,
+          "101": -5.302894083719087
+        },
+        "seed_sd": 1.0033861755173183
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -29.514243677485425,
+        "ci95": [
+          -55.108006902142066,
+          -10.90829706281047
+        ],
+        "effect_dz": -0.6251980417467651,
+        "wilcoxon": {
+          "p": 0.00762939453125,
+          "rank_biserial": -0.7352941176470589,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 74,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -30.944611572393647,
+          "29": -37.83115330313912,
+          "47": -25.567437700478056,
+          "71": -22.894331915263223,
+          "101": -30.337704566188247
+        },
+        "seed_sd": 5.729213117826259
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -18.87814365261177,
+        "ci95": [
+          -24.514835972341203,
+          -13.993509466357793
+        ],
+        "effect_dz": -1.7120003810659428,
+        "wilcoxon": {
+          "p": 3.0517578125e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -18.882048916994094,
+          "29": -21.7758744308723,
+          "47": -16.885820438362643,
+          "71": -16.562811225379647,
+          "101": -20.28416325145016
+        },
+        "seed_sd": 2.219451850419068
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -85.1383036641857,
+        "ci95": [
+          -135.3864625675061,
+          -46.49173440563531
+        ],
+        "effect_dz": -0.8980153860957034,
+        "wilcoxon": {
+          "p": 3.0517578125e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -87.72318409043712,
+          "29": -99.82782969768574,
+          "47": -75.64613565381163,
+          "71": -72.70843665622004,
+          "101": -89.78593222277397
+        },
+        "seed_sd": 11.05290776784983
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -18.0701274366236,
+        "ci95": [
+          -23.844106940605446,
+          -13.186223075747225
+        ],
+        "effect_dz": -1.6560484293073308,
+        "wilcoxon": {
+          "p": 6.103515625e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -18.05653511051942,
+          "29": -19.239380781082634,
+          "47": -16.449244027884532,
+          "71": -17.157404808140686,
+          "101": -20.346173421969326
+        },
+        "seed_sd": 1.5689751443488782
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -74.72619583178985,
+        "ci95": [
+          -124.56872856489441,
+          -39.49283198183565
+        ],
+        "effect_dz": -0.8403051319211756,
+        "wilcoxon": {
+          "p": 6.103515625e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -75.73555041606473,
+          "29": -89.98807933212386,
+          "47": -67.32037087604219,
+          "71": -70.51680074949545,
+          "101": -81.77187371754655
+        },
+        "seed_sd": 9.065935889635348
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -12.048651430702478,
+        "ci95": [
+          -15.5751321733002,
+          -9.070644694143772
+        ],
+        "effect_dz": -1.753695341973428,
+        "wilcoxon": {
+          "p": 3.0517578125e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -12.02230945285688,
+          "29": -13.356323319389896,
+          "47": -11.284840212903205,
+          "71": -10.743383565121714,
+          "101": -12.836400603240694
+        },
+        "seed_sd": 1.0745208472208148
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -87.40658138414466,
+        "ci95": [
+          -143.61572462656378,
+          -45.38889274126287
+        ],
+        "effect_dz": -0.8353788045232133,
+        "wilcoxon": {
+          "p": 3.0517578125e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -89.99169955919405,
+          "29": -98.86628807725062,
+          "47": -81.20181036606868,
+          "71": -75.83654132236353,
+          "101": -91.13656759584642
+        },
+        "seed_sd": 9.003964696571854
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -11.44272173900511,
+        "ci95": [
+          -15.02383834453536,
+          -8.528207576008649
+        ],
+        "effect_dz": -1.7175458924442253,
+        "wilcoxon": {
+          "p": 6.103515625e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -11.311578771906197,
+          "29": -12.043032824348899,
+          "47": -10.82669726692894,
+          "71": -10.949252025097145,
+          "101": -12.493160785893922
+        },
+        "seed_sd": 0.719436245584445
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -75.77119973110266,
+        "ci95": [
+          -130.5771321310317,
+          -39.657113998292076
+        ],
+        "effect_dz": -0.7831707643527532,
+        "wilcoxon": {
+          "p": 6.103515625e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -76.51104368617924,
+          "29": -89.98982911512509,
+          "47": -71.02227790177525,
+          "71": -71.2001982372767,
+          "101": -79.16217266045143
+        },
+        "seed_sd": 7.767807675260239
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -3.1353930502812837,
+        "ci95": [
+          -5.204697903223203,
+          -1.241890306914504
+        ],
+        "effect_dz": -0.7434332499801242,
+        "wilcoxon": {
+          "p": 0.00628662109375,
+          "rank_biserial": -0.75,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -3.0201817642994397,
+          "29": -6.03628333110765,
+          "47": -1.1501325580003308,
+          "71": -0.9813154290374297,
+          "101": -4.489052168961567
+        },
+        "seed_sd": 2.1703767352669407
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -9.323966761976926,
+        "ci95": [
+          -15.704185646899536,
+          -3.7115567875823943
+        ],
+        "effect_dz": -0.7357045154914339,
+        "wilcoxon": {
+          "p": 0.00762939453125,
+          "rank_biserial": -0.7352941176470589,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -10.099184408027371,
+          "29": -15.998250718998523,
+          "47": -5.1523619446354765,
+          "71": -3.8798714199298416,
+          "101": -11.49016531829341
+        },
+        "seed_sd": 4.921379526323301
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -2.4553685651689663,
+        "ci95": [
+          -4.738263490566154,
+          -0.35155367886372013
+        ],
+        "effect_dz": -0.5606042714677724,
+        "wilcoxon": {
+          "p": 0.0784912109375,
+          "rank_biserial": -0.5428571428571428,
+          "nonzero": 14
+        },
+        "cases": 14,
+        "pairs": 65,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -2.6568472495003475,
+          "29": -3.9878365171686547,
+          "47": -0.8814676868232907,
+          "71": -0.16769937812329103,
+          "101": -3.6774184696773213
+        },
+        "seed_sd": 1.690343105392847
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -7.7325588849652,
+        "ci95": [
+          -14.02589948472574,
+          -2.058711294121904
+        ],
+        "effect_dz": -0.6413302866721853,
+        "wilcoxon": {
+          "p": 0.0494384765625,
+          "rank_biserial": -0.6,
+          "nonzero": 14
+        },
+        "cases": 14,
+        "pairs": 65,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -8.526450290688464,
+          "29": -10.436311073933538,
+          "47": -4.318461064958286,
+          "71": -1.9199124743490685,
+          "101": -8.789576129841286
+        },
+        "seed_sd": 3.5403062895824164
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -2.4245077680754203,
+        "ci95": [
+          -3.8969953444389147,
+          -1.0709643471424095
+        ],
+        "effect_dz": -0.80899190331339,
+        "wilcoxon": {
+          "p": 0.009185791015625,
+          "rank_biserial": -0.7205882352941176,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -2.3187264497277935,
+          "29": -3.7418321013172307,
+          "47": -1.6603611017049338,
+          "71": -1.2266586041092882,
+          "101": -3.1749605835178563
+        },
+        "seed_sd": 1.0402494006015228
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -11.344206930035611,
+        "ci95": [
+          -18.804763067721805,
+          -4.717107352785049
+        ],
+        "effect_dz": -0.7647616725088935,
+        "wilcoxon": {
+          "p": 0.009185791015625,
+          "rank_biserial": -0.7205882352941176,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -12.157748714786898,
+          "29": -16.664734312724086,
+          "47": -8.547030918423694,
+          "71": -5.822253602001221,
+          "101": -13.529267102242152
+        },
+        "seed_sd": 4.244423165123992
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -1.9523827923861408,
+        "ci95": [
+          -3.5027467693162686,
+          -0.5200849118432322
+        ],
+        "effect_dz": -0.6533170740037343,
+        "wilcoxon": {
+          "p": 0.0784912109375,
+          "rank_biserial": -0.5428571428571428,
+          "nonzero": 14
+        },
+        "cases": 14,
+        "pairs": 65,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -1.9786147482468859,
+          "29": -2.5982450834254425,
+          "47": -1.3689657402760136,
+          "71": -0.7681558155248268,
+          "101": -2.345458375812459
+        },
+        "seed_sd": 0.7443805509024443
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -9.98737974851488,
+        "ci95": [
+          -17.742940191212142,
+          -3.115996143128948
+        ],
+        "effect_dz": -0.6740230737690475,
+        "wilcoxon": {
+          "p": 0.0579833984375,
+          "rank_biserial": -0.580952380952381,
+          "nonzero": 14
+        },
+        "cases": 14,
+        "pairs": 65,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -10.677822130499314,
+          "29": -11.726307261863646,
+          "47": -7.585775326188928,
+          "71": -4.133678383648383,
+          "101": -9.803545045313367
+        },
+        "seed_sd": 3.014317075514241
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -7.447245441061658,
+        "ci95": [
+          -12.900801732466023,
+          -2.9342375864677614
+        ],
+        "effect_dz": -0.6990479854836932,
+        "wilcoxon": {
+          "p": 0.005157470703125,
+          "rank_biserial": -0.7647058823529411,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -7.332034155079814,
+          "29": -10.348135721888022,
+          "47": -5.461984948780705,
+          "71": -5.293167819817803,
+          "101": -8.80090455974194
+        },
+        "seed_sd": 2.1703767352669403
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -28.08338264697848,
+        "ci95": [
+          -52.630814293060006,
+          -10.374906386376576
+        ],
+        "effect_dz": -0.6164317188725166,
+        "wilcoxon": {
+          "p": 0.004180908203125,
+          "rank_biserial": -0.7794117647058824,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -29.239950469899618,
+          "29": -36.92871163706013,
+          "47": -22.264389175994623,
+          "71": -20.877941735079464,
+          "101": -31.105920216858564
+        },
+        "seed_sd": 6.604776513693573
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -6.603955785013815,
+        "ci95": [
+          -12.42347590993959,
+          -1.9732453481141154
+        ],
+        "effect_dz": -0.6148636703352055,
+        "wilcoxon": {
+          "p": 0.01507568359375,
+          "rank_biserial": -0.7,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -6.5903634589096365,
+          "29": -8.387979038188522,
+          "47": -4.983072376274742,
+          "71": -4.846745658146926,
+          "101": -8.325352123229585
+        },
+        "seed_sd": 1.7218153541288477
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -24.549403945154367,
+        "ci95": [
+          -50.19813138763161,
+          -7.100358030989714
+        ],
+        "effect_dz": -0.540586811818071,
+        "wilcoxon": {
+          "p": 0.00836181640625,
+          "rank_biserial": -0.75,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -25.33347639793116,
+          "29": -31.7667906053545,
+          "47": -19.736642591011062,
+          "71": -19.200378547835125,
+          "101": -27.719962439551352
+        },
+        "seed_sd": 5.346225590477024
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -5.047223564704385,
+        "ci95": [
+          -8.570544887131156,
+          -2.1776234865247237
+        ],
+        "effect_dz": -0.7405622178292333,
+        "wilcoxon": {
+          "p": 0.004180908203125,
+          "rank_biserial": -0.7794117647058824,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -4.9414422463567576,
+          "29": -6.364547897946196,
+          "47": -4.283076898333897,
+          "71": -3.849374400738252,
+          "101": -5.79767638014682
+        },
+        "seed_sd": 1.040249400601523
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -30.709859892955684,
+        "ci95": [
+          -56.818858225880966,
+          -12.124002770373176
+        ],
+        "effect_dz": -0.6420350931164187,
+        "wilcoxon": {
+          "p": 0.002685546875,
+          "rank_biserial": -0.8088235294117647,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -31.88328109889069,
+          "29": -37.6163762697478,
+          "47": -26.94987327914039,
+          "71": -23.8350762493893,
+          "101": -33.264692567610226
+        },
+        "seed_sd": 5.408424106586786
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -4.484904443946707,
+        "ci95": [
+          -8.141589338170292,
+          -1.521554741128627
+        ],
+        "effect_dz": -0.6592737450001469,
+        "wilcoxon": {
+          "p": 0.00836181640625,
+          "rank_biserial": -0.75,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -4.353761476847791,
+          "29": -5.361108127349758,
+          "47": -3.8688799718705384,
+          "71": -3.449916641481318,
+          "101": -5.187510917278979
+        },
+        "seed_sd": 0.8247731939349803
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -27.081468674354554,
+        "ci95": [
+          -53.693575869116316,
+          -8.836055224352124
+        ],
+        "effect_dz": -0.571184557568785,
+        "wilcoxon": {
+          "p": 0.00537109375,
+          "rank_biserial": -0.7833333333333333,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -27.660799883477548,
+          "29": -33.0038178644498,
+          "47": -23.903118709334844,
+          "71": -21.310196611993135,
+          "101": -27.827364423901294
+        },
+        "seed_sd": 4.438364077332689
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -6.803505489248549,
+        "ci95": [
+          -12.310869894319364,
+          -2.156022209789208
+        ],
+        "effect_dz": -0.6261900592012993,
+        "wilcoxon": {
+          "p": 0.03863525390625,
+          "rank_biserial": -0.5882352941176471,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -6.688294203266705,
+          "29": -9.704395770074914,
+          "47": -4.818244996967595,
+          "71": -4.649427868004694,
+          "101": -8.15716460792883
+        },
+        "seed_sd": 2.1703767352669407
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -26.342542742782328,
+        "ci95": [
+          -50.2504305396894,
+          -9.021006192919115
+        ],
+        "effect_dz": -0.5944671954577537,
+        "wilcoxon": {
+          "p": 0.010986328125,
+          "rank_biserial": -0.7058823529411765,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -27.483731946672616,
+          "29": -35.07960935302684,
+          "47": -20.6062743162866,
+          "71": -19.221229745126095,
+          "101": -29.3218683527995
+        },
+        "seed_sd": 6.5217501698706
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -5.935688364312755,
+        "ci95": [
+          -11.827594386107751,
+          -1.1586023829760363
+        ],
+        "effect_dz": -0.5424714583957408,
+        "wilcoxon": {
+          "p": 0.072998046875,
+          "rank_biserial": -0.5333333333333333,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -5.922096038208575,
+          "29": -7.706192075954481,
+          "47": -4.31480495557368,
+          "71": -4.089870430755115,
+          "101": -7.619154546514516
+        },
+        "seed_sd": 1.7322741419323786
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -22.846592115252168,
+        "ci95": [
+          -47.741648509247796,
+          -5.764067430173866
+        ],
+        "effect_dz": -0.5179889212990619,
+        "wilcoxon": {
+          "p": 0.02154541015625,
+          "rank_biserial": -0.6666666666666666,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -23.62242450294967,
+          "29": -29.777038915915046,
+          "47": -18.106345794482113,
+          "71": -17.375171982174688,
+          "101": -25.895056677916575
+        },
+        "seed_sd": 5.250560251166469
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -4.641441537926825,
+        "ci95": [
+          -8.252586476426819,
+          -1.6597432790042956
+        ],
+        "effect_dz": -0.6638024197370629,
+        "wilcoxon": {
+          "p": 0.013092041015625,
+          "rank_biserial": -0.6911764705882353,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -4.5356602195791975,
+          "29": -5.9587658711686355,
+          "47": -3.8772948715563382,
+          "71": -3.4435923739606924,
+          "101": -5.391894353369261
+        },
+        "seed_sd": 1.040249400601523
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -29.147504234645872,
+        "ci95": [
+          -54.51029867919116,
+          -10.911950785705228
+        ],
+        "effect_dz": -0.6266630493930039,
+        "wilcoxon": {
+          "p": 0.00762939453125,
+          "rank_biserial": -0.7352941176470589,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -30.311847418760248,
+          "29": -35.98682541709437,
+          "47": -25.428268609862908,
+          "71": -22.332236621886373,
+          "101": -31.678343105625448
+        },
+        "seed_sd": 5.357652026404076
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -4.06123054886893,
+        "ci95": [
+          -7.763431629803828,
+          -0.9820584495811736
+        ],
+        "effect_dz": -0.5821868048945321,
+        "wilcoxon": {
+          "p": 0.03533935546875,
+          "rank_biserial": -0.6166666666666667,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -3.930087581770015,
+          "29": -4.970977056110825,
+          "47": -3.4452060767927617,
+          "71": -2.9651304574919104,
+          "101": -4.73960508117864
+        },
+        "seed_sd": 0.8474861068896956
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -25.531821945012933,
+        "ci95": [
+          -51.31150822062954,
+          -7.6958909976728425
+        ],
+        "effect_dz": -0.5550549142442636,
+        "wilcoxon": {
+          "p": 0.01507568359375,
+          "rank_biserial": -0.7,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -26.107218003251507,
+          "29": -31.31375699552616,
+          "47": -22.388512448676497,
+          "71": -19.63237652654048,
+          "101": -26.20780090858145
+        },
+        "seed_sd": 4.418570985954359
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -18.71525336329347,
+        "ci95": [
+          -24.211025305381643,
+          -13.955138017563703
+        ],
+        "effect_dz": -1.7314010983373855,
+        "wilcoxon": {
+          "p": 3.0517578125e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -18.600042077311628,
+          "29": -21.616143644119838,
+          "47": -16.72999287101252,
+          "71": -16.56117574204962,
+          "101": -20.068912481973754
+        },
+        "seed_sd": 2.1703767352669394
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -83.16005626211614,
+        "ci95": [
+          -131.63276098440517,
+          -46.23316570228271
+        ],
+        "effect_dz": -0.914639943137544,
+        "wilcoxon": {
+          "p": 3.0517578125e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -84.98056994728572,
+          "29": -97.09072519874219,
+          "47": -74.06760998181863,
+          "71": -72.06867684424368,
+          "101": -87.59269933849045
+        },
+        "seed_sd": 10.280046309399554
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -18.00627005355934,
+        "ci95": [
+          -23.723679737438953,
+          -13.169275739541076
+        ],
+        "effect_dz": -1.6645793045390878,
+        "wilcoxon": {
+          "p": 6.103515625e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -17.99267772745516,
+          "29": -19.20393113056993,
+          "47": -16.385386644820265,
+          "71": -17.085103157276578,
+          "101": -20.27878768393446
+        },
+        "seed_sd": 1.5738050558802992
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -73.94191388758698,
+        "ci95": [
+          -122.71209103043995,
+          -39.38812209490482
+        ],
+        "effect_dz": -0.8496493056420622,
+        "wilcoxon": {
+          "p": 6.103515625e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -74.93632260448841,
+          "29": -89.13093418195108,
+          "47": -66.590438159494,
+          "71": -69.6776461204906,
+          "101": -80.89607315155149
+        },
+        "seed_sd": 9.024038879717391
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -11.948856621605554,
+        "ci95": [
+          -15.38610518699423,
+          -9.055417684930674
+        ],
+        "effect_dz": -1.7856803935853407,
+        "wilcoxon": {
+          "p": 3.0517578125e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -11.843075303257926,
+          "29": -13.266180954847364,
+          "47": -11.184709955235066,
+          "71": -10.75100745763942,
+          "101": -12.69930943704799
+        },
+        "seed_sd": 1.040249400601524
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -85.56629231155156,
+        "ci95": [
+          -139.82282624097482,
+          -45.33160980184939
+        ],
+        "effect_dz": -0.8511291627932799,
+        "wilcoxon": {
+          "p": 3.0517578125e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 80,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -87.39721178054889,
+          "29": -96.31110981619511,
+          "47": -79.66602556087457,
+          "71": -75.38113253803759,
+          "101": -89.07598186210171
+        },
+        "seed_sd": 8.210845227387379
+      }
+    },
+    {
+      "split": "test_v2",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -11.403002237630211,
+        "ci95": [
+          -14.957170918648464,
+          -8.515390554879565
+        ],
+        "effect_dz": -1.7255552971851713,
+        "wilcoxon": {
+          "p": 6.103515625e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -11.271859270531298,
+          "29": -12.024160530237708,
+          "47": -10.786977765554044,
+          "71": -10.90388179745409,
+          "101": -12.450948489359474
+        },
+        "seed_sd": 0.723546824049488
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -75.02974628677505,
+        "ci95": [
+          -128.60870018096873,
+          -39.46819155485198
+        ],
+        "effect_dz": -0.7929086614224493,
+        "wilcoxon": {
+          "p": 6.103515625e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 15
+        },
+        "cases": 15,
+        "pairs": 69,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -75.76131863338973,
+          "29": -89.15344581701824,
+          "47": -70.30426176812252,
+          "71": -70.37898847547595,
+          "101": -78.3637392622906
+        },
+        "seed_sd": 7.738789870498998
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -7.28312293788174,
+        "ci95": [
+          -12.374120732072242,
+          -2.9136536296965914
+        ],
+        "effect_dz": -0.5493979742412481,
+        "wilcoxon": {
+          "p": 0.0009517744183540344,
+          "rank_biserial": -0.6645161290322581,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -10.158794610100358,
+          "29": -13.91522632800476,
+          "47": -2.6268005806877244,
+          "71": -0.939607071426584,
+          "101": -8.775186099189275
+        },
+        "seed_sd": 5.394489476843153
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -22.243617012684147,
+        "ci95": [
+          -37.08854569115092,
+          -9.485408022782165
+        ],
+        "effect_dz": -0.5641563909079392,
+        "wilcoxon": {
+          "p": 0.0006665531545877457,
+          "rank_biserial": -0.6817204301075269,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -27.86143752138844,
+          "29": -37.48622424521127,
+          "47": -12.885664380495,
+          "71": -7.032503050492233,
+          "101": -25.952255865833795
+        },
+        "seed_sd": 12.212700869313096
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -2.2698132999017213,
+        "ci95": [
+          -6.819122433425493,
+          3.198067378145183
+        ],
+        "effect_dz": -0.2561484485144674,
+        "wilcoxon": {
+          "p": 0.2060546875,
+          "rank_biserial": -0.45454545454545453,
+          "nonzero": 11
+        },
+        "cases": 11,
+        "pairs": 45,
+        "conclusion": "no significant difference",
+        "per_seed": {
+          "11": -9.229267087101334,
+          "47": 2.7885686022790113,
+          "29": -2.1057969323067027,
+          "71": 4.4893683466295595,
+          "101": -0.6652964551869884
+        },
+        "seed_sd": 5.327444445242789
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -3.7253498120243496,
+        "ci95": [
+          -11.469991054399088,
+          4.924805242391235
+        ],
+        "effect_dz": -0.2539323553090611,
+        "wilcoxon": {
+          "p": 0.3203125,
+          "rank_biserial": -0.36363636363636365,
+          "nonzero": 11
+        },
+        "cases": 11,
+        "pairs": 45,
+        "conclusion": "no significant difference",
+        "per_seed": {
+          "11": -13.810291194195734,
+          "47": 2.805577127795884,
+          "29": -1.0655043935335808,
+          "71": 5.4607869058872325,
+          "101": -0.11869360949971508
+        },
+        "seed_sd": 7.424814032390114
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -5.238412048309935,
+        "ci95": [
+          -8.336270516032164,
+          -2.460670913372764
+        ],
+        "effect_dz": -0.6343372142179494,
+        "wilcoxon": {
+          "p": 0.0008718203753232956,
+          "rank_biserial": -0.6688172043010753,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -6.836439685314729,
+          "29": -8.673278088332678,
+          "47": -2.9586885837462114,
+          "71": -1.2456896480005963,
+          "101": -6.477964236155453
+        },
+        "seed_sd": 3.042509568955357
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -22.051181327524667,
+        "ci95": [
+          -35.6566528297342,
+          -10.092549783480969
+        ],
+        "effect_dz": -0.6033600631957522,
+        "wilcoxon": {
+          "p": 0.0005054883658885956,
+          "rank_biserial": -0.6946236559139785,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -27.32352062372645,
+          "29": -34.96566008725484,
+          "47": -14.217179054047572,
+          "71": -6.594492843042315,
+          "101": -27.155054029552144
+        },
+        "seed_sd": 11.411744502654603
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -2.3143518232149445,
+        "ci95": [
+          -5.43278905348623,
+          0.9632721741018699
+        ],
+        "effect_dz": -0.40593940150590857,
+        "wilcoxon": {
+          "p": 0.2060546875,
+          "rank_biserial": -0.45454545454545453,
+          "nonzero": 11
+        },
+        "cases": 11,
+        "pairs": 45,
+        "conclusion": "no significant difference",
+        "per_seed": {
+          "11": -6.211725696423096,
+          "47": -0.06632887689186778,
+          "29": -0.6560890746950275,
+          "71": 1.1241198452892185,
+          "101": -0.3628901659888604
+        },
+        "seed_sd": 2.863335024389099
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -5.634135814715074,
+        "ci95": [
+          -13.65878593547494,
+          2.4503301470760768
+        ],
+        "effect_dz": -0.38926844673782796,
+        "wilcoxon": {
+          "p": 0.2783203125,
+          "rank_biserial": -0.3939393939393939,
+          "nonzero": 11
+        },
+        "cases": 11,
+        "pairs": 45,
+        "conclusion": "no significant difference",
+        "per_seed": {
+          "11": -14.006338573977132,
+          "47": -1.0144059622681851,
+          "29": -0.4307693033668585,
+          "71": 1.7942073479448117,
+          "101": -0.9616746730773096
+        },
+        "seed_sd": 6.300658259720047
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -13.218331825429429,
+        "ci95": [
+          -19.851199229094814,
+          -7.618514624445115
+        ],
+        "effect_dz": -0.7609134733532973,
+        "wilcoxon": {
+          "p": 9.220093488693237e-06,
+          "rank_biserial": -0.8451612903225807,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -16.094003497648046,
+          "29": -19.85043521555245,
+          "47": -8.562009468235413,
+          "71": -6.874815958974273,
+          "101": -14.710394986736963
+        },
+        "seed_sd": 5.3944894768431535
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -35.198746100426085,
+        "ci95": [
+          -51.30385681912963,
+          -21.27709657422467
+        ],
+        "effect_dz": -0.8114560077925114,
+        "wilcoxon": {
+          "p": 5.973502993583679e-06,
+          "rank_biserial": -0.8580645161290322,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -42.54140706175675,
+          "29": -52.688958638866644,
+          "47": -23.970872354398544,
+          "71": -17.80017579743485,
+          "101": -38.992316649673654
+        },
+        "seed_sd": 14.168528325040096
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -12.193316038826518,
+        "ci95": [
+          -20.396414311849462,
+          -5.4981300995854365
+        ],
+        "effect_dz": -0.7579307970162227,
+        "wilcoxon": {
+          "p": 0.000579833984375,
+          "rank_biserial": -0.8970588235294118,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 66,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -18.406502075482063,
+          "47": -7.411835135038811,
+          "71": -5.901180870214472,
+          "29": -12.596620879320186,
+          "101": -10.289074306043183
+        },
+        "seed_sd": 4.918144946829169
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -30.67152523017708,
+        "ci95": [
+          -50.33410131816598,
+          -13.653295587826756
+        ],
+        "effect_dz": -0.7755221333624779,
+        "wilcoxon": {
+          "p": 0.000579833984375,
+          "rank_biserial": -0.8970588235294118,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 66,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -44.99743748379063,
+          "47": -19.334807765658617,
+          "71": -13.130632136060854,
+          "29": -38.464276719316935,
+          "101": -30.261566818414465
+        },
+        "seed_sd": 13.153443052543746
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -8.79427314179751,
+        "ci95": [
+          -13.080544836220778,
+          -5.127116997714864
+        ],
+        "effect_dz": -0.7834279424308777,
+        "wilcoxon": {
+          "p": 7.994472980499268e-06,
+          "rank_biserial": -0.8494623655913979,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -10.392300778802301,
+          "29": -12.229139181820251,
+          "47": -6.514549677233785,
+          "71": -4.80155074148817,
+          "101": -10.033825329643026
+        },
+        "seed_sd": 3.0425095689553565
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -34.91278052477447,
+        "ci95": [
+          -50.14593845303026,
+          -21.219045578086618
+        ],
+        "effect_dz": -0.8376572436603369,
+        "wilcoxon": {
+          "p": 1.218356192111969e-05,
+          "rank_biserial": -0.8365591397849462,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -41.02336513376286,
+          "29": -48.88687691809905,
+          "47": -26.227403098363357,
+          "71": -18.29429395939857,
+          "101": -40.13196351424854
+        },
+        "seed_sd": 12.363902722380375
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -7.721457498523664,
+        "ci95": [
+          -13.057270156758024,
+          -3.4212509520092826
+        ],
+        "effect_dz": -0.7396271953705084,
+        "wilcoxon": {
+          "p": 0.001007080078125,
+          "rank_biserial": -0.8676470588235294,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 66,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -11.320886304171713,
+          "47": -5.515101473850468,
+          "71": -3.9638032372933756,
+          "29": -7.218066486218059,
+          "101": -6.415453967661028
+        },
+        "seed_sd": 2.7576481259651033
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -28.93749731338783,
+        "ci95": [
+          -47.08742299312724,
+          -12.762253457072932
+        ],
+        "effect_dz": -0.7747844965212769,
+        "wilcoxon": {
+          "p": 0.001312255859375,
+          "rank_biserial": -0.8529411764705882,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 66,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -40.86816690848025,
+          "47": -20.749258238495955,
+          "71": -12.857876607570088,
+          "29": -35.43899549785641,
+          "101": -31.206071151670447
+        },
+        "seed_sd": 11.322691571382558
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -13.006770545012417,
+        "ci95": [
+          -19.61905774087833,
+          -7.479065410573472
+        ],
+        "effect_dz": -0.757036100123983,
+        "wilcoxon": {
+          "p": 5.144625902175903e-06,
+          "rank_biserial": -0.8623655913978494,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -15.882442217231034,
+          "29": -19.63887393513544,
+          "47": -8.350448187818403,
+          "71": -6.663254678557261,
+          "101": -14.498833706319953
+        },
+        "seed_sd": 5.3944894768431535
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -34.05126883739595,
+        "ci95": [
+          -49.977911600479885,
+          -20.522251163937135
+        ],
+        "effect_dz": -0.7995203583770234,
+        "wilcoxon": {
+          "p": 5.144625902175903e-06,
+          "rank_biserial": -0.8623655913978494,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -41.31568391789551,
+          "29": -51.29757661376939,
+          "47": -22.957049590945115,
+          "71": -16.93729125726749,
+          "101": -37.74874280710221
+        },
+        "seed_sd": 13.962880267313254
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -13.157309915990234,
+        "ci95": [
+          -21.280442106748232,
+          -6.388257908564997
+        ],
+        "effect_dz": -0.8027758892903303,
+        "wilcoxon": {
+          "p": 0.0003814697265625,
+          "rank_biserial": -0.8954248366013072,
+          "nonzero": 17
+        },
+        "cases": 17,
+        "pairs": 67,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -18.03846028679923,
+          "47": -7.056452311716736,
+          "71": -5.596024676640468,
+          "29": -14.150377601670558,
+          "101": -9.94260564234386
+        },
+        "seed_sd": 5.1314730990816955
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -31.27747160130877,
+        "ci95": [
+          -49.819560575497064,
+          -15.04658776292983
+        ],
+        "effect_dz": -0.8158585789782286,
+        "wilcoxon": {
+          "p": 0.0002899169921875,
+          "rank_biserial": -0.9084967320261438,
+          "nonzero": 17
+        },
+        "cases": 17,
+        "pairs": 67,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -43.677826136082736,
+          "47": -18.309427345872187,
+          "71": -12.347619183139017,
+          "29": -38.41224351928403,
+          "101": -28.70026484985774
+        },
+        "seed_sd": 13.164200123320937
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -8.731668057172113,
+        "ci95": [
+          -13.021290462982668,
+          -5.113250084899162
+        ],
+        "effect_dz": -0.7814383948634179,
+        "wilcoxon": {
+          "p": 7.994472980499268e-06,
+          "rank_biserial": -0.8494623655913979,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -10.329695694176909,
+          "29": -12.166534097194862,
+          "47": -6.451944592608394,
+          "71": -4.738945656862779,
+          "101": -9.971220245017633
+        },
+        "seed_sd": 3.042509568955357
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -34.451833092832686,
+        "ci95": [
+          -49.56217283306387,
+          -20.97865200977827
+        ],
+        "effect_dz": -0.8376701477154794,
+        "wilcoxon": {
+          "p": 1.218356192111969e-05,
+          "rank_biserial": -0.8365591397849462,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -40.52167264245133,
+          "29": -48.33845468030065,
+          "47": -25.821472948373604,
+          "71": -17.982198914177832,
+          "101": -39.59536627886002
+        },
+        "seed_sd": 12.266510415651982
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -8.465278123328979,
+        "ci95": [
+          -13.762523969490745,
+          -4.061313368960309
+        ],
+        "effect_dz": -0.7897919177986806,
+        "wilcoxon": {
+          "p": 0.0006561279296875,
+          "rank_biserial": -0.869281045751634,
+          "nonzero": 17
+        },
+        "cases": 17,
+        "pairs": 67,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -11.193763033164833,
+          "47": -5.388675961723317,
+          "71": -3.870734593686815,
+          "29": -8.405021547555352,
+          "101": -6.284578078069935
+        },
+        "seed_sd": 2.8486028485536083
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -30.59247697385797,
+        "ci95": [
+          -48.075927611633446,
+          -14.619392966876608
+        ],
+        "effect_dz": -0.8287979869049036,
+        "wilcoxon": {
+          "p": 0.0008392333984375,
+          "rank_biserial": -0.8562091503267973,
+          "nonzero": 17
+        },
+        "cases": 17,
+        "pairs": 67,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -40.43165124183617,
+          "47": -20.374976319837266,
+          "71": -12.695570612613068,
+          "29": -37.06353808468963,
+          "101": -30.585281178081924
+        },
+        "seed_sd": 11.570208843723217
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -26.815346843123354,
+        "ci95": [
+          -34.01476485406797,
+          -20.247935005679224
+        ],
+        "effect_dz": -1.3600874416144952,
+        "wilcoxon": {
+          "p": 1.862645149230957e-09,
+          "rank_biserial": -1.0,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -29.691018515341963,
+          "29": -33.44745023324638,
+          "47": -22.159024485929333,
+          "71": -20.471830976668194,
+          "101": -28.30741000443089
+        },
+        "seed_sd": 5.394489476843155
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -96.69390230250461,
+        "ci95": [
+          -124.972071109274,
+          -70.85874794797789
+        ],
+        "effect_dz": -1.2423108934988893,
+        "wilcoxon": {
+          "p": 1.862645149230957e-09,
+          "rank_biserial": -1.0,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -107.99842791007055,
+          "29": -124.08518465437557,
+          "47": -79.58423026709794,
+          "71": -69.36566709908838,
+          "101": -102.43600158189058
+        },
+        "seed_sd": 22.08291007045251
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -34.41975047811361,
+        "ci95": [
+          -44.44069743040847,
+          -25.16807949779418
+        ],
+        "effect_dz": -1.8258311353952321,
+        "wilcoxon": {
+          "p": 0.000244140625,
+          "rank_biserial": -1.0,
+          "nonzero": 13
+        },
+        "cases": 13,
+        "pairs": 44,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -41.476153308592025,
+          "29": -37.42380458325356,
+          "47": -27.113361269369594,
+          "71": -25.10262711346411,
+          "101": -38.13685342343505
+        },
+        "seed_sd": 7.26646815851623
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -99.23414616774865,
+        "ci95": [
+          -138.8454962819892,
+          -64.38446668931547
+        ],
+        "effect_dz": -1.3660541454188448,
+        "wilcoxon": {
+          "p": 0.000244140625,
+          "rank_biserial": -1.0,
+          "nonzero": 13
+        },
+        "cases": 13,
+        "pairs": 44,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -126.1899478166551,
+          "29": -100.3967896101731,
+          "47": -74.44046053372776,
+          "71": -65.89940764440156,
+          "101": -106.40020625284014
+        },
+        "seed_sd": 24.499398524808292
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -17.757856627358578,
+        "ci95": [
+          -22.419884324510907,
+          -13.544596360003178
+        ],
+        "effect_dz": -1.3908426810151717,
+        "wilcoxon": {
+          "p": 1.862645149230957e-09,
+          "rank_biserial": -1.0,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -19.35588426436338,
+          "29": -21.19272266738132,
+          "47": -15.478133162794853,
+          "71": -13.76513422704924,
+          "101": -18.997408815204096
+        },
+        "seed_sd": 3.0425095689553583
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -98.22448532613562,
+        "ci95": [
+          -128.54232542278538,
+          -70.50557875572187
+        ],
+        "effect_dz": -1.1771342176555508,
+        "wilcoxon": {
+          "p": 1.862645149230957e-09,
+          "rank_biserial": -1.0,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -108.39418012325609,
+          "29": -121.0091774377836,
+          "47": -84.36818308904692,
+          "71": -70.61713385760737,
+          "101": -106.7337521229841
+        },
+        "seed_sd": 20.304774531508095
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": false,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -22.79156413576158,
+        "ci95": [
+          -29.304279408464318,
+          -16.561718191348792
+        ],
+        "effect_dz": -1.8326951310423951,
+        "wilcoxon": {
+          "p": 0.000244140625,
+          "rank_biserial": -1.0,
+          "nonzero": 13
+        },
+        "cases": 13,
+        "pairs": 44,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -26.901477816251145,
+          "29": -23.19352549181043,
+          "47": -19.06709015088744,
+          "71": -16.75303565833279,
+          "101": -25.371378360430853
+        },
+        "seed_sd": 4.260773246128318
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -99.83463710696492,
+        "ci95": [
+          -141.86486669469275,
+          -63.12797487814161
+        ],
+        "effect_dz": -1.310879670230424,
+        "wilcoxon": {
+          "p": 0.000244140625,
+          "rank_biserial": -1.0,
+          "nonzero": 13
+        },
+        "cases": 13,
+        "pairs": 44,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -121.73699340849535,
+          "29": -99.76589781567684,
+          "47": -76.79639032473425,
+          "71": -60.51993580842144,
+          "101": -110.83661750202039
+        },
+        "seed_sd": 25.01456207929389
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -4.04896909558059,
+        "ci95": [
+          -7.912938092554455,
+          -0.3926656690283163
+        ],
+        "effect_dz": -0.3825429818957516,
+        "wilcoxon": {
+          "p": 0.03272089920938015,
+          "rank_biserial": -0.44516129032258067,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -6.689573012674017,
+          "29": -10.678185832413874,
+          "47": 0.6493827591253499,
+          "71": 2.1054148239548143,
+          "101": -5.631884215895226
+        },
+        "seed_sd": 5.323905414464439
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -13.586064810899556,
+        "ci95": [
+          -24.41316751715354,
+          -4.2202817645494415
+        ],
+        "effect_dz": -0.4704666510804285,
+        "wilcoxon": {
+          "p": 0.013663241639733315,
+          "rank_biserial": -0.5096774193548387,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -18.940316878799987,
+          "29": -28.166288381145705,
+          "47": -4.922532610030599,
+          "71": 0.9312831329946628,
+          "101": -16.832469317516157
+        },
+        "seed_sd": 11.593104182068116
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -5.081531846614722,
+        "ci95": [
+          -11.376637531639382,
+          0.9875414990466386
+        ],
+        "effect_dz": -0.4257181639502849,
+        "wilcoxon": {
+          "p": 0.068115234375,
+          "rank_biserial": -0.5824175824175825,
+          "nonzero": 13
+        },
+        "cases": 13,
+        "pairs": 55,
+        "conclusion": "no significant difference",
+        "per_seed": {
+          "11": -12.273530101424415,
+          "47": 0.29351726009326984,
+          "29": -9.326107787686222,
+          "71": 3.3052897120962754,
+          "101": -5.775990029752864
+        },
+        "seed_sd": 6.498490940955846
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -10.269051769236167,
+        "ci95": [
+          -25.12291280175952,
+          1.5144952091084456
+        ],
+        "effect_dz": -0.39816913232236856,
+        "wilcoxon": {
+          "p": 0.10986328125,
+          "rank_biserial": -0.5164835164835165,
+          "nonzero": 13
+        },
+        "cases": 13,
+        "pairs": 55,
+        "conclusion": "no significant difference",
+        "per_seed": {
+          "11": -21.961442956509526,
+          "47": -2.1399060182808682,
+          "29": -18.79142226699938,
+          "71": 4.3592998181184806,
+          "101": -12.033360540187964
+        },
+        "seed_sd": 11.095112517883061
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -3.5110618203186914,
+        "ci95": [
+          -6.230780471456113,
+          -1.0574481816393786
+        ],
+        "effect_dz": -0.48077102351856527,
+        "wilcoxon": {
+          "p": 0.0050126127898693085,
+          "rank_biserial": -0.5741935483870968,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -4.913610079673709,
+          "29": -6.960001688675029,
+          "47": -1.1756435062737878,
+          "71": 0.29304907967262056,
+          "101": -4.799102906643551
+        },
+        "seed_sd": 2.976861439353014
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -15.873261828755506,
+        "ci95": [
+          -27.618923714576873,
+          -5.8012911925496775
+        ],
+        "effect_dz": -0.5108032213265754,
+        "wilcoxon": {
+          "p": 0.0032229889184236526,
+          "rank_biserial": -0.6,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -20.76697651074232,
+          "29": -28.134449680179134,
+          "47": -8.51193192399002,
+          "71": -1.400379434474598,
+          "101": -20.55257159439146
+        },
+        "seed_sd": 10.72187732587965
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "Thermostat",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -4.4470214504452805,
+        "ci95": [
+          -8.969178684903975,
+          -0.39825555782732014
+        ],
+        "effect_dz": -0.5345225537778151,
+        "wilcoxon": {
+          "p": 0.080322265625,
+          "rank_biserial": -0.5604395604395604,
+          "nonzero": 13
+        },
+        "cases": 13,
+        "pairs": 55,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -8.616310800029945,
+          "47": -1.8843600106002163,
+          "29": -6.164236574051682,
+          "71": 0.5631023103082081,
+          "101": -4.672077343833681
+        },
+        "seed_sd": 3.592491815115107
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -12.656346293036854,
+        "ci95": [
+          -27.965633683758284,
+          -0.7078208470729388
+        ],
+        "effect_dz": -0.47547706630371495,
+        "wilcoxon": {
+          "p": 0.09423828125,
+          "rank_biserial": -0.5384615384615384,
+          "nonzero": 13
+        },
+        "cases": 13,
+        "pairs": 55,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -22.75834341877919,
+          "47": -6.576227751301527,
+          "29": -18.68449047341365,
+          "71": 1.0279254977412713,
+          "101": -14.823312427083623
+        },
+        "seed_sd": 9.577071088310706
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -13.346319925403405,
+        "ci95": [
+          -19.895651789954364,
+          -7.883467053158629
+        ],
+        "effect_dz": -0.7834854076264828,
+        "wilcoxon": {
+          "p": 1.4193356037139893e-06,
+          "rank_biserial": -0.896774193548387,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -15.986923842496829,
+          "29": -19.97553666223668,
+          "47": -8.64796807069746,
+          "71": -7.191936005867999,
+          "101": -14.929235045718038
+        },
+        "seed_sd": 5.323905414464438
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -35.53202541188018,
+        "ci95": [
+          -51.5340382348375,
+          -21.799512330802074
+        ],
+        "effect_dz": -0.8261662065323799,
+        "wilcoxon": {
+          "p": 1.6838312149047852e-06,
+          "rank_biserial": -0.8924731182795699,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -42.776358273637925,
+          "29": -52.880290444898556,
+          "47": -24.362690054875678,
+          "71": -18.47435863045087,
+          "101": -39.16642965553785
+        },
+        "seed_sd": 13.985435288342082
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -12.845224876540346,
+        "ci95": [
+          -21.024634456766066,
+          -6.160461503360138
+        ],
+        "effect_dz": -0.8031548876672043,
+        "wilcoxon": {
+          "p": 0.000579833984375,
+          "rank_biserial": -0.8970588235294118,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 66,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -19.047587342518813,
+          "47": -8.086518858764705,
+          "71": -7.086728695059278,
+          "29": -13.028169537536701,
+          "101": -11.27346815167484
+        },
+        "seed_sd": 4.750589978667152
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -26.882826902329676,
+        "ci95": [
+          -45.92853530584028,
+          -11.435293154187011
+        ],
+        "effect_dz": -0.7227838617061622,
+        "wilcoxon": {
+          "p": 0.000579833984375,
+          "rank_biserial": -0.8970588235294118,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 66,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -39.90321621429906,
+          "47": -17.513687663836226,
+          "71": -13.98988242033636,
+          "29": -24.110161622762412,
+          "101": -24.258568766544236
+        },
+        "seed_sd": 9.940521898753286
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -8.886363600224303,
+        "ci95": [
+          -13.083875336394243,
+          -5.348026945725681
+        ],
+        "effect_dz": -0.8085956499095737,
+        "wilcoxon": {
+          "p": 2.348795533180237e-06,
+          "rank_biserial": -0.8838709677419355,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -10.28891185957932,
+          "29": -12.335303468580637,
+          "47": -6.5509452861794,
+          "71": -5.082252700232991,
+          "101": -10.174404686549167
+        },
+        "seed_sd": 2.9768614393530135
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -35.442950769479715,
+        "ci95": [
+          -50.612041240461146,
+          -21.977697075109912
+        ],
+        "effect_dz": -0.8575660638722472,
+        "wilcoxon": {
+          "p": 2.7623027563095093e-06,
+          "rank_biserial": -0.8795698924731182,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -41.21526550698052,
+          "29": -49.210650721493394,
+          "47": -26.74410368380737,
+          "71": -19.54526963264153,
+          "101": -40.49946430247575
+        },
+        "seed_sd": 12.008785478299933
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -8.338443389225949,
+        "ci95": [
+          -13.64518548820701,
+          -3.942104780555029
+        ],
+        "effect_dz": -0.7956602095714104,
+        "wilcoxon": {
+          "p": 0.001007080078125,
+          "rank_biserial": -0.8676470588235294,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 66,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -11.869251206548011,
+          "47": -6.1217802836098345,
+          "71": -4.977210737515719,
+          "29": -7.966472164478207,
+          "101": -7.302251692995044
+        },
+        "seed_sd": 2.6221359721846427
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -25.05001163353613,
+        "ci95": [
+          -41.66908961592129,
+          -10.973329805874815
+        ],
+        "effect_dz": -0.7547930821236587,
+        "wilcoxon": {
+          "p": 0.001312255859375,
+          "rank_biserial": -0.8529411764705882,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 66,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -35.01537421511115,
+          "47": -18.74814077278758,
+          "71": -14.144025896639135,
+          "29": -22.611903242212087,
+          "101": -23.849320967416887
+        },
+        "seed_sd": 7.772838532904479
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -13.047173299482955,
+        "ci95": [
+          -19.609478412394513,
+          -7.639877077148164
+        ],
+        "effect_dz": -0.7710456434553014,
+        "wilcoxon": {
+          "p": 2.348795533180237e-06,
+          "rank_biserial": -0.8838709677419355,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -15.687777216576382,
+          "29": -19.67639003631624,
+          "47": -8.348821444777016,
+          "71": -6.892789379947554,
+          "101": -14.630088419797595
+        },
+        "seed_sd": 5.323905414464439
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -34.09436126215532,
+        "ci95": [
+          -49.89211902165783,
+          -20.709653066796047
+        ],
+        "effect_dz": -0.8085923759608865,
+        "wilcoxon": {
+          "p": 1.4193356037139893e-06,
+          "rank_biserial": -0.896774193548387,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -41.2301184076754,
+          "29": -51.111661067540446,
+          "47": -23.084550356176315,
+          "71": -17.41062371485842,
+          "101": -37.63485276452603
+        },
+        "seed_sd": 13.716829421526857
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -12.453207298553227,
+        "ci95": [
+          -20.645588368847754,
+          -5.853739701067807
+        ],
+        "effect_dz": -0.7829141713304129,
+        "wilcoxon": {
+          "p": 0.000579833984375,
+          "rank_biserial": -0.8970588235294118,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 66,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -18.640468482193267,
+          "47": -7.694501280777586,
+          "71": -6.739704210439508,
+          "29": -12.511614700213766,
+          "101": -10.873712572099087
+        },
+        "seed_sd": 4.725669460869065
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -25.91921308937567,
+        "ci95": [
+          -44.92492320774069,
+          -10.833296037833085
+        ],
+        "effect_dz": -0.7043421407070636,
+        "wilcoxon": {
+          "p": 0.000579833984375,
+          "rank_biserial": -0.8970588235294118,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 66,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -38.83362813379188,
+          "47": -16.646150361448544,
+          "71": -13.330209358870052,
+          "29": -22.464028576814957,
+          "101": -23.021266737883852
+        },
+        "seed_sd": 9.807757498913668
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -8.753885364850285,
+        "ci95": [
+          -12.949886343944554,
+          -5.224710498413537
+        ],
+        "effect_dz": -0.7963732316061007,
+        "wilcoxon": {
+          "p": 2.348795533180237e-06,
+          "rank_biserial": -0.8838709677419355,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -10.156433624205306,
+          "29": -12.202825233206624,
+          "47": -6.4184670508053845,
+          "71": -4.949774464858975,
+          "101": -10.041926451175149
+        },
+        "seed_sd": 2.9768614393530144
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -34.654990000780074,
+        "ci95": [
+          -49.586551728836895,
+          -21.357664725757378
+        ],
+        "effect_dz": -0.8518889332756101,
+        "wilcoxon": {
+          "p": 2.348795533180237e-06,
+          "rank_biserial": -0.8838709677419355,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -40.34575201563188,
+          "29": -48.25814292000161,
+          "47": -26.03630264765842,
+          "71": -19.011193324281216,
+          "101": -39.62355909632723
+        },
+        "seed_sd": 11.844063562151375
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "Feed-forward PID",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -8.190047504415492,
+        "ci95": [
+          -13.528798264712982,
+          -3.7777480709547127
+        ],
+        "effect_dz": -0.7795165129268358,
+        "wilcoxon": {
+          "p": 0.001007080078125,
+          "rank_biserial": -0.8676470588235294,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 66,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -11.718692871345604,
+          "47": -5.973384398799379,
+          "71": -4.859033096556812,
+          "29": -7.719855152852901,
+          "101": -7.139418897682782
+        },
+        "seed_sd": 2.611483283055013
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -24.652875310820967,
+        "ci95": [
+          -41.27623046066142,
+          -10.657488947609886
+        ],
+        "effect_dz": -0.7455573717163976,
+        "wilcoxon": {
+          "p": 0.001678466796875,
+          "rank_biserial": -0.8382352941176471,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 66,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -34.614480065409424,
+          "47": -18.3842288562241,
+          "71": -13.986600599418422,
+          "29": -21.640821486146404,
+          "101": -23.283179848155182
+        },
+        "seed_sd": 7.704867688303721
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "all",
+      "summary": {
+        "difference": -26.363720363563246,
+        "ci95": [
+          -33.44097623499483,
+          -19.895628740019898
+        ],
+        "effect_dz": -1.356298356478765,
+        "wilcoxon": {
+          "p": 1.862645149230957e-09,
+          "rank_biserial": -1.0,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -29.004324280656668,
+          "29": -32.992937100396524,
+          "47": -21.665368508857306,
+          "71": -20.20933644402784,
+          "101": -27.946635483877877
+        },
+        "seed_sd": 5.323905414464437
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -94.18970209849861,
+        "ci95": [
+          -122.33609878155825,
+          -68.81760735761624
+        ],
+        "effect_dz": -1.2263904997649397,
+        "wilcoxon": {
+          "p": 1.862645149230957e-09,
+          "rank_biserial": -1.0,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -105.39246169808729,
+          "29": -121.18539440023459,
+          "47": -77.26802255596392,
+          "71": -67.32227002138171,
+          "101": -99.78036181682552
+        },
+        "seed_sd": 21.758485968358606
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "cost",
+      "subset": "eligible",
+      "summary": {
+        "difference": -30.99682390679119,
+        "ci95": [
+          -39.977332470193396,
+          -23.34323566888575
+        ],
+        "effect_dz": -1.780237207233974,
+        "wilcoxon": {
+          "p": 3.0517578125e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 65,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -37.388633350755214,
+          "29": -32.59674713460134,
+          "47": -25.862482131049507,
+          "71": -23.80912077220522,
+          "101": -32.46724679804327
+        },
+        "seed_sd": 5.521908053093013
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -91.13629894820781,
+        "ci95": [
+          -125.15929001220141,
+          -62.47037083683856
+        ],
+        "effect_dz": -1.364173118087446,
+        "wilcoxon": {
+          "p": 3.0517578125e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 65,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -112.94972740964825,
+          "29": -91.84625292426294,
+          "47": -72.26664696493955,
+          "71": -64.13552693442286,
+          "101": -90.88361025425903
+        },
+        "seed_sd": 19.04015197660555
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "all",
+      "summary": {
+        "difference": -17.450065525602692,
+        "ci95": [
+          -22.081525073232648,
+          -13.277086807411163
+        ],
+        "effect_dz": -1.3874524468522822,
+        "wilcoxon": {
+          "p": 1.862645149230957e-09,
+          "rank_biserial": -1.0,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -18.852613784957715,
+          "29": -20.899005393959033,
+          "47": -15.11464721155779,
+          "71": -13.645954625611383,
+          "101": -18.738106611927556
+        },
+        "seed_sd": 2.9768614393530153
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -96.1867364827183,
+        "ci95": [
+          -127.05022093256184,
+          -68.56055632465406
+        ],
+        "effect_dz": -1.1505058899595082,
+        "wilcoxon": {
+          "p": 1.862645149230957e-09,
+          "rank_biserial": -1.0,
+          "nonzero": 30
+        },
+        "cases": 30,
+        "pairs": 150,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -106.02805473536992,
+          "29": -118.60448505997815,
+          "47": -82.36569049253698,
+          "71": -69.32218882788227,
+          "101": -104.61326329782415
+        },
+        "seed_sd": 19.894337029356937
+      }
+    },
+    {
+      "split": "test_ood",
+      "supervised": true,
+      "baseline": "MPC (known plant)",
+      "candidate": "PPO",
+      "metric": "kwh",
+      "subset": "eligible",
+      "summary": {
+        "difference": -20.50864771977783,
+        "ci95": [
+          -26.322286472894092,
+          -15.400705289409387
+        ],
+        "effect_dz": -1.7992622191833165,
+        "wilcoxon": {
+          "p": 3.0517578125e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 65,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -24.185901611425304,
+          "29": -20.28574188249252,
+          "47": -18.08345569277694,
+          "71": -15.82037490881274,
+          "101": -21.327684568692252
+        },
+        "seed_sd": 3.1816250590928434
+      },
+      "percent_savings_positive_baseline": {
+        "difference": -91.52122382306186,
+        "ci95": [
+          -127.42869563027031,
+          -61.137964724033445
+        ],
+        "effect_dz": -1.2903387838612046,
+        "wilcoxon": {
+          "p": 3.0517578125e-05,
+          "rank_biserial": -1.0,
+          "nonzero": 16
+        },
+        "cases": 16,
+        "pairs": 65,
+        "conclusion": "higher consumption or cost",
+        "per_seed": {
+          "11": -110.05478048007936,
+          "29": -90.43861234379749,
+          "47": -75.63352864394336,
+          "71": -62.21535732831482,
+          "101": -93.96885552599348
+        },
+        "seed_sd": 18.261579127379573
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "steps": 4000,
+  "seed": 11,
+  "variant": "goal_reward_fixed",
+  "mode": "quick",
+  "requested_steps": 4000,
+  "complete": true,
+  "latest": "steps_0004000",
+  "best": "steps_0002000",
+  "best_key": [
+    5,
+    -1,
+    6205.194648149518,
+    -1080.7065662367982,
+    828.8524442589679
+  ],
+  "seconds": 7.794475599999714,
+  "torch_device": "cpu",
+  "environments": 8
+}

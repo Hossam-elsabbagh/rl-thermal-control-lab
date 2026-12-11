@@ -77,20 +77,24 @@ def main():
     for summary in sorted(OUTPUT.glob("tariff_*/paired_summary.json")):
         payload = json.loads(summary.read_text())
         lines.extend(["", f"## {summary.parent.name.replace('_', ' ').title()}", "",
-                      "| Split | Safety | Candidate | Baseline | Cost saved | 95% CI | Wilcoxon p | Pairs |",
-                      "|---|---|---|---|---:|---|---:|---:|"])
+                      "| Split | Safety | Candidate | Baseline | Subset | Cost saved | 95% CI | Wilcoxon p | Pairs | Conclusion |",
+                      "|---|---|---|---|---|---:|---|---:|---:|---|"])
         for row in payload["comparisons"]:
-            if row["metric"] != "cost" or row["subset"] != "all" or not row["summary"]:
+            if row["metric"] != "cost":
+                continue
+            flag = "On" if row["supervised"] else "Off"
+            prefix = f"| {row['split']} | {flag} | {row['candidate']} | {row['baseline']} | {row['subset']} |"
+            if not row["summary"]:
+                lines.append(prefix + " — | — | — | 0 | No eligible pairs |")
                 continue
             stat = row["summary"]
             low, high = stat["ci95"]
-            label = row["split"]
-            flag = "On" if row["supervised"] else "Off"
-            lines.append(f"| {label} | {flag} | {row['candidate']} | {row['baseline']} | "
-                         f"{stat['difference']:.3f} | [{low:.3f}, {high:.3f}] | "
-                         f"{stat['wilcoxon']['p']:.4g} | {stat['pairs']} |")
+            lines.append(prefix + f" {stat['difference']:.3f} | [{low:.3f}, {high:.3f}] | "
+                         f"{stat['wilcoxon']['p']:.4g} | {stat['pairs']} | {stat['conclusion']} |")
         lines.append("")
         lines.append(f"Eligibility for the separate subset: {payload['eligible_rule']}")
+        folder = summary.parent.name
+        lines.append(f"[Controller metrics]({folder}/controller_summary.csv) · [Paired data]({folder}/paired_summary.json)")
     for summary in OUTPUT.glob("sensitivity_*/summary.csv"):
         lines.extend(["", f"## {summary.parent.name.replace('_', ' ').title()}", "",
                       "| Safety | Controller | Study-rule successes | Tariff-rule successes | Pair budget |",

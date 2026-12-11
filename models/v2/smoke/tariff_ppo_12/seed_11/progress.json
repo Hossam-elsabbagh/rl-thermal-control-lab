@@ -1,0 +1,21 @@
+{
+  "steps": 4000,
+  "budget": 4000,
+  "complete": true,
+  "latest": "steps_0004000",
+  "best": "steps_0004000",
+  "best_key": [
+    0,
+    2,
+    2722.471081297086,
+    43.10125040961184
+  ],
+  "seconds": 3.5989018000000215,
+  "task": "tariff",
+  "observation_spec": "tariff_forecast_v1",
+  "forecast_steps": 12,
+  "algorithm": "ppo",
+  "seed": 11,
+  "split_profile": "frozen",
+  "normalization": "physical"
+}
