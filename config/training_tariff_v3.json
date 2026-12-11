@@ -73,6 +73,61 @@
     "frozen_recurrent": {
       "profile": "frozen",
       "algorithm": "recurrent_ppo"
+    },
+    "frozen_residual_ff": {
+      "profile": "frozen",
+      "environment": {
+        "residual": "feedforward_pid"
+      }
+    },
+    "frozen_residual_mpc": {
+      "profile": "frozen",
+      "environment": {
+        "residual": "nominal_mpc"
+      }
+    },
+    "frozen_bc_mpc": {
+      "profile": "frozen",
+      "imitation_weight": 0.08
+    },
+    "stress_scheduled": {
+      "profile": "stress",
+      "constraint": "scheduled",
+      "environment": {
+        "comfort_weight": 65.0
+      }
+    },
+    "stress_lagrangian": {
+      "profile": "stress",
+      "constraint": "lagrangian",
+      "environment": {
+        "comfort_weight": 65.0
+      }
+    },
+    "stress_projection": {
+      "profile": "stress",
+      "environment": {
+        "project_action": true
+      }
+    },
+    "frozen_sac_24": {
+      "profile": "frozen",
+      "algorithm": "sac"
+    }
+  },
+  "sac": {
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "buffer_size": 100000,
+    "batch_size": 256,
+    "learning_starts": 1000,
+    "train_freq": 1,
+    "gradient_steps": 1,
+    "policy_kwargs": {
+      "net_arch": [
+        64,
+        64
+      ]
     }
   }
 }

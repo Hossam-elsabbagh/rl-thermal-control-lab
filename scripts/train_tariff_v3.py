@@ -1,19 +1,23 @@
 """Train full-budget CPU tariff candidates using development validation scenarios only."""
 import argparse
+import gzip
 import json
 from time import perf_counter
 
 import numpy as np
 import torch
 from sb3_contrib import RecurrentPPO
-from stable_baselines3 import PPO
+from stable_baselines3 import PPO, SAC
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv
 
 from environment.scenarios import ROOT, read_split
 from environment.scenarios_v2 import read_split_v2
-from environment.tariff_v3 import TariffEnvV3
+from environment.stress_scenarios_v3 import read_stress
+from environment.plant import DECISION_SECONDS, HORIZON
+from environment.tariff_control_v3 import tariff_environment
+from scripts.behavior_cloning_v3 import ActionImitation
 from scripts.evaluation import summarize
 from scripts.train import save_json
 from scripts.train_goal_v3 import append_records
@@ -22,7 +26,8 @@ from scripts.train_tariff import selection
 
 MODELS = ROOT / "models/v3/tariff"
 RESULTS = ROOT / "results/v3/tariff"
-ALGORITHMS = {"ppo": (PPO, "MlpPolicy"), "recurrent_ppo": (RecurrentPPO, "MlpLstmPolicy")}
+ALGORITHMS = {"ppo": (PPO, "MlpPolicy"), "recurrent_ppo": (RecurrentPPO, "MlpLstmPolicy"),
+              "sac": (SAC, "MlpPolicy")}
 
 
 def configuration():
@@ -32,6 +37,8 @@ def configuration():
 def scenarios(profile, role):
     if profile == "frozen":
         return read_split(role)
+    if profile == "stress":
+        return [*read_split(role), *read_stress(role)]
     if profile == "randomized":
         return read_split_v2(f"{role}_v2")
     raise ValueError(f"Unknown development profile {profile!r}")
@@ -61,14 +68,14 @@ class TariffPolicyV3:
         metadata = json.loads((checkpoint / "checkpoint.json").read_text())
         algorithm = metadata["algorithm"]
         model = ALGORITHMS[algorithm][0].load(checkpoint / "policy.zip", device="cpu")
-        env = TariffEnvV3(**metadata["environment"])
+        env = tariff_environment(**metadata["environment"])
         if metadata["features"] != env.feature_names or model.observation_space != env.observation_space:
             raise ValueError("Saved tariff observation schema differs from the selected implementation.")
         return cls(model, algorithm), metadata
 
 
 def tariff_episode(controller, scenario, environment=None, *, supervise=False, tariff=None):
-    env = TariffEnvV3(supervise=supervise, tariff=tariff, **(environment or {}))
+    env = tariff_environment(supervise=supervise, tariff=tariff, **(environment or {}))
     observation, _ = env.reset(options={"scenario": scenario})
     controller.reset()
     rows = []
@@ -93,17 +100,57 @@ class Validation(BaseCallback):
         self.best_key = tuple(previous["best_key"]) if self.best else None
         self.last = previous.get("steps", 0)
         self.start = perf_counter()
+        self.constraint = metadata.get("constraint")
+        self.multiplier = previous.get("comfort_multiplier")
+        self.violation_seconds = self.observed_seconds = 0.
+        self.imitation = None
+        self.imitation_loss = None
+        self.last_update = self.last
+
+    def _on_training_start(self):
+        if self.metadata.get("imitation_weight") is not None:
+            self.imitation = ActionImitation(self.model.observation_space.shape,
+                                             weight=self.metadata["imitation_weight"], seed=self.metadata["seed"])
+            if self.num_timesteps == 0:
+                self.imitation_loss = self.imitation.update(self.model, 0, 200, 1.)
+        if self.constraint and self.multiplier is None:
+            self.multiplier = self.metadata["environment"]["comfort_weight"]
+        if self.multiplier is not None:
+            self.training_env.env_method("set_comfort_weight", self.multiplier)
 
     def _on_step(self):
+        if self.constraint:
+            for info in self.locals["infos"]:
+                uncompleted = HORIZON * DECISION_SECONDS - info["seconds"] if info["end_reason"] == "catastrophic" else 0.
+                self.observed_seconds += info["duration_s"] + uncompleted
+                self.violation_seconds += info["outside_s"] + uncompleted
         return True
 
+    def update_training_objective(self):
+        if self.num_timesteps <= self.last_update:
+            return
+        self.last_update = self.num_timesteps
+        if self.imitation is not None:
+            self.imitation_loss = self.imitation.update(self.model, self.num_timesteps, 1, self.imitation.weight)
+        if self.constraint == "scheduled":
+            progress = self.num_timesteps / self.budget
+            self.multiplier = 65. + 195. * progress
+        elif self.constraint == "lagrangian" and self.observed_seconds:
+            residual = self.violation_seconds / self.observed_seconds - .01
+            self.multiplier = float(np.clip(self.multiplier + 12. * residual, 0., 2500.))
+        if self.multiplier is not None:
+            self.training_env.env_method("set_comfort_weight", self.multiplier)
+        self.violation_seconds = self.observed_seconds = 0.
+
     def _on_rollout_start(self):
+        self.update_training_objective()
         if self.num_timesteps >= self.last + self.interval:
             self.checkpoint()
         progress = min(1., 2 * self.num_timesteps / self.budget)
         self.training_env.env_method("set_curriculum_progress", progress)
 
     def _on_training_end(self):
+        self.update_training_objective()
         if self.num_timesteps > self.last:
             self.checkpoint()
 
@@ -119,6 +166,11 @@ class Validation(BaseCallback):
         directory = self.model_dir / label
         directory.mkdir(exist_ok=True)
         self.model.save(directory / "policy.zip")
+        if self.metadata["algorithm"] == "sac":
+            temp = directory / "resume_replay.tmp"
+            with gzip.open(temp, "wb", compresslevel=1) as file:
+                self.model.save_replay_buffer(file)
+            temp.replace(directory / "resume_replay.pkl.gz")
         save_json(directory / "checkpoint.json", self.metadata)
         if self.best_key is None or key < self.best_key:
             self.best, self.best_key = label, key
@@ -127,6 +179,7 @@ class Validation(BaseCallback):
         record = {"steps": steps, "expected_steps": self.budget, "best": self.best, "latest": label,
                   "best_key": self.best_key, "validation_scenarios": len(metrics), "key": key,
                   "seconds": self.previous.get("seconds", 0.) + perf_counter() - self.start,
+                  "imitation_loss": self.imitation_loss, "comfort_multiplier": self.multiplier,
                   **self.metadata, **aggregates}
         append_records(self.result_dir / "validation_episodes.jsonl", metrics)
         append_records(self.result_dir / "validation.jsonl", [record])
@@ -141,9 +194,12 @@ class Validation(BaseCallback):
 def run(variant, seed, budget, smoke, resume):
     cfg = configuration()
     setting = cfg["variants"][variant]
-    params = cfg["reference"] | setting.get("ppo", {})
-    rollout = params["n_steps"]
-    if budget <= 0 or budget % rollout or rollout % cfg["workers"]:
+    algorithm = setting.get("algorithm", "ppo")
+    is_sac = algorithm == "sac"
+    workers = 1 if is_sac else cfg["workers"]
+    params = cfg["sac"] if is_sac else cfg["reference"] | setting.get("ppo", {})
+    rollout = params.get("n_steps", 1)
+    if budget <= 0 or budget % rollout or rollout % workers:
         raise ValueError(f"Budget must be a positive multiple of {rollout:,} transitions.")
     category = "smoke" if smoke else f"candidate_{budget}"
     model_dir = MODELS / category / variant / f"seed_{seed}"
@@ -168,18 +224,19 @@ def run(variant, seed, budget, smoke, resume):
         return
     profile = setting.get("profile", "randomized")
     environment = setting.get("environment", {})
-    algorithm = setting.get("algorithm", "ppo")
     model_class, policy_name = ALGORITHMS[algorithm]
     train_cases = scenarios(profile, "train")
     validation = scenarios(profile, "validation")
-    vector = DummyVecEnv([lambda: Monitor(TariffEnvV3(train_cases, **environment))] * cfg["workers"])
+    vector = DummyVecEnv([lambda: Monitor(tariff_environment(train_cases, **environment))] * workers)
     torch.set_num_threads(1)
-    params["n_steps"] //= cfg["workers"]
+    if not is_sac:
+        params["n_steps"] //= workers
     if algorithm == "recurrent_ppo":
         params["policy_kwargs"] = params["policy_kwargs"] | {"lstm_hidden_size": 32}
     metadata = {"task": "tariff", "algorithm": algorithm, "variant": variant, "seed": seed,
                 "profile": profile, "environment": environment, "oracle_only": environment.get("oracle", False),
-                "features": vector.env_method("get_wrapper_attr", "feature_names")[0]}
+                "features": vector.env_method("get_wrapper_attr", "feature_names")[0],
+                **{key: setting[key] for key in ("constraint", "imitation_weight") if key in setting}}
     try:
         if previous:
             checked, archive = TariffPolicyV3.load(model_dir / previous["latest"])
@@ -187,6 +244,10 @@ def run(variant, seed, budget, smoke, resume):
                 raise ValueError("Current configuration differs from the saved checkpoint.")
             model = checked.model
             model.set_env(vector)
+            if is_sac:
+                replay = model_dir / previous["latest"] / "resume_replay.pkl.gz"
+                with gzip.open(replay, "rb") as file:
+                    model.load_replay_buffer(file)
         else:
             model = model_class(policy_name, vector, seed=seed, device="cpu", **params)
         vector.seed(seed + previous.get("steps", 0))
@@ -196,7 +257,11 @@ def run(variant, seed, budget, smoke, resume):
         model.learn(budget - previous.get("steps", 0), callback=cb, reset_num_timesteps=not bool(previous))
         if smoke:
             record = json.loads(progress_path.read_text())
-            policy, _ = TariffPolicyV3.load(model_dir / record["latest"])
+            checkpoint = model_dir / record["latest"]
+            policy, _ = TariffPolicyV3.load(checkpoint)
+            if is_sac:
+                with gzip.open(checkpoint / "resume_replay.pkl.gz", "rb") as file:
+                    policy.model.load_replay_buffer(file)
             tariff_episode(policy, validation[0], environment)
             save_json(result_dir / "progress.json", record | {"checkpoint_reloaded": True})
     finally:
@@ -217,9 +282,14 @@ def main():
     budget = cfg["smoke_steps"] if args.smoke else (args.steps or cfg["full_steps"])
     seeds = args.seed or cfg["seeds"]
     if not args.smoke:
-        floor = json.loads((ROOT / "results/v3/cpu_budget.json").read_text())["tariff_cpu_observed_seconds"]
+        history = json.loads((ROOT / "results/v3/cpu_budget.json").read_text())
+        floor = history["tariff_cpu_observed_seconds"]
+        if any(cfg["variants"][name].get("algorithm") == "sac" for name in args.variant):
+            estimate = history["sac_4000_steps_measured_seconds"] * budget / cfg["smoke_steps"] * len(seeds) / 3600
+            print(f"Archived SAC smoke projects about {estimate:.2f} hours for one SAC variant at this budget. "
+                  "Full-run speed is unmeasured.", flush=True)
         scale = budget / cfg["full_steps"] * len(seeds) * len(args.variant) / 3600
-        print(f"Archived feed-forward PPO projects {min(floor) * scale:.2f}â€“{max(floor) * scale:.2f} hours "
+        print(f"Archived feed-forward PPO projects {min(floor) * scale:.2f}ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ{max(floor) * scale:.2f} hours "
               "sequentially for the same transition count. Recurrent runtime is unmeasured at full budget.", flush=True)
     for variant in args.variant:
         for seed in seeds:
