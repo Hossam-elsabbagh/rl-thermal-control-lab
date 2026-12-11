@@ -1,18 +1,12 @@
-# Oral defense
+# Oral defense questions for v2
 
-1. **Research question** · Can PPO reduce electrical use while matching a tuned thermostat and PID on tracking and safety?
-2. **Plant** · Show the heat-balance terms, the sign of the command, the difference between thermal watts and electrical kWh, and how the ramp bounds the applied command.
-3. **Controller logic** · The thermostat uses two thresholds per direction; PID reacts to estimated error and keeps state across decisions; PPO learns an actor and critic from interacting with the single zone. Show the reward and checkpoint selection.
-4. **Demonstration** · Run nominal conditions with all three controllers, then select missing sensing or infeasible load. Point to temperature, requested/applied actions, energy, and actual safety events. Compare completion and error before comparing consumption.
-5. **Conclusions** · Present [Experimental Results](Experimental_Results.md), the seed variability and the ablation outcomes. Use a representative failed trajectory and explain what would be necessary for real-world use.
-
-| Likely question | Answer |
-|---|---|
-| Why PPO? | Gaussian policy actions support continuous modulation. The clipped update limits the optimization incentive for large policy changes. |
-| Is the observation Markov? | Full simulator state can predict transitions. Unseen traces and faults create partial observability for the controller. |
-| Does reward guarantee safety? | Physical limits are enforced independently and a deterministic supervisor can intervene. Capacity, actuator ramp and sensing can still leave violations. |
-| How do you prevent leakage? | Tune and select only with validation, freeze policy and normalization, then replay untouched test objectives with identical saved traces. |
-| What is a valid savings claim? | Both runs must succeed. PPO may not increase violations or severity, and its MAE must be comparable. |
-| What does an ablation change? | A separate policy trains with one zeroed penalty while every other condition and budget are matched. Physical evaluation metrics remain shared. |
-| Can the controller go onto hardware? | Measured plant identification, engineering review and deployment safety verification are still required. |
-
+1. **Why PPO?** Its stochastic actor learns continuous HVAC commands with a clipped policy update; the critic estimates expected return. SAC uses a replay buffer and entropy regularization. Compare at the same transitions and seeds before drawing performance conclusions.
+2. **Why continuous actions?** Heating and cooling operate at part load. The signed command represents fractional thermal power, subject to equipment capacity and ramp limits.
+3. **Is it Markov?** The simulator's full state includes plant, forcing, time, actuator and sensor state. The controller sees a subset, forecast noise and sensor faults. Its control problem is partially observable.
+4. **Why gamma 0.99?** It weights a reward 100 decisions ahead at about 0.366 of an immediate one. The nominal horizon is 288 decisions, so discounting materially changes the value of late wins.
+5. **What did the legacy reward incentivize?** The actual archived PPO reached the goal in 8 of 32 test replays, mostly near the horizon. A hypothetical safe timeout scored 94.467 at gamma 0.99, versus 17.788 for the observed PID runs. See the [diagnosis](../results/v2/goal_diagnosis.md).
+6. **How did you correct it?** The time-penalty experiment pays −0.01 on safe nonterminal decisions, −5 on unsafe decisions and +10 on winning. The terminal-bonus alternative compensates for foregone safe steps. A separate shaping pilot adds a discounted potential difference.
+7. **Why did the original 24-hour PPO barely beat PID?** Both policies kept the same setpoint on nominal cases, so steady envelope and internal-load heat dominated their electricity demand. Paired archived PPO savings versus PID averaged roughly 0.47%.
+8. **What changes in the tariff task?** The optimization target is price-weighted electricity and band comfort. Forecasts support shifting heating or cooling into cheaper hours. A policy can use the full safe band, so setpoint tracking is no longer a proxy for success.
+9. **How are the baselines and results comparable?** Each run shares scenario forcing, price and supervision. Feed-forward PID uses the same issued forecasts and nominal plant. The MPC benchmark additionally knows the actual simulated plant. Scenario-cluster bootstrap intervals and signed-rank tests preserve pairing without treating seed repetitions as new scenarios. [Measured results](../results/v2/findings.md)
+10. **What do the results establish?** They describe synthetic single-zone experiments and the evaluated checkpoint budgets. A failed comfort run can look cheap, which is why eligible-pair and all-pair results are both shown. Physical calibration, an independent machine run, live Colab and actual mentor sign-off remain team work.

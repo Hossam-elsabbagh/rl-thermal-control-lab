@@ -113,3 +113,6 @@ In the sensor-dropout cases, unsupervised PPO had one catastrophic failure and m
 - DLR-RM, [Stable-Baselines3 PPO v2.6.0](https://github.com/DLR-RM/stable-baselines3/blob/v2.6.0/docs/modules/ppo.rst)
 - [PyTorch 2.6](https://docs.pytorch.org/docs/2.6/), [NumPy 2.2](https://numpy.org/doc/2.2/), [Matplotlib](https://matplotlib.org/stable/), [Streamlit](https://docs.streamlit.io/develop/api-reference) and [Pytest](https://docs.pytest.org/en/stable/)
 
+## V2 reward and tariff experiments
+
+See [the v2 experiment guide](docs/V2_Experiments.md), [measured outputs](results/v2/findings.md), and the [reward diagnosis](results/v2/goal_diagnosis.md). Existing goal and 24-hour results remain available as the frozen baseline. The tariff dashboard uses a separate **Tariff lab** tab.

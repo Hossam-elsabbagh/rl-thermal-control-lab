@@ -62,3 +62,10 @@ The actor minimizes the negative clipped objective. Clipping limits the incentiv
 - Savings are $(E_{\mathrm{baseline}}-E_{\mathrm{PPO}})/E_{\mathrm{baseline}}\times100$. Eligibility requires positive baseline energy, success for both controllers, no greater PPO out-of-band time or deviation, and PPO MAE no more than 0.15 °C above baseline. Blanks indicate ineligible comparisons and negative values indicate higher PPO energy.
 - Scenario variability uses sample SD across scenario means after averaging policies within each scenario. Seed variability uses sample SD across seed means after averaging scenarios within each policy. The CSVs retain individual outcomes and leave single-sample SD undefined.
 
+## V2 reward and information
+
+Let E be electrical energy for the decision and p its known price. The tariff stage reward is −pE − 65 times hours outside the operating band − 0.025 times absolute applied-action change. An emergency termination adds −1000. No target-error term is included. The explicit task shares the Euler heat balance and actuator limits with the archived study.
+
+The forecast observation has scaled measured temperature, applied action, sensor-valid flag, cyclic time, current price and N triplets of future price, ambient forecast and internal-load forecast. N is 12 or 24. Future weather and load are noisy, and neither an exact contemporaneous load measurement nor raw plant parameters appears in this observation. The observed process is partially observable. The known-plant MPC receives the same forecast and separately receives plant parameters as a benchmark advantage.
+
+The corrected goal reward assigns −0.01 to a safe nonterminal decision, −5 to an unsafe decision and +10 to a win. The alternative adds one future safe-step credit per decision remaining. Potential shaping adds gamma times the next potential minus the current potential, with the potential proportional to negative distance to the target.

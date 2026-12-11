@@ -18,3 +18,7 @@ The app flags changed plant, load and sensing conditions and cases where optimis
 Choose a concept, episode and decision. The lab loads two short Goal challenge examples and opens the latest experiment by controller, including 24-hour study runs. Use **Play calculation** or **Next step** to reveal the substitution and result. Adjust γ, α or the behavior action where applicable. The equations use recorded temperatures and rewards, with labeled teaching estimates for values and probabilities. **Functions in the project** shows the simulator and controller source.
 
 The saved PPO checkpoint was trained using its original objective. Custom goal bounds and duration are evaluated with the existing policy and frozen normalization. A short hold can complete within a step that began outside the safe band. The winning step still earns +10 total, while the time outside remains in the safety metrics.
+
+## Tariff lab
+
+Choose a frozen, randomized or out-of-distribution case, pick the controllers and enter the three peak price levels. Run the experiment to display temperatures, cost, electricity, comfort and issue-time forecasts. PPO and SAC appear when the corresponding v2 checkpoints are available. The tariff tab states the actual scenario and supervision setting of the displayed run. See the [v2 experiment guide](V2_Experiments.md).

@@ -73,3 +73,6 @@ In the matched nominal ablation, removing the energy penalty increased mean elec
 
 The launchable lab makes the comparison reproducible and exposes both policy behavior and the effect of supervision. Read the held-out comparisons for the extent to which the data answer the research question.
 
+## V2 architecture
+
+Explicit goal, study and tariff tasks share the same plant and actuator. New goal checkpoints record task and observation schemas and use numeric normalizer data. Tariff PPO and SAC use fixed physical scaling, with no fitted normalizer. The tariff environment and issued forecasts are also used by the tariff baselines. See the [v2 experiment guide](V2_Experiments.md) and [measured results](../results/v2/findings.md).
