@@ -120,6 +120,8 @@ def main():
     cfg = configuration()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--smoke-summary", action="store_true")
+    parser.add_argument("--validation-progress", action="store_true",
+                        help="Report complete development cohorts without selecting or evaluating a policy.")
     parser.add_argument("--budget", default=cfg["full_steps"], type=int)
     parser.add_argument("--variant", action="append", choices=[key for key in cfg["variants"] if key.startswith("randomized_")])
     parser.add_argument("--evaluate", action="store_true")
@@ -137,6 +139,32 @@ def main():
         if not records:
             raise ValueError("No smoke records found.")
         write_csv(ROOT / "results/v3/tariff_smoke_attempts.csv", records)
+        return
+    if args.validation_progress:
+        rows = []
+        for variant in variants:
+            folder = RESULTS / f"candidate_{args.budget}" / variant
+            records = [folder / f"seed_{seed}" / "progress.json" for seed in cfg["seeds"]]
+            if not all(path.exists() and json.loads(path.read_text())["steps"] == args.budget for path in records):
+                continue
+            completed, _ = selected(False, args.budget, [variant], cfg["seeds"])
+            rows.extend(completed)
+        if not rows:
+            parser.error("No variant has all configured seeds complete at the requested budget.")
+        write_csv(ROOT / "results/v3/crossplant_completed_validation.csv", rows)
+        by_variant = defaultdict(list)
+        for row in rows:
+            by_variant[row["variant"]].append(row)
+        pooled = []
+        for name, outcomes in by_variant.items():
+            result = {"variant": name, "seeds": len(outcomes), "budget": args.budget, "evidence": "development validation"}
+            for metric in ("cost", "minutes_outside", "successful"):
+                values = [row[metric] for row in outcomes]
+                for statistic, function in (("mean", mean), ("min", min), ("max", max)):
+                    result[f"{metric}_{statistic}"] = function(values)
+            pooled.append(result)
+        write_csv(ROOT / "results/v3/crossplant_completed_validation_spread.csv", pooled)
+        print(f"Recorded {len(rows)} completed validation runs across {len(pooled)} variants.")
         return
     rows, policies = selected(args.evaluate or args.sensitivity, args.budget, variants, cfg["seeds"])
     out = ROOT / "results/v3"

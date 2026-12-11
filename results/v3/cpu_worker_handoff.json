@@ -1,0 +1,6 @@
+{
+  "boundary": "randomized_recurrent seed 71",
+  "completed_steps": 500000,
+  "new_workers": 3,
+  "budgets_changed": false
+}
