@@ -55,3 +55,17 @@ def test_paired_statistics_count_independent_cases_not_seed_replicates():
     result = paired_summary(rows, "cost")
     assert result["cases"] == 2 and result["pairs"] == 3
     assert result["ci95"] == [1., 1.]
+
+def test_tariff_dashboard_runs_against_the_active_scenario():
+    from streamlit.testing.v1 import AppTest
+
+    from environment.scenarios import ROOT
+
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+    run = next(button for button in app.button if button.label == "Run tariff experiment")
+    run.click().run()
+    assert not app.exception
+    case, _, records, traces, _ = app.session_state["tariff_experiment"]
+    assert case.identifier == "nominal-30000"
+    assert {record["Controller"] for record in records} == {"PID", "Feed-forward PID"}
+    assert all("electricity_cost" in row for row in traces)

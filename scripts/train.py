@@ -10,10 +10,12 @@ from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
+from controllers.normalization import load_normalization, save_normalization
 from controllers.ppo_controller import PPOController
 from environment.scenarios import ROOT, read_split
 from environment.temperature_env import (
     DEFAULT_GOAL, FIXED_GOAL, FIXED_GOAL_VARIANT, GOAL_VARIANT, RewardWeights, TemperatureEnv,
+    SHAPED_GOAL, SHAPED_GOAL_VARIANT,
 )
 from scripts.evaluation import goal_selection_key, selection_key, simulate
 
@@ -22,8 +24,8 @@ VARIANTS = {
     "no_energy": replace(RewardWeights(), energy=0.),
     "no_variation": replace(RewardWeights(), variation=0.),
 }
-TRAINING_VARIANTS = VARIANTS | {GOAL_VARIANT: None, FIXED_GOAL_VARIANT: None}
-GOALS = {GOAL_VARIANT: DEFAULT_GOAL, FIXED_GOAL_VARIANT: FIXED_GOAL}
+TRAINING_VARIANTS = VARIANTS | {name: None for name in (GOAL_VARIANT, FIXED_GOAL_VARIANT, SHAPED_GOAL_VARIANT)}
+GOALS = {GOAL_VARIANT: DEFAULT_GOAL, FIXED_GOAL_VARIANT: FIXED_GOAL, SHAPED_GOAL_VARIANT: SHAPED_GOAL}
 
 
 def settings():
@@ -92,10 +94,12 @@ class ValidationCallback(BaseCallback):
         path = self.directory / checkpoint
         path.mkdir(exist_ok=True)
         self.model.save(path / "policy.zip")
-        norm.save(path / "normalization.pkl")
-        if self.variant == FIXED_GOAL_VARIANT:
+        if self.variant in (FIXED_GOAL_VARIANT, SHAPED_GOAL_VARIANT):
+            save_normalization(norm, path / "normalization.npz")
             save_json(path / "checkpoint.json", {"task": task, "observation_spec": "legacy_goal",
                                                  "observation_size": 18, "reward_mode": goal.reward_mode})
+        else:
+            norm.save(path / "normalization.pkl")
         if self.best_key is None or key < self.best_key:
             self.best, self.best_key = checkpoint, key
         summary = {"steps": steps, "seed": self.seed, "variant": self.variant, "mode": self.mode,
@@ -126,7 +130,7 @@ def train(mode, variant, seed, *, resume=False, model_root=None, steps=None, wor
         raise ValueError("The rollout transition budget must be divisible by the environment count.")
     ppo_config["n_steps"] //= workers
     budget = steps or cfg[f"{mode}_steps"]
-    if variant == FIXED_GOAL_VARIANT:
+    if variant in (FIXED_GOAL_VARIANT, SHAPED_GOAL_VARIANT):
         model_root = model_root or ROOT / "models/v2"
         if mode == "quick":
             model_root /= "smoke"
@@ -154,7 +158,7 @@ def train(mode, variant, seed, *, resume=False, model_root=None, steps=None, wor
     vec.seed(seed + previous.get("steps", 0))
     if previous:
         source = directory / previous["latest"]
-        norm = VecNormalize.load(source / "normalization.pkl", vec)
+        norm = load_normalization(source, vec)
         model = PPO.load(source / "policy.zip", env=norm, device="cpu", n_steps=ppo_config["n_steps"])
     else:
         norm = VecNormalize(vec, norm_obs=True, norm_reward=False, gamma=cfg["ppo"]["gamma"])

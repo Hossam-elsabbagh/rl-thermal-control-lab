@@ -53,6 +53,7 @@ def lab_payload(traces, ppo):
                 "safe": (rows[0]["lower"], rows[0]["upper"]),
                 "goal": ((rows[0]["goal_lower"], rows[0]["goal_upper"]) if "goal_lower" in rows[0] else None),
                 "hold": rows[0].get("goal_required_s", 0.) / 60,
+                "rewardMode": rows[0].get("goal_reward_mode", "legacy"),
             }
             for name, rows in episodes.items()
         },

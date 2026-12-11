@@ -45,10 +45,13 @@
     },
     'Reward & return': {
       meaning: 'A reward applies to one step. Return G adds the current and future rewards, discounting rewards further ahead. Leaving the goal band resets the hold timer.',
-      equation: c => c.objective.goal ?
-        'R = ' + signed(config.goalReward) + ' at goal; ' + signed(config.unsafeReward) +
-          ' on unsafe step; ' + signed(config.safeReward) + ' otherwise' :
-        'R = I_safe − 4e² − 0.5 E/Emax − 0.1|Δu| − 20 I_unsafe',
+      equation: c => {
+        if (!c.objective.goal) return 'R = I_safe − 4e² − 0.5 E/Emax − 0.1|Δu| − 20 I_unsafe';
+        const safe = c.objective.rewardMode === 'time_penalty' ? -.01 : config.safeReward;
+        const bonus = c.objective.rewardMode === 'terminal_bonus' ? ' + remaining decisions' : '';
+        return 'R = ' + signed(config.goalReward) + bonus + ' at goal; ' + signed(config.unsafeReward) +
+          ' on unsafe step; ' + signed(safe) + ' otherwise';
+      },
       fn: 'Gₜ = Rₜ₊₁ + γGₜ₊₁',
       build: c => [
         ['Safe band', interval(c.objective.safe) + ' · ' + (c.r.violation ? 'Exceeded at some point' : 'Inside for the entire step')],

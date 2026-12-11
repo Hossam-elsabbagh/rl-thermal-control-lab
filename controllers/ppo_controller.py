@@ -2,9 +2,11 @@ import json
 
 import numpy as np
 from stable_baselines3 import PPO
-from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+from stable_baselines3.common.vec_env import DummyVecEnv
 
 from environment.temperature_env import TemperatureEnv
+
+from .normalization import load_normalization
 
 
 class PPOController:
@@ -29,7 +31,7 @@ class PPOController:
                 task = {(17,): "study", (18,): "goal"}[model.observation_space.shape]
             except KeyError as error:
                 raise ValueError("Unknown archived PPO observation shape.") from error
-        normalization = VecNormalize.load(directory / "normalization.pkl",
+        normalization = load_normalization(directory,
                                           DummyVecEnv([lambda: TemperatureEnv(task=task)]))
         normalization.training = False
         normalization.norm_reward = False

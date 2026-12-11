@@ -25,10 +25,14 @@ class GoalSettings:
     goal_band: tuple[float, float] = GOAL_BAND
     hold_seconds: float = GOAL_SECONDS
     reward_mode: str = "legacy"
+    potential_scale: float = 0.
+    potential_gamma: float = .99
 
     def __post_init__(self):
         if self.reward_mode not in ("legacy", "terminal_bonus", "time_penalty"):
             raise ValueError("Unknown goal reward mode.")
+        if not isfinite(self.potential_scale) or self.potential_scale < 0 or not 0 <= self.potential_gamma <= 1:
+            raise ValueError("Use finite nonnegative shaping scale and discount between zero and one.")
         low, high = self.safe_band
         goal_low, goal_high = self.goal_band
         if not all(isfinite(x) for x in (low, high, goal_low, goal_high, self.hold_seconds)):
@@ -46,6 +50,8 @@ class GoalSettings:
 DEFAULT_GOAL = GoalSettings()
 FIXED_GOAL_VARIANT = "goal_reward_fixed"
 FIXED_GOAL = GoalSettings(reward_mode="time_penalty")
+SHAPED_GOAL_VARIANT = "goal_reward_shaped"
+SHAPED_GOAL = replace(FIXED_GOAL, potential_scale=2.)
 
 
 def goal_reward_terms(settings, decision, safe, won):
@@ -242,6 +248,12 @@ class TemperatureEnv(gym.Env):
         safe = severity == 0
         if self.goal_task:
             terms = goal_reward_terms(self.goal, i + 1, safe, won)
+            if self.goal.potential_scale:
+                scale = self.goal.potential_scale / (p.upper - p.lower)
+                current = -scale * abs(start - p.target)
+                finished = catastrophic or won or i + 1 == HORIZON
+                future = 0. if finished else -scale * abs(self.temperature - p.target)
+                terms["reward_potential"] = self.goal.potential_gamma * future - current
         elif self.tariff:
             price = self.tariff.price(i)
             cost = price * interval_energy
@@ -279,7 +291,7 @@ class TemperatureEnv(gym.Env):
         if self.goal_task:
             info.update(goal_hold_s=self.goal_seconds, goal_reached=won,
                         goal_lower=self.goal.goal_band[0], goal_upper=self.goal.goal_band[1],
-                        goal_required_s=self.goal.hold_seconds)
+                        goal_required_s=self.goal.hold_seconds, goal_reward_mode=self.goal.reward_mode)
         return self.observe(), reward, terminated, truncated, info
 
     def render(self):

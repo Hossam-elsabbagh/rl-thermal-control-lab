@@ -21,6 +21,7 @@ from scripts.evaluation import BASELINES, simulate, unattainable_minutes
 from scripts.train import load_record, settings
 from ui.charts import ASSETS, chart
 from ui.rl_lab import learning_lab
+from ui.tariff_lab import tariff_lab
 
 BASE = default_plant()
 DISTURBANCES = {"Nominal": "nominal", **{key.replace("_", " ").title(): key for key in STRESSES}}
@@ -44,7 +45,19 @@ def open_policy(checkpoint):
     return PPOController.load(checkpoint)
 
 
-def model_options(goal_task):
+def model_options(goal_task, reward_mode="legacy"):
+    if goal_task and reward_mode != "legacy":
+        if reward_mode == "terminal_bonus":
+            return {}
+        models = {}
+        for path in sorted((ROOT / "models/v2").glob("**/goal_reward_fixed/seed_*/progress.json")):
+            record = load_record(path.parent)
+            checkpoint = path.parent / record["best"]
+            if (checkpoint / "policy.zip").is_file() and ((checkpoint / "normalization.npz").is_file()
+                                                         or (checkpoint / "normalization.pkl").is_file()):
+                label = f'Time penalty · seed {record["seed"]} · {record["steps"]:,} transitions'
+                models[label] = (checkpoint, record)
+        return models
     models = {}
     variant = GOAL_VARIANT if goal_task else "full_reward"
     for mode in ("full", "quick"):
@@ -62,12 +75,14 @@ def number(label, value, minimum=None, maximum=None, step=.1, *, key=None):
     return st.number_input(label, value=float(value), min_value=minimum, max_value=maximum, step=step, key=key)
 
 
-def inputs(models, goal_task):
+def inputs(models, goal_task, reward_mode="legacy"):
     with st.form("simulation", border=False):
         st.header("Simulation setup")
         if goal_task:
-            st.caption(f"Safe step {SAFE_REWARD:+g} · Unsafe step {UNSAFE_REWARD:+g} · "
-                       f"Winning step {GOAL_REWARD:+g} total")
+            safe_points = -.01 if reward_mode == "time_penalty" else SAFE_REWARD
+            terminal = " + remaining decision intervals" if reward_mode == "terminal_bonus" else ""
+            st.caption(f"Safe step {safe_points:+g} · Unsafe step {UNSAFE_REWARD:+g} · "
+                       f"Winning step {GOAL_REWARD:+g}{terminal}")
         selection = st.multiselect("Controllers", ["Thermostat", "PID", "PPO"], default=["Thermostat", "PID"])
         left, right = st.columns(2)
         with left:
@@ -127,7 +142,7 @@ def inputs(models, goal_task):
         st.error("No saved PPO policy and normalization pair is available. Select a conventional controller to run now.")
         return
     try:
-        goal = GoalSettings((lower, upper), (goal_low, goal_high), hold * 60) if goal_task else None
+        goal = GoalSettings((lower, upper), (goal_low, goal_high), hold * 60, reward_mode=reward_mode) if goal_task else None
         if goal is not None:
             target = goal.target
         plant = replace(BASE, target=target, lower=lower, upper=upper, capacity=capacity * 1e6,
@@ -416,7 +431,8 @@ def active_experiment(result):
 def research_tab(result):
     active_experiment(result)
     st.header("Archived training and held-out comparisons")
-    directories = [p for p in (ROOT / "results").glob("*/*") if (p / "episodes.csv").is_file()]
+    directories = [p for p in (ROOT / "results").glob("*/*")
+                   if p.parent.name in ("full", "quick", "final_notebook") and (p / "episodes.csv").is_file()]
     if not directories:
         st.info("Experiment results appear here when evaluation finishes.")
     else:
@@ -444,6 +460,14 @@ def research_tab(result):
             st.dataframe(table, use_container_width=True)
         st.download_button("Download episode metrics", frame.to_csv(index=False), "episode_metrics.csv", "text/csv",
                            on_click="ignore")
+    with st.expander("V2 tariff results"):
+        summaries = sorted((ROOT / "results/v2").glob("tariff_*/controller_summary.csv"))
+        if summaries:
+            titles = {p.parent.name.replace("_", " "): p for p in summaries}
+            name = st.selectbox("Tariff evaluation results", tuple(titles))
+            st.dataframe(pd.read_csv(titles[name]), hide_index=True)
+        else:
+            st.caption("Completed tariff evaluations will appear here.")
     training_view()
     validation = ROOT / "results/accuracy/boptest_reference/comparison.csv"
     if validation.is_file():
@@ -462,8 +486,8 @@ def main():
     st.set_page_config(page_title="Thermal Control Lab", layout="wide")
     st.html(f"<style>{(ASSETS / 'dashboard.css').read_text(encoding='utf-8')}</style>")
     hero()
-    simulation, research, overview, learning = st.tabs(
-        ["Simulation", "Research results", "Project overview", "RL Learning Lab"]
+    simulation, research, overview, learning, tariff = st.tabs(
+        ["Simulation", "Research results", "Project overview", "RL Learning Lab", "Tariff lab"]
     )
     with simulation, st.container(key="workspace"):
         inspector, stage = st.columns([1, 2.15], gap="medium")
@@ -471,7 +495,10 @@ def main():
             mode = st.radio("Simulation objective", ("Goal challenge", "24-hour study"),
                             horizontal=True, key="objective", on_change=clear_simulation)
             goal_task = mode == "Goal challenge"
-            inputs(model_options(goal_task), goal_task)
+            modes = {"Original goal reward": "legacy", "Time penalty": "time_penalty",
+                     "Terminal bonus": "terminal_bonus"}
+            reward_mode = modes[st.selectbox("Goal reward", tuple(modes), on_change=clear_simulation)] if goal_task else "legacy"
+            inputs(model_options(goal_task, reward_mode), goal_task, reward_mode)
         with stage, st.container(key="preview"):
             if st.session_state.get("simulation_result") is None:
                 preview()
@@ -496,6 +523,8 @@ def main():
             wins = pd.read_csv(comparison).groupby(["supervised", "controller"])["goal_reached"].sum().unstack()
             wins.index = ["Safety on" if enabled else "Safety off" for enabled in wins.index]
             st.dataframe(wins, use_container_width=True)
+    with tariff:
+        tariff_lab()
     with overview, st.container(key="overview_panel"):
         st.header("Can PPO reduce electricity while keeping temperatures within limits?")
         st.write("A configurable single-zone heat balance responds to ambient conditions, internal heat and signed equipment power at five-minute control intervals.")

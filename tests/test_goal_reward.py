@@ -100,7 +100,7 @@ def test_dashboard_goal_task_and_checkpoint():
     assert sum(result.identifier in item.value for item in app.caption) == 3
     payload = lab_payload(result.traces, settings()["ppo"])
     assert next(iter(payload["episodes"])) == "Latest run · PID"
-    assert payload["objectives"]["Latest run · PID"] == {"safe": (19., 27.), "goal": (22., 24.), "hold": 7.5}
+    assert payload["objectives"]["Latest run · PID"] == {"safe": (19., 27.), "goal": (22., 24.), "hold": 7.5, "rewardMode": "legacy"}
     assert payload["objectives"]["Hold the target"]["hold"] == 15
     number("Goal maximum (°C)").set_value(29.)
     app.button[0].click().run()
@@ -195,3 +195,10 @@ def test_explicit_task_preserves_archived_observations():
         assert explicit.step([0.])[1:4] == archived.step([0.])[1:4]
     with pytest.raises(ValueError, match="Unknown"):
         TemperatureEnv(task="unknown")
+
+
+def test_potential_shaping_telescopes_at_a_goal():
+    env = TemperatureEnv(goal=GoalSettings(reward_mode="time_penalty", potential_scale=2.))
+    env.reset(options={"scenario": stationary(22.1)})
+    rewards = [env.step([0.])[4]["reward_potential"] for _ in range(3)]
+    assert sum(.99 ** i * reward for i, reward in enumerate(rewards)) == pytest.approx(.05)

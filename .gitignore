@@ -23,3 +23,9 @@ output/
 /results/logs/release_*.txt
 /models/pilot_single_env/
 .venv-v2/
+
+# V2 checkpoints and raw runs remain local unless explicitly released.
+/models/v2/
+**/tensorboard/
+**/episodes_*.monitor.csv
+/results/performance_trial/
