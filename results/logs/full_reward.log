@@ -1,0 +1,5 @@
+full_reward/11 25,000/500,000, validation MAE 0.757
+full_reward/11 50,000/500,000, validation MAE 0.298
+full_reward/11 75,000/500,000, validation MAE 0.248
+full_reward/11 100,000/500,000, validation MAE 0.224
+full_reward/11 125,000/500,000, validation MAE 0.243
