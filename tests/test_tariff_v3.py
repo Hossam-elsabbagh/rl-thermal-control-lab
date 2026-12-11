@@ -64,3 +64,22 @@ def test_feature_audit_checks_attainable_ranges_with_missing_measurements():
     rows = list(audit(cases[:2], {"history_steps": 6, "identify": True}))
     assert any(row["feature"] == "effective_response" for row in rows)
     assert all(row["clipped_or_saturated_fraction"] <= .01 for row in rows)
+
+
+def test_online_identification_recovers_effective_coefficients_under_excitation():
+    from environment.scenarios import default_plant
+    from environment.tariff import AMBIENT_SCALE, LOAD_SCALE
+    from environment.tariff_v3 import OnlineIdentification
+
+    model = default_plant()
+    estimator = OnlineIdentification(model)
+    target = estimator.reference * np.array([1.3, .7])
+    for k in range(160):
+        command = .8 * np.sin(k / 3)
+        ambient = 22. + 11. * np.cos(k / 5)
+        load = 450.
+        vector = np.array([(model.thermal_w(command) + load) / LOAD_SCALE, (ambient - 22.) / AMBIENT_SCALE])
+        estimator.update(float(vector @ target), command, ambient, load, 22.)
+    assert estimator.beta == pytest.approx(target, rel=.025)
+    assert estimator.updates >= 150
+    assert np.linalg.eigvalsh(estimator.covariance).min() > 0.
