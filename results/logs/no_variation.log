@@ -1,0 +1,5 @@
+no_variation/11 25,000/500,000, validation MAE 0.750
+no_variation/11 50,000/500,000, validation MAE 0.312
+no_variation/11 75,000/500,000, validation MAE 0.266
+no_variation/11 100,000/500,000, validation MAE 0.250
+no_variation/11 125,000/500,000, validation MAE 0.240
