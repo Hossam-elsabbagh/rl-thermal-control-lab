@@ -1,0 +1,26 @@
+{
+  "test_final_v3": {
+    "path": "data/test_final_v3/synthetic_v3.json",
+    "sha256": "26214777445e4dad0d3ca3f034400e4d9532f00322d2f8982bdda26153209a43",
+    "scenarios": 32,
+    "first_seed": 81000
+  },
+  "robustness_final_v3": {
+    "path": "data/robustness_final_v3/synthetic_v3.json",
+    "sha256": "61b6d4fe1498c717f04bd5ff716748300d8e53c47cb76bd28d1d1ae7a9b9080b",
+    "scenarios": 40,
+    "first_seed": 82000
+  },
+  "randomized_final_v3": {
+    "path": "data/randomized_final_v3/synthetic_v3.json",
+    "sha256": "46a7d45a0f86e40ac4d52eb08d72645b0ceb59520474298a583ee17febe2f22c",
+    "scenarios": 32,
+    "first_seed": 83000
+  },
+  "ood_final_v3": {
+    "path": "data/ood_final_v3/synthetic_v3.json",
+    "sha256": "761fe46a6fac21a7cb3cf741525b89743d3f93a3e3fe5596b0ead495959ef0da",
+    "scenarios": 40,
+    "first_seed": 84000
+  }
+}
