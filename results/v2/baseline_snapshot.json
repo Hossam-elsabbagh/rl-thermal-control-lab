@@ -1,0 +1,66 @@
+{
+  "goal": {
+    "Thermostat": {
+      "episodes": 32,
+      "wins": 28,
+      "success_rate": 0.875,
+      "mean_kwh": 17.706388758071448,
+      "mean_minutes_to_goal_wins": 399.85633272445864
+    },
+    "PID": {
+      "episodes": 32,
+      "wins": 32,
+      "success_rate": 1.0,
+      "mean_kwh": 1.6828153354547402,
+      "mean_minutes_to_goal_wins": 47.85489970648858
+    },
+    "PPO": {
+      "episodes": 32,
+      "wins": 8,
+      "success_rate": 0.25,
+      "mean_kwh": 37.65944468003339,
+      "mean_minutes_to_goal_wins": 1372.8610729854997
+    }
+  },
+  "nominal": {
+    "Thermostat": {
+      "episodes": 32,
+      "mean_kwh": 29.458522328499757,
+      "scenario_mean_kwh_sd": 13.116170682468471,
+      "episodes_outside_band": 0
+    },
+    "PID": {
+      "episodes": 32,
+      "mean_kwh": 27.491449821736293,
+      "scenario_mean_kwh_sd": 14.7565220806974,
+      "episodes_outside_band": 0
+    },
+    "PPO": {
+      "episodes": 160,
+      "mean_kwh": 27.36767360986919,
+      "scenario_mean_kwh_sd": 14.70383043592972,
+      "episodes_outside_band": 0
+    }
+  },
+  "ppo_vs_pid_nominal": {
+    "pair_count": 160,
+    "mean_pct": 0.46949591265940016,
+    "pair_sd_pct": 0.6141477512010632
+  },
+  "sensitivity": [
+    {
+      "supervised": false,
+      "cases": 64,
+      "pairs": 320,
+      "pid_successes": 320,
+      "ppo_successes": 30
+    },
+    {
+      "supervised": true,
+      "cases": 64,
+      "pairs": 320,
+      "pid_successes": 320,
+      "ppo_successes": 32
+    }
+  ]
+}
