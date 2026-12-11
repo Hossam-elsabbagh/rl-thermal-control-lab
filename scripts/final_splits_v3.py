@@ -1,4 +1,5 @@
 """Freeze versioned test inputs once. No trainer imports these splits."""
+import argparse
 import hashlib
 import json
 from dataclasses import asdict
@@ -68,4 +69,7 @@ def freeze():
 
 
 if __name__ == "__main__":
-    print(json.dumps(freeze(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify", action="store_true")
+    arguments = parser.parse_args()
+    print(json.dumps(verify() if arguments.verify else freeze(), indent=2))
