@@ -1,0 +1,39 @@
+{
+  "source": "models/v2/**/progress.json via baseline_snapshot.json",
+  "goal_cpu_observed_seconds": [
+    394.08557669999936,
+    497.4792103,
+    588.0453386000008,
+    379.7291060999996,
+    389.25495669999964
+  ],
+  "tariff_cpu_observed_seconds": [
+    326.7531376000006,
+    519.3195967000001,
+    353.3705682,
+    366.26393910000024,
+    338.4260118000002,
+    310.5050331000002,
+    471.52648709999994,
+    344.7644817999999,
+    356.33960690000004,
+    345.2402315999998
+  ],
+  "goal_phase_runs_including_confirmation": 35,
+  "goal_phase_estimated_sequential_hours": 4.372266477444443,
+  "five_full_tariff_ppo_runs_estimated_sequential_minutes": 31.104242449166676,
+  "sac_4000_steps_measured_seconds": 81.53396440000051,
+  "sac_5x500k_linear_projection_hours": 14.155202152777868,
+  "projection_caveat": "CPU wall times varied with concurrent work. SAC scaling is only a planning extrapolation, not an observed full run.",
+  "proposed_screening": {
+    "seeds": [
+      11,
+      29,
+      47,
+      71,
+      101
+    ],
+    "steps_per_seed": 25000,
+    "validation_only": true
+  }
+}
