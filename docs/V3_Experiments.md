@@ -106,3 +106,55 @@ The archived contrast table can be generated independently with
 \`python -m scripts.target_baseline_v3\`. Confidence intervals resample scenarios,
 with each scenario retaining all learned seeds. The table gives per-seed ranges
 beside these intervals.
+
+
+## Reproduce the work
+
+Use the Python interpreter from the 3.11 CPU environment. The stage commands
+use the same five training seed identities and checkpoint every validation
+interval. Re-running a stage resumes partial runs. Run only one copy of a
+given stage in the same workspace.
+
+| Workflow | Windows PowerShell | Linux |
+| --- | --- | --- |
+| Locked environment | `uv pip sync --python .venv\Scripts\python.exe requirements-lock.txt` | `uv pip sync --python .venv/bin/python requirements-lock.txt` |
+| CI smoke | `.\.venv\Scripts\python.exe -m scripts.reproduce_v3 --smoke` | `.venv/bin/python -m scripts.reproduce_v3 --smoke` |
+| Full run | `.\.venv\Scripts\python.exe -m scripts.reproduce_v3 --full` | `.venv/bin/python -m scripts.reproduce_v3 --full` |
+| Dashboard | `.\.venv\Scripts\python.exe -m streamlit run app_v3.py` | `.venv/bin/python -m streamlit run app_v3.py` |
+| Headless dashboard | `.\.venv\Scripts\python.exe -m scripts.check_dashboard_v3` | `.venv/bin/python -m scripts.check_dashboard_v3` |
+| Final readiness | `.\.venv\Scripts\python.exe -m scripts.final_evaluation_v3 --check-readiness` | `.venv/bin/python -m scripts.final_evaluation_v3 --check-readiness` |
+
+The full budget can take more than a day on a single CPU. The SAC time in
+[the budget estimate](../results/v3/cpu_budget.json) is an extrapolation from an
+archived smoke run. There are separately resumable stages for goal, cross_plant,
+control, stress and algorithms. Change the full-run flag to the desired stage,
+for example `--stage cross_plant`.
+
+### Measured exploratory results
+
+Archived PPO's tariff savings persisted under flat pricing. They fell slightly
+when the schedule became steeper and the policy could respond to the new
+prices. Repricing the original traces produced a different pattern. The
+[paired tariff table](../results/v3/tariff_mechanism_summary.csv) separates these
+effects and reports comfort, scenario-cluster intervals and Holm-adjusted
+p-values. The [day trace](../results/v3/tariff_mechanism_day.png) shows the
+predeclared first scenario.
+
+The [MPC comparisons](../results/v3/mpc_randomized_summary.csv) give separate
+results for fixed nominal, adaptive, and true-plant models. Model knowledge
+provides an information advantage in the last setup. The finite beam search
+does not guarantee an optimization bound for every scenario. The
+[stress breakdown](../results/v3/stress_failure_breakdown.csv) separates
+catastrophic endings, excess time outside the band and stress category.
+
+### Artifact retention
+
+Keep frozen artifacts in their existing paths. Publish small validation
+summaries, paired comparisons and example figures with the branch. The raw
+v3 smoke, intermediate checkpoint, replay-buffer and notebook outputs can be
+regenerated. Keep those local or attach an appropriate versioned release asset
+after confirming which artifacts are needed for independent reproduction.
+[The size report](../results/v3/size_report.csv) and
+[candidate list](../results/v3/deletion_candidates.csv) record what to review.
+Team-side mentor, independent-machine and live Colab checks are in the
+[manual checklist](Manual_Verification_Checklist.md).

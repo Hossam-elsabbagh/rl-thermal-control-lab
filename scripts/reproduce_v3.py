@@ -1,0 +1,116 @@
+"""Run v3 CPU reproduction with the current Python environment."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+from time import perf_counter
+
+
+ROOT = Path(__file__).resolve().parents[1]
+GOAL = ("goal_normalized", "goal_optimizer", "goal_entropy", "goal_scaled",
+        "goal_shaped", "goal_curriculum", "goal_reference")
+CROSS_PLANT = ("randomized_history", "randomized_recurrent", "randomized_identification",
+               "randomized_curriculum", "randomized_reference")
+CONTROL = ("frozen_ppo_24", "frozen_residual_ff", "frozen_residual_mpc", "frozen_bc_mpc")
+STRESS = ("stress_scheduled", "stress_lagrangian", "stress_projection")
+ALGORITHMS = ("frozen_ppo_0", "frozen_ppo_12", "frozen_ppo_24", "frozen_recurrent", "frozen_sac_24")
+
+
+def run(*parts):
+    command = [sys.executable, "-m", *parts]
+    print(subprocess.list2cmdline(command), flush=True)
+    start = perf_counter()
+    result = subprocess.run(command, cwd=ROOT, check=False)
+    log = ROOT / "results/v3/reproduction_steps.jsonl"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps({"module_and_arguments": parts, "seconds": perf_counter() - start,
+                                 "exit_code": result.returncode}) + "\n")
+    result.check_returncode()
+
+
+def train(module, variants, *, smoke_only=False):
+    options = [part for name in variants for part in ("--variant", name)]
+    proof = ["--seed", "11"] if smoke_only else []
+    run(module, "--smoke", "--resume", *options, *proof)
+    if not smoke_only:
+        run(module, "--resume", *options)
+
+
+def smoke():
+    run("pytest", "-q")
+    run("scripts.final_splits_v3", "--verify")
+    train("scripts.train_goal_v3", ("goal_normalized",), smoke_only=True)
+    train("scripts.train_tariff_v3", ("randomized_oracle", "randomized_recurrent"), smoke_only=True)
+
+
+def goal():
+    train("scripts.train_goal_v3", GOAL)
+    run("scripts.goal_report_v3", "--select")
+    choice = json.loads((ROOT / "results/v3/goal_selection.json").read_text())["variant"]
+    run("scripts.train_goal_v3", "--stage", "confirm", "--variant", choice, "--resume")
+    run("scripts.goal_report_v3", "--evaluate-confirmation")
+
+
+def cross_plant():
+    train("scripts.train_tariff_v3", ("randomized_oracle",))
+    train("scripts.train_tariff_v3", CROSS_PLANT)
+    run("scripts.check_forecast_features_v3")
+    run("scripts.tariff_report_v3", "--evaluate", "--sensitivity")
+
+
+def control():
+    run("scripts.behavior_cloning_v3")
+    train("scripts.train_tariff_v3", CONTROL)
+    run("scripts.mpc_comparison_v3", "--profile", "frozen")
+    run("scripts.mpc_comparison_v3", "--profile", "randomized")
+    run("scripts.tariff_mechanism_v3")
+    run("scripts.tariff_family_v3", "--family", "control", "--evaluate")
+
+
+def stress():
+    run("environment.stress_scenarios_v3")
+    train("scripts.train_tariff_v3", STRESS)
+    run("scripts.stress_breakdown_v3")
+    run("scripts.tariff_family_v3", "--family", "stress", "--evaluate")
+
+
+def algorithms():
+    train("scripts.train_tariff_v3", ALGORITHMS)
+    run("scripts.tariff_family_v3", "--family", "algorithms", "--evaluate")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--smoke", action="store_true")
+    target.add_argument("--full", action="store_true")
+    target.add_argument("--stage", choices=("goal", "cross_plant", "control", "stress", "algorithms"))
+    args = parser.parse_args()
+    phases = {"goal": goal, "cross_plant": cross_plant, "control": control, "stress": stress, "algorithms": algorithms}
+    if args.smoke:
+        smoke()
+    elif args.stage:
+        phases[args.stage]()
+        run("pytest", "-q")
+    else:
+        print("The full CPU schedule can exceed a day. Each training job prints its estimate and saves checkpoints.",
+              flush=True)
+        run("scripts.baseline_v3")
+        run("pytest", "-q")
+        run("scripts.final_splits_v3", "--verify")
+        run("scripts.evidence_v3")
+        run("scripts.target_baseline_v3")
+        run("pytest", "-q")
+        for task in phases.values():
+            task()
+            run("pytest", "-q")
+        run("scripts.check_dashboard_v3")
+        run("scripts.size_report_v3")
+        run("scripts.final_evaluation_v3")
+        run("pytest", "-q")
+
+
+if __name__ == "__main__":
+    main()
