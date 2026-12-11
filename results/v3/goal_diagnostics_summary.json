@@ -1,0 +1,76 @@
+{
+  "training_rows": 2400,
+  "training_per_seed": {
+    "11": {
+      "peak_validation_success": 0.25,
+      "median_last_100k": {
+        "value_loss": 174.95997619628906,
+        "explained_variance": 0.6913539171218872,
+        "action_std": 0.512320876121521,
+        "entropy_loss": -0.7508361339569092,
+        "episode_return_median": -60.04
+      }
+    },
+    "29": {
+      "peak_validation_success": 1.0,
+      "median_last_100k": {
+        "value_loss": 0.0013089332496747375,
+        "explained_variance": 0.9287970662117004,
+        "action_std": 0.047991711646318436,
+        "entropy_loss": 1.6148831844329834,
+        "episode_return_median": 9.97
+      }
+    },
+    "47": {
+      "peak_validation_success": 0.25,
+      "median_last_100k": {
+        "value_loss": 189.18966674804688,
+        "explained_variance": 0.6754364371299744,
+        "action_std": 0.39019113779067993,
+        "entropy_loss": -0.48197638988494873,
+        "episode_return_median": -55.12
+      }
+    },
+    "71": {
+      "peak_validation_success": 0.375,
+      "median_last_100k": {
+        "value_loss": 359.8347473144531,
+        "explained_variance": 0.5839793086051941,
+        "action_std": 0.3043546974658966,
+        "entropy_loss": -0.22854550182819366,
+        "episode_return_median": -55.13
+      }
+    },
+    "101": {
+      "peak_validation_success": 1.0,
+      "median_last_100k": {
+        "value_loss": 0.0011256723664700985,
+        "explained_variance": 0.9372993111610413,
+        "action_std": 0.04386444017291069,
+        "entropy_loss": 1.7074459791183472,
+        "episode_return_median": 9.97
+      }
+    }
+  },
+  "replay_pairs": 80,
+  "unsupervised_end": {
+    "catastrophic": 39,
+    "goal": 41
+  },
+  "supervised_end": {
+    "horizon": 33,
+    "goal": 47
+  },
+  "means": {
+    "unsupervised_minutes": 62.341128674067484,
+    "supervised_minutes": 692.6319786580082,
+    "unsupervised_kwh": 1.9252283305152746,
+    "supervised_kwh": 23.200906936922866,
+    "supervised_kwh_after_original_end": 21.216701858526665,
+    "kwh_on_override_steps": 9.825901911991828
+  },
+  "override_steps": {
+    "measured_band_breach_steps": 4605,
+    "invalid_sensor_steps": 0
+  }
+}

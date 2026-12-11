@@ -1,0 +1,31 @@
+{
+  "goal": {
+    "workers": 8,
+    "full_steps": 500000,
+    "smoke_steps": 4000,
+    "validation_every": 25000,
+    "seeds": [11, 29, 47, 71, 101],
+    "reference": {
+      "learning_rate": 0.0003,
+      "n_steps": 1000,
+      "batch_size": 125,
+      "n_epochs": 5,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": {"net_arch": [32, 32]}
+    },
+    "variants": {
+      "goal_reference": {},
+      "goal_normalized": {"normalize_reward": true, "ppo": {"clip_range_vf": 0.2}},
+      "goal_optimizer": {"ppo": {"learning_rate": 0.0001, "n_steps": 2000, "batch_size": 250}},
+      "goal_entropy": {"entropy_start": 0.01},
+      "goal_scaled": {"environment": {"goal_bonus_scale": 1.5, "unsafe_scale": 0.5}},
+      "goal_shaped": {"environment": {"shaped": true}},
+      "goal_curriculum": {"environment": {"curriculum": true}}
+    }
+  }
+}
