@@ -1,0 +1,21 @@
+{
+  "episodes": 108,
+  "decisions": 17855,
+  "max_errors": {
+    "max_heat_balance_residual_j": 3.258173819631338e-08,
+    "max_interval_electricity_error_kwh": 0.0,
+    "total_electricity_error_kwh": 0.0,
+    "max_ramp_excess": 0.0,
+    "max_reward_error": 0.0,
+    "max_tariff_cost_error": 0.0
+  },
+  "tolerances": {
+    "max_heat_balance_residual_j": 1e-05,
+    "max_interval_electricity_error_kwh": 1e-09,
+    "total_electricity_error_kwh": 1e-09,
+    "max_ramp_excess": 1e-09,
+    "max_reward_error": 1e-09,
+    "max_tariff_cost_error": 1e-09
+  },
+  "passed": true
+}
