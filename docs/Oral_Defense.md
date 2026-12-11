@@ -1,12 +1,49 @@
-# Oral defense questions for v2
 
-1. **Why PPO?** Its stochastic actor learns continuous HVAC commands with a clipped policy update; the critic estimates expected return. SAC uses a replay buffer and entropy regularization. Compare at the same transitions and seeds before drawing performance conclusions.
-2. **Why continuous actions?** Heating and cooling operate at part load. The signed command represents fractional thermal power, subject to equipment capacity and ramp limits.
-3. **Is it Markov?** The simulator's full state includes plant, forcing, time, actuator and sensor state. The controller sees a subset, forecast noise and sensor faults. Its control problem is partially observable.
-4. **Why gamma 0.99?** It weights a reward 100 decisions ahead at about 0.366 of an immediate one. The nominal horizon is 288 decisions, so discounting materially changes the value of late wins.
-5. **What did the legacy reward incentivize?** The actual archived PPO reached the goal in 8 of 32 test replays, mostly near the horizon. A hypothetical safe timeout scored 94.467 at gamma 0.99, versus 17.788 for the observed PID runs. See the [diagnosis](../results/v2/goal_diagnosis.md).
-6. **How did you correct it?** The time-penalty experiment pays −0.01 on safe nonterminal decisions, −5 on unsafe decisions and +10 on winning. The terminal-bonus alternative compensates for foregone safe steps. A separate shaping pilot adds a discounted potential difference.
-7. **Why did the original 24-hour PPO barely beat PID?** Both policies kept the same setpoint on nominal cases, so steady envelope and internal-load heat dominated their electricity demand. Paired archived PPO savings versus PID averaged roughly 0.47%.
-8. **What changes in the tariff task?** The optimization target is price-weighted electricity and band comfort. Forecasts support shifting heating or cooling into cheaper hours. A policy can use the full safe band, so setpoint tracking is no longer a proxy for success.
-9. **How are the baselines and results comparable?** Each run shares scenario forcing, price and supervision. Feed-forward PID uses the same issued forecasts and nominal plant. The MPC benchmark additionally knows the actual simulated plant. Scenario-cluster bootstrap intervals and signed-rank tests preserve pairing without treating seed repetitions as new scenarios. [Measured results](../results/v2/findings.md)
-10. **What do the results establish?** They describe synthetic single-zone experiments and the evaluated checkpoint budgets. A failed comfort run can look cheap, which is why eligible-pair and all-pair results are both shown. Physical calibration, an independent machine run, live Colab and actual mentor sign-off remain team work.
+# Oral defense
+
+1. **Why use PPO for the project?** It provides a continuous HVAC command and
+   a reproducible reference. Full SAC and PPO comparisons must use matched
+   environment transitions and report CPU time. Smoke runs only verify that the
+   training and checkpoint paths work.
+2. **Why test recurrence?** Different plants can look identical at the current
+   measurement and respond differently to the same input. Within an episode,
+   recurrence can use past responses to reduce ambiguity.
+3. **What makes the randomized tariff task a POMDP?** The simulator knows the
+   plant and disturbances. The policy sees sensor, command, time and forecast
+   data. It must infer the hidden plant response from observations.
+4. **Why use a discount below one?** Later rewards still contribute, but with
+   lower weight. For day-ahead control, disclose the training discount, the
+   decision interval and the undiscounted evaluation metrics. A lower discount
+   can underweight late costs or recovery.
+5. **What was the reward-hacking incident?** Accumulating safe-step rewards
+   could make staying in the band preferable to ending successfully. The
+   corrected objective charges safe waiting and gives a distinct terminal
+   bonus for completing the hold. Regression tests compare the returns.
+6. **Did the goal stabilization hold up?** Normalization and clipping produced
+   three candidate seeds above the threshold. None of the five independent
+   confirmation seeds cleared it. In archived unsupervised test replay,
+   confirmed PPO won 43.75% versus 100% for PID.
+   [Goal validation and test evidence](../results/v3/goal_confirmation_validation.csv),
+   [paired test contrasts](../results/v3/goal_archived_confirmation_comparisons.csv).
+7. **Why did archived PPO beat PID but trail MPC on the original tariff?**
+   Forecasts help schedule demand, and cost can also fall through different
+   temperature trajectories. MPC explicitly searches actions. Archived PPO cost
+   34.51 versus 39.59 for PID and 26.52 for the true-plant MPC.
+   [Paired archived contrasts](../results/v3/target_baseline_intervals.csv).
+8. **Did true plant parameters solve the randomized problem?** On randomized
+   validation, the oracle preserved comfort but cost 8.46 more than PID.
+   The 95% paired interval was 4.52 to 13.88. Privileged observations alone
+   did not close that gap. The nominal and adaptive baselines use information
+   available outside an oracle simulation.
+   [Plant oracle evidence](../results/v3/oracle_validation_comparisons.csv).
+9. **Does the tariff mechanism prove load shifting explains the savings?**
+   Savings remained 14.34% under flat pricing and were 12.68% under the steeper
+   schedule, versus 12.82% under the original schedule. That result does not
+   support load shifting as the sole explanation.
+   [Tariff counterfactuals](../results/v3/tariff_mechanism_summary.csv).
+10. **How should we read significance and limitations?** Compare the same
+    scenarios, resample them as clusters, show seed ranges and adjust across
+    comparisons with Holm. The archive is exploratory. The single-zone
+    simulator with assumed equipment does not replace hardware validation,
+    independent-machine checks or live Colab verification.
+    [Experiment and holdout protocol](V3_Experiments.md).

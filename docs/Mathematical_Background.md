@@ -69,3 +69,25 @@ Let E be electrical energy for the decision and p its known price. The tariff st
 The forecast observation has scaled measured temperature, applied action, sensor-valid flag, cyclic time, current price and N triplets of future price, ambient forecast and internal-load forecast. N is 12 or 24. Future weather and load are noisy, and neither an exact contemporaneous load measurement nor raw plant parameters appears in this observation. The observed process is partially observable. The known-plant MPC receives the same forecast and separately receives plant parameters as a benchmark advantage.
 
 The corrected goal reward assigns −0.01 to a safe nonterminal decision, −5 to an unsafe decision and +10 to a win. The alternative adds one future safe-step credit per decision remaining. Potential shaping adds gamma times the next potential minus the current potential, with the potential proportional to negative distance to the target.
+
+## V3 policy and constraint definitions
+
+For a decision interval with substep duration \(\Delta t\), the simulator
+uses \(T_{j+1}=T_j+\Delta t [G(T_{\rm out}-T_j)+Q_{\rm HVAC}+Q_{\rm int}]/C\).
+The simulator state determines the next simulated state given an action and
+exogenous forcing. The tariff policy's observation omits true \(C,G\) and the
+equipment parameters. In the randomized setting that gives a POMDP.
+The history policy sees finite measured temperature and applied action
+history. The recurrent policy resets its hidden and cell state at episode
+boundaries and uses the previous recurrence state within an episode.
+
+The corrected goal reward uses a small negative safe nonterminal reward, a
+larger unsafe penalty, and a separate positive reward when the hold is
+completed. Potential shaping adds \(\gamma\Phi(s')-\Phi(s)\) and uses zero
+potential at terminal states. In the tariff task the objective deducts
+electric cost, out-of-band time and command movement, with a distinct
+emergency penalty. The constrained experiment updates its comfort multiplier
+toward a target outside-time fraction. The nominal projection solves the
+one-step comfort interval for a feasible command using forecast forcing
+and the actuator ramp. Plant or sensor mismatch can still cause violations.
+[Experiment definitions and commands](V3_Experiments.md).

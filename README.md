@@ -116,3 +116,10 @@ In the sensor-dropout cases, unsupervised PPO had one catastrophic failure and m
 ## V2 reward and tariff experiments
 
 See [the v2 experiment guide](docs/V2_Experiments.md), [measured outputs](results/v2/findings.md), and the [reward diagnosis](results/v2/goal_diagnosis.md). Existing goal and 24-hour results remain available as the frozen baseline. The tariff dashboard uses a separate **Tariff lab** tab.
+
+## V3 experiment branch
+
+The v3 workflow has a frozen-holdout protocol, resumable CPU training,
+and a tariff dashboard with nominal and adaptive MPC. The goal confirmation
+and plant-oracle ablation are available as development evidence. See
+[the experiment protocol and reproduction commands](docs/V3_Experiments.md).

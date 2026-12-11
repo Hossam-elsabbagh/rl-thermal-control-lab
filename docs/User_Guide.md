@@ -22,3 +22,13 @@ The saved PPO checkpoint was trained using its original objective. Custom goal b
 ## Tariff lab
 
 Choose a frozen, randomized or out-of-distribution case, pick the controllers and enter the three peak price levels. Run the experiment to display temperatures, cost, electricity, comfort and issue-time forecasts. PPO and SAC appear when the corresponding v2 checkpoints are available. The tariff tab states the actual scenario and supervision setting of the displayed run. See the [v2 experiment guide](V2_Experiments.md).
+
+## V3 tariff workspace
+
+Launch `python -m streamlit run app_v3.py` in the project environment.
+Open the Tariff Lab, choose a scenario set and tariff schedule, and compare
+controllers under the same safety setting. Nominal and adaptive MPC are
+available immediately. Recurrent, residual and other learned controllers
+appear when their checkpoints are available. The smoke checkpoint selector
+is intended for pipeline inspection. Tables report study success and tariff
+success independently, and the trace can be downloaded as CSV.

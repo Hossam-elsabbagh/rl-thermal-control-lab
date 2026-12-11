@@ -76,3 +76,13 @@ The launchable lab makes the comparison reproducible and exposes both policy beh
 ## V2 architecture
 
 Explicit goal, study and tariff tasks share the same plant and actuator. New goal checkpoints record task and observation schemas and use numeric normalizer data. Tariff PPO and SAC use fixed physical scaling, with no fitted normalizer. The tariff environment and issued forecasts are also used by the tariff baselines. See the [v2 experiment guide](V2_Experiments.md) and [measured results](../results/v2/findings.md).
+
+## V3 development evidence
+
+The experiments retain the single-zone heat-balance simulator and assumed
+equipment parameters. The goal confirmation was sensitive to fresh model
+initializations. The privileged plant oracle still cost more than PID on
+randomized validation. Changing prices also showed an energy-use effect
+separate from tariff shifting. The
+[v3 protocol](V3_Experiments.md) gives the experiment commands and links
+to the paired evidence. The final holdout is reserved for the locked run.
