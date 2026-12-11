@@ -98,6 +98,7 @@ def control():
     run("scripts.mpc_comparison_v3", "--profile", "randomized")
     run("scripts.tariff_mechanism_v3")
     run("scripts.tariff_family_v3", "--family", "control", "--evaluate")
+    run("scripts.tariff_mechanism_v3", "--v3-control")
 
 
 def stress():

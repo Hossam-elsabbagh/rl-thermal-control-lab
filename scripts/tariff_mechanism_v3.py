@@ -15,6 +15,7 @@ from environment.tariff import Tariff, load_tariff
 from scripts.evaluation import write_csv
 from scripts.evidence_v3 import holm
 from scripts.paired_statistics import paired_summary
+from scripts.tariff_report_v3 import selected
 from scripts.train import load_record
 from scripts.train_tariff import TariffPolicy, run_path, settings_v2
 from scripts.train_tariff_v3 import tariff_episode
@@ -49,28 +50,44 @@ def electricity_cost(rows, tariff):
     return sum(row["energy_kwh"] * tariff.price(row["step"] - 1) for row in rows)
 
 
-def run():
+def run(v3_control=False):
     torch.set_num_threads(1)
     params = json.loads((ROOT / "results/metrics/baseline_parameters.json").read_text())
     seeds = settings_v2()["seeds"]
     pid = TariffFeedback(PID(**params["PID"]), default_plant().target)
-    controllers = [("PID", None, pid)]
-    for seed in seeds:
-        directory = run_path("ppo", seed, False, 24, "frozen")
-        record = load_record(directory)
-        if not record["complete"]:
-            raise ValueError("A selected archival PPO checkpoint is incomplete.")
-        controllers.append(("PPO", seed, TariffPolicy.load(directory / record["best"])))
+    controllers = [("PID", None, pid, {})]
+    if v3_control:
+        selection_path = OUT / "control_500000_selection.json"
+        if not selection_path.is_file():
+            raise ValueError("Complete validation selection for the v3 control family first.")
+        selection = json.loads(selection_path.read_text(encoding="utf-8"))
+        variant = selection["variant"]
+        budget = selection["candidate_steps"]
+        if tuple(selection["seeds"]) != tuple(seeds) or budget != 500_000:
+            raise ValueError("The tariff mechanism replay requires the full-budget control selection.")
+        _, policies = selected(True, budget, [variant], seeds)
+        controllers.extend(("PPO", seed, policy, metadata["environment"])
+                           for (_, seed), (policy, metadata) in policies.items())
+        prefix = "control_500000_tariff_mechanism"
+    else:
+        variant = "archived_frozen_ppo"
+        prefix = "tariff_mechanism"
+        for seed in seeds:
+            directory = run_path("ppo", seed, False, 24, "frozen")
+            record = load_record(directory)
+            if not record["complete"]:
+                raise ValueError("A selected archival PPO checkpoint is incomplete.")
+            controllers.append(("PPO", seed, TariffPolicy.load(directory / record["best"]), {}))
     tariffs = schedules()
     episodes = []
     show = {}
     cases = read_split("test")
-    for label, seed, controller in controllers:
+    for label, seed, controller, environment in controllers:
         for case in cases:
             fixed_trace = None
             fixed_outside = None
             for schedule, tariff in tariffs.items():
-                trace, metrics = tariff_episode(controller, case, tariff=tariff)
+                trace, metrics = tariff_episode(controller, case, environment, tariff=tariff)
                 if schedule == "real":
                     fixed_trace = trace
                     fixed_outside = metrics['minutes_outside']
@@ -82,7 +99,9 @@ def run():
                                  "tariff_rule_success": metrics["successful"]})
                 if schedule == "real" and case == cases[0] and seed in (None, seeds[0]):
                     show[label] = trace
-    write_csv(OUT / "tariff_mechanism_episodes.csv", episodes)
+    if v3_control:
+        episodes = [{"selected_policy": variant, **row} for row in episodes]
+    write_csv(OUT / f"{prefix}_episodes.csv", episodes)
     rows = []
     for name in tariffs:
         group = [r for r in episodes if r["schedule"] == name]
@@ -103,12 +122,14 @@ def run():
                          "pid_minutes_outside": mean(row[comfort_field] for row in pid_cost.values())})
     for row, adjusted in zip(rows, holm([row["p_raw"] for row in rows])):
         row["p_holm"] = adjusted
-    write_csv(OUT / "tariff_mechanism_summary.csv", rows)
-    plot(show, cases[0].identifier, seeds[0])
+    if v3_control:
+        rows = [{"selected_policy": variant, **row} for row in rows]
+    write_csv(OUT / f"{prefix}_summary.csv", rows)
+    plot(show, cases[0].identifier, seeds[0], OUT / f"{prefix}_day.png")
     print(f"Compared three tariffs on {len(cases)} archived cases and {len(seeds)} PPO seeds.")
 
 
-def plot(traces, scenario, seed):
+def plot(traces, scenario, seed, destination):
     fig, (temperature, power, price) = plt.subplots(3, 1, figsize=(11, 8), sharex=True, layout="constrained")
     palette = {"PPO": "#1666b3", "PID": "#b5542d"}
     temperature.axhspan(20, 24, color="#90bfaa", alpha=.18)
@@ -130,11 +151,13 @@ def plot(traces, scenario, seed):
     price.set_xlabel("Hour of simulated day")
     price.set_xlim(0, 24)
     fig.suptitle(f"Archived scenario {scenario}, PPO seed {seed}")
-    fig.savefig(OUT / "tariff_mechanism_day.png", dpi=150)
+    fig.savefig(destination, dpi=150)
     plt.close(fig)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
-    run()
+    parser.add_argument("--v3-control", action="store_true",
+                        help="Replay the validation-selected full-budget v3 control family policy.")
+    args = parser.parse_args()
+    run(args.v3_control)
