@@ -91,3 +91,76 @@ toward a target outside-time fraction. The nominal projection solves the
 one-step comfort interval for a feasible command using forecast forcing
 and the actuator ramp. Plant or sensor mismatch can still cause violations.
 [Experiment definitions and commands](V3_Experiments.md).
+
+### Physical model and measured cost
+
+With signed HVAC command \(u_t\), the nominal thermal power is \(u_t Q_h\) in
+heating and \(u_t Q_c\) in cooling. The equipment ramp constrains successive
+applied commands. Electrical power is \(q_t/\eta\) in heating and \(-q_t/\mathrm{COP}\)
+in cooling. Electrical energy in kWh is \(P_{\rm elec}\Delta t/(3.6\cdot10^6)\)
+when \(\Delta t\) is in seconds and \(P_{\rm elec}\) is in watts. The tariff step
+cost is electrical energy multiplied by the price at the start of the step.
+The simulator splits the control interval into thermal integration substeps.
+Its [development accounting audit](../results/v3/thermal_accounting_summary.json)
+checks stored heat against envelope, HVAC, and internal transfers, including
+early episode termination.
+
+### Observation and recurrence
+
+Use \(T_m\) for the latest valid measured temperature and \(v_t\) for sensor
+validity. A tariff policy sees normalized \(T_m\), the previous applied command,
+\(v_t\), sine and cosine of time of day, and normalized price. Forecast leads
+add price, ambient temperature, and heat load in that order. The history policy
+adds the past measured temperature, applied command, nominal HVAC thermal
+power, and validity for each lag. A validity mask distinguishes missing
+measurements and unavailable history. The recurrent model updates
+\((h_t,c_t)=\mathrm{LSTM}(z_t,h_{t-1},c_{t-1})\) and resets both states at episode
+boundaries. Capacity, conductance, and the remaining plant truth are only
+present in the diagnostic oracle policy.
+
+The identification variant regresses the observed temperature change on two
+scaled terms. The first combines nominal HVAC power and forecast internal
+load. The second is the forecast ambient-to-indoor temperature difference.
+For regressor \(x_t\), covariance \(P_t\), forgetting factor \(\rho\), and observed
+temperature difference \(y_t\),
+
+\[
+K_t = P_t x_t/(\rho+x_t^\top P_t x_t),\qquad
+\hat\theta_{t+1}=\hat\theta_t+K_t(y_t-x_t^\top\hat\theta_t).
+\]
+
+The covariance update is \(P_{t+1}=(P_t-K_t x_t^\top P_t)/\rho\).
+Updates require valid measurements at both ends. The fitted coefficients
+estimate effective response because the regressor uses nominal equipment and
+forecast forcing.
+
+### Returns, reward terms, and constraints
+
+The Bellman equation is
+\(V^\pi(s)=\mathbb E_\pi[r_t+\gamma V^\pi(s_{t+1})\mid s_t=s]\).
+The terminal continuation value is zero. PPO and SAC use the same configured
+per-decision discount for the main comparison. The
+[calculated discount weights](../results/v3/rl_equation_constants.json) give the
+effective discount horizon and the weight of a reward at the end of a full day.
+Home energy and cost are evaluated in undiscounted physical units.
+
+In the corrected goal task, a winning step pays the terminal bonus. Otherwise
+a safe step pays the waiting cost and an unsafe step pays the unsafe penalty.
+The potential variant adds \(\gamma\Phi(s')-\Phi(s)\), where \(\Phi(s)\) penalizes
+distance to the temperature target and the terminal potential is zero.
+The tariff reward is
+
+\[
+r_t=-p_t E_t-w_c\,\tau_{\rm outside,t}
+-w_a\lvert u_t-u_{t-1}\rvert-w_e\mathbf{1}_{\rm catastrophic,t},
+\]
+
+where outside time is in hours. For the constrained variant, \(w_c\) updates by
+projected ascent proportional to the excess outside-time fraction over the
+target. A catastrophic episode also accounts for the uncompleted day. The
+action projection variant instead restricts the proposed command to the
+nominal model's next-temperature interval after applying the equipment ramp.
+When a safety and equipment constraint cannot both be satisfied, it takes
+the feasible command closest to that thermal interval. The
+[reward and discount constants](../results/v3/rl_equation_constants.json) are
+generated from the experiment configuration and simulator.

@@ -1,0 +1,61 @@
+{
+  "decision_seconds": 300,
+  "decisions_per_day": 288,
+  "discount": 0.99,
+  "goal_discount": 0.99,
+  "sac_discount": 0.99,
+  "end_of_day_reward_weight": 0.05588571986991975,
+  "reward_weight_after_a_full_day": 0.05532686267122055,
+  "effective_discount_horizon_steps": 99.99999999999991,
+  "effective_discount_horizon_hours": 8.333333333333325,
+  "goal_settings": {
+    "safe_band": [
+      20.0,
+      24.0
+    ],
+    "goal_band": [
+      21.8,
+      22.2
+    ],
+    "hold_seconds": 900,
+    "reward_mode": "time_penalty",
+    "potential_scale": 0.0,
+    "potential_gamma": 0.99
+  },
+  "safe_waiting_reward": -0.01,
+  "unsafe_reward": -5.0,
+  "terminal_goal_reward": 10.0,
+  "tariff_parameters": {
+    "hourly_prices": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      3,
+      3,
+      3,
+      3,
+      3,
+      1.5,
+      1.5,
+      1
+    ],
+    "ambient_noise_c": 0.6,
+    "load_noise_w": 250,
+    "comfort_per_hour": 65,
+    "smoothness": 0.025,
+    "emergency_penalty": 1000
+  }
+}
