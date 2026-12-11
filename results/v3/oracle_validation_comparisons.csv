@@ -1,0 +1,7 @@
+baseline,metric,oracle_minus_baseline,ci95_low,ci95_high,oracle_seed_delta_min,oracle_seed_delta_max,p_raw,scenarios,p_holm
+PID,cost,8.458777169629863,4.520388472465649,13.881889855128506,2.7813070482013433,11.940049880414286,0.0078125,8,0.046875
+PID,minutes_outside,-0.0,-0.0,-0.0,-0.0,-0.0,1.0,8,1.0
+PID,successful,-0.0,-0.0,-0.0,-0.0,-0.0,1.0,8,1.0
+archived_randomized_ppo,cost,-0.9091776609098792,-2.037823636962921,0.09308679302054951,-6.229625804175509,6.097147541189532,0.1953125,8,0.9765625
+archived_randomized_ppo,minutes_outside,-0.0,-0.0,-0.0,-0.0,-0.0,1.0,8,1.0
+archived_randomized_ppo,successful,-0.0,-0.0,-0.0,-0.0,-0.0,1.0,8,1.0

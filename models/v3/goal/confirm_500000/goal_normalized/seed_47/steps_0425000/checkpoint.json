@@ -1,0 +1,5 @@
+{
+  "task": "goal",
+  "observation_spec": "legacy_goal",
+  "observation_size": 18
+}

@@ -1,0 +1,12 @@
+controller,seed,scenarios,cost,minutes_outside,successful
+randomized_oracle,11,8,55.624418889739,0.0,1
+randomized_oracle,29,8,52.91892717551271,0.0,1
+randomized_oracle,47,8,55.296929084284436,0.0,1
+randomized_oracle,71,8,46.46567605752606,0.0,1
+randomized_oracle,101,8,50.40977968771069,0.0,1
+archived_randomized_ppo,11,8,53.28594905041137,0.0,1
+archived_randomized_ppo,29,8,57.4295999516525,0.0,1
+archived_randomized_ppo,47,8,49.1997815430949,0.0,1
+archived_randomized_ppo,71,8,48.70688316227732,0.0,1
+archived_randomized_ppo,101,8,56.639405491886194,0.0,1
+PID,,8,43.68436900932471,0.0,1

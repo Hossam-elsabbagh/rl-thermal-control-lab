@@ -1,0 +1,21 @@
+{
+  "variant": "goal_normalized",
+  "candidate_budget": 500000,
+  "variants": [
+    "goal_reference",
+    "goal_normalized",
+    "goal_optimizer",
+    "goal_entropy",
+    "goal_scaled",
+    "goal_shaped",
+    "goal_curriculum"
+  ],
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "ranking": "seeds at >=0.9 wins, mean wins, catastrophic count"
+}

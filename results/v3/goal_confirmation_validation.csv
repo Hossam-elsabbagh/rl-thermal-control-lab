@@ -1,0 +1,6 @@
+variant,seed,steps,checkpoint,validation_success,validation_scenarios,validation_catastrophic,seconds,evidence
+goal_normalized,11,500000,375000,0.375,8,5,291.0983204000004,validation
+goal_normalized,29,500000,500000,0.5,8,4,297.65128790000017,validation
+goal_normalized,47,500000,425000,0.375,8,5,299.060725299998,validation
+goal_normalized,71,500000,425000,0.375,8,5,308.8092905000012,validation
+goal_normalized,101,500000,350000,0.25,8,6,308.06027339999855,validation
