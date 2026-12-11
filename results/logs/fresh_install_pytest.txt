@@ -1,0 +1,61 @@
+.......................                                                  [100%]
+============================== warnings summary ===============================
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64
+  D:\University\Year 4\RL\.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+  D:\University\Year 4\RL\.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+  D:\University\Year 4\RL\.venv-rehearsal\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+.venv-rehearsal\Lib\site-packages\matplotlib\_mathtext.py:45
+  D:\University\Year 4\RL\.venv-rehearsal\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+tests/test_pipeline.py::test_application_baselines_and_csv
+  D:\University\Year 4\RL\.venv-rehearsal\Lib\site-packages\streamlit\elements\vega_charts.py:368: AltairDeprecationWarning: 
+  Deprecated since `altair=5.5.0`. Use altair.theme instead.
+  Most cases require only the following change:
+  
+      # Deprecated
+      alt.themes.enable('quartz')
+  
+      # Updated
+      alt.theme.enable('quartz')
+  
+  If your code registers a theme, make the following change:
+  
+      # Deprecated
+      def custom_theme():
+          return {'height': 400, 'width': 700}
+      alt.themes.register('theme_name', custom_theme)
+      alt.themes.enable('theme_name')
+  
+      # Updated
+      @alt.theme.register('theme_name', enable=True)
+      def custom_theme():
+          return alt.theme.ThemeConfig(
+              {'height': 400, 'width': 700}
+          )
+  
+  See the updated User Guide for further details:
+      https://altair-viz.github.io/user_guide/api.html#theme
+      https://altair-viz.github.io/user_guide/customization.html#chart-themes
+    with alt.themes.enable("none") if alt.themes.active == "default" else nullcontext():  # type: ignore[attr-defined,unused-ignore]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+23 passed, 15 warnings in 33.24s

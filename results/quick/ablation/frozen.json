@@ -1,0 +1,113 @@
+{
+  "mode": "quick",
+  "study": "ablation",
+  "all_runs_complete": true,
+  "baseline_parameters": {
+    "Thermostat": {
+      "on": 0.25,
+      "off": 0.15,
+      "power": 0.8
+    },
+    "PID": {
+      "kp": 0.55,
+      "ki": 1.2,
+      "kd": 0.0,
+      "filter_time_h": 0.15
+    }
+  },
+  "models": [
+    {
+      "steps": 4000,
+      "seed": 11,
+      "variant": "full_reward",
+      "mode": "quick",
+      "requested_steps": 4000,
+      "complete": true,
+      "latest": "steps_0004000",
+      "best": "steps_0004000",
+      "best_key": [
+        2,
+        8,
+        8476.666666666666,
+        60.09396860698196,
+        40.23222517528129
+      ],
+      "seconds": 7.852538799983449,
+      "torch_device": "cpu",
+      "checkpoint": "models\\quick\\full_reward\\seed_11\\steps_0004000",
+      "model_hash": "d833462d1fc617b64958a049652ea2b26fef246325244f0cc931e596a1700347",
+      "normalization_hash": "f0494220bed83b36a002a37c898972e2fa07210b01d9f3521206bb4798860d0f"
+    },
+    {
+      "steps": 4000,
+      "seed": 11,
+      "variant": "no_energy",
+      "mode": "quick",
+      "requested_steps": 4000,
+      "complete": true,
+      "latest": "steps_0004000",
+      "best": "steps_0004000",
+      "best_key": [
+        2,
+        8,
+        8479.166666666666,
+        60.09555054954441,
+        40.32412897538085
+      ],
+      "seconds": 35.68408290005755,
+      "torch_device": "cpu",
+      "environments": 1,
+      "checkpoint": "models\\quick\\no_energy\\seed_11\\steps_0004000",
+      "model_hash": "a7e44124192fdebd9b3b1a8b2bc74a3d67e09dc28c68492a28a7e9973f9c664c",
+      "normalization_hash": "7d8580145c5192e9bdfcf6b7aaf8f3bd9ebcc3fd35066713471f24d7ea3be47f"
+    },
+    {
+      "steps": 4000,
+      "seed": 11,
+      "variant": "no_variation",
+      "mode": "quick",
+      "requested_steps": 4000,
+      "complete": true,
+      "latest": "steps_0004000",
+      "best": "steps_0004000",
+      "best_key": [
+        2,
+        8,
+        8477.5,
+        60.094555849797764,
+        40.26702937720555
+      ],
+      "seconds": 13.121975899965037,
+      "torch_device": "cpu",
+      "environments": 1,
+      "checkpoint": "models\\quick\\no_variation\\seed_11\\steps_0004000",
+      "model_hash": "f3b9486f86ca96be7331becba3a0478da0ecc5d29934354bec715b91198b7b7b",
+      "normalization_hash": "6bffd54b53394ae0e7e8bf9ec69b06d7d9d0d9f22533feb056868ee07ecadd11"
+    }
+  ],
+  "reward_weights": {
+    "full_reward": {
+      "safe": 1,
+      "tracking": 4,
+      "energy": 0.5,
+      "variation": 0.1,
+      "unsafe": 20
+    },
+    "no_energy": {
+      "safe": 1,
+      "tracking": 4,
+      "energy": 0.0,
+      "variation": 0.1,
+      "unsafe": 20
+    },
+    "no_variation": {
+      "safe": 1,
+      "tracking": 4,
+      "energy": 0.5,
+      "variation": 0.0,
+      "unsafe": 20
+    }
+  },
+  "scenario_file_sha256": "62dd71f91b2d7e4f2842f48c9c2ff67a3d0364ec9b70e58fb3feaca6f8231e67",
+  "success_rule": "24 hours, MAE <= 0.8 C, <= 14.4 minutes outside"
+}

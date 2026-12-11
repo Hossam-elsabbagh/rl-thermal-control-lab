@@ -1,0 +1,5 @@
+no_energy/11 25,000/500,000, validation MAE 0.752
+no_energy/11 50,000/500,000, validation MAE 0.331
+no_energy/11 75,000/500,000, validation MAE 0.250
+no_energy/11 100,000/500,000, validation MAE 0.247
+no_energy/11 125,000/500,000, validation MAE 0.239

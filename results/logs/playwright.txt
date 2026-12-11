@@ -1,0 +1,58 @@
+### Result
+{"layout":{"viewport":390,"document":390},"download":"temperature_simulation.csv","consoleIssues":[]}
+### Ran Playwright code
+```js
+await (async (page) => {
+    const consoleIssues = [];
+    page.on('console', message => {
+        if (['error', 'warning'].includes(message.type())) {
+            consoleIssues.push(message.text());
+        }
+    });
+    await page.setViewportSize({width: 1440, height: 960});
+    await page.goto('http://127.0.0.1:8501');
+    await page.getByRole('heading', {name: 'Thermal Control Lab'}).waitFor();
+    await page.getByRole('combobox', {name: /Controllers/}).click();
+    await page.getByRole('option', {name: 'PPO', exact: true}).click();
+    await page.getByTestId('stBaseButton-primaryFormSubmit').click();
+    await page.waitForFunction(
+        () => document.querySelectorAll('#indoor-temperature-and-operating-band-c').length === 1
+    );
+    const performance = page.getByRole('heading', {name: 'Controller performance'});
+    await performance.waitFor({timeout: 30000});
+    const chart = page.getByRole('heading', {name: /Indoor temperature/});
+    await chart.waitFor();
+    await page.getByRole('button', {name: 'Stop', exact: true}).waitFor({state: 'hidden', timeout: 30000});
+    await page.getByText('Download simulation CSV', {exact: true}).waitFor();
+    await performance.scrollIntoViewIfNeeded();
+    await page.screenshot({path: 'output/playwright/desktop.png', scale: 'css'});
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', {name: 'Download simulation CSV'}).click();
+    const download = await downloadPromise;
+    await download.saveAs('output/playwright/temperature_simulation.csv');
+    await page.setViewportSize({width: 390, height: 844});
+    await page.evaluate(() => document.querySelector('#indoor-temperature-and-operating-band-c')
+        ?.scrollIntoView({block: 'center'}));
+    const layout = await page.evaluate(() => ({
+        viewport: innerWidth,
+        document: document.documentElement.scrollWidth,
+    }));
+    if (layout.viewport !== layout.document) throw new Error('Mobile document has horizontal overflow.');
+    await page.screenshot({path: 'output/playwright/mobile.png', scale: 'css'});
+    const failed = page.getByTestId('stException');
+    if (await failed.count()) throw new Error('Streamlit displayed an exception.');
+    return {layout, download: download.suggestedFilename(), consoleIssues};
+}
+
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:8501/
+- Page Title: Thermal Control Lab
+### Events
+- Downloading file temperature_simulation.csv ...
+- Downloaded file temperature_simulation.csv to ".playwright-cli\temperature-simulation-1.csv"
+- Downloading file temperature_simulation.csv ...
+- Downloaded file temperature_simulation.csv to ".playwright-cli\temperature-simulation-2.csv"
+- Downloading file temperature_simulation.csv ...
+- Downloaded file temperature_simulation.csv to ".playwright-cli\temperature-simulation-3.csv"

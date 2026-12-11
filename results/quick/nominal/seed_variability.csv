@@ -1,0 +1,5 @@
+,,,kwh,kwh,kwh,mae,mae,mae,rmse,rmse,rmse,pct_safe,pct_safe,pct_safe,minutes_outside,minutes_outside,minutes_outside,max_deviation,max_deviation,max_deviation,peak_w,peak_w,peak_w,variation,variation,variation,mode_changes,mode_changes,mode_changes,fallback,fallback,fallback,catastrophic,catastrophic,catastrophic,successful,successful,successful
+,,,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count
+controller,supervised,kind,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PPO,False,nominal,5.638774783488223,,1,4.122119875802859,,1,4.872189271334724,,1,36.31641737891738,,1,650.8333333333333,,1,6.112563159243942,,1,612.2613116642651,,1,0.35419059358537197,,1,2.0,,1,0.0,,1,0.25,,1,0.0,,1
+PPO,True,nominal,21.047753606295995,,1,1.4873481706217064,,1,1.594971474464499,,1,85.46006944444444,,1,209.375,,1,0.25333241621120806,,1,3887.3161737593273,,1,62.484272747626605,,1,13.0,,1,50.5,,1,0.0,,1,0.0,,1

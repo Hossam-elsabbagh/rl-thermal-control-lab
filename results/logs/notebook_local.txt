@@ -1,0 +1,13 @@
+Starting observation: [2.0916702e+01 7.3362036e+00 1.0000000e+02 0.0000000e+00 2.2000000e+01
+ 2.0000000e+01 2.4000000e+01 0.0000000e+00 1.0000000e+00 0.0000000e+00
+ 1.0000000e+00 1.8144662e+00 2.4653191e+02 5.5000000e+03 6.2000000e+03
+ 3.0625001e-01 6.4999998e-01]
+Scenario: nominal-20000
+Checkpoint run: models\full\full_reward\seed_11
+                  kwh       mae      rmse  ... minutes_outside completed successful
+Thermostat  60.869474  0.268935  0.324359  ...             0.0      True       True
+PID         62.323126  0.064131  0.133681  ...             0.0      True       True
+PPO         61.322087  0.179941  0.216772  ...             0.0      True       True
+
+[3 rows x 7 columns]
+All notebook code cells completed locally.

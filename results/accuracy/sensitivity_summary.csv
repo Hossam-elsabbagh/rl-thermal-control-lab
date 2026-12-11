@@ -1,0 +1,3 @@
+supervised,cases,pairs,eligible_pairs,savings_pairs,cases_with_majority_wins,cases_with_all_seeds_winning,min_eligible_pct,max_eligible_pct,median_eligible_pct,pid_successes,ppo_successes
+False,64,320,0,0,0,0,,,,320,30
+True,64,320,0,0,0,0,,,,320,32

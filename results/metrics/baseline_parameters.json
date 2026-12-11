@@ -1,0 +1,13 @@
+{
+  "Thermostat": {
+    "on": 0.25,
+    "off": 0.15,
+    "power": 0.8
+  },
+  "PID": {
+    "kp": 0.55,
+    "ki": 1.2,
+    "kd": 0.0,
+    "filter_time_h": 0.15
+  }
+}
