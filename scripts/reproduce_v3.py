@@ -46,9 +46,24 @@ def train(module, variants, *, smoke_only=False):
 
     config_name = "training_v3.json" if module == "scripts.train_goal_v3" else "training_tariff_v3.json"
     config = json.loads((ROOT / "config" / config_name).read_text(encoding="utf-8"))
-    seeds = config.get("goal", config)["seeds"]
+    config = config.get("goal", config)
+    seeds = config["seeds"]
+    budget = config["full_steps"]
+    task = "goal" if module == "scripts.train_goal_v3" else "tariff"
 
     def seed_run(variant, seed):
+        tag = Path(task) / f"candidate_{budget}" / variant / f"seed_{seed}"
+        model = ROOT / "models/v3" / tag
+        result = ROOT / "results/v3" / tag
+        completed = []
+        for folder in (model, result):
+            record = folder / "progress.json"
+            completed.append(json.loads(record.read_text(encoding="utf-8")) if record.is_file() else {})
+        if all(row.get("steps") == budget and row.get("seed") == seed and row.get("variant") == variant
+               for row in completed):
+            best = model / completed[0]["best"] / "policy.zip"
+            if best.is_file() and (result / "validation.jsonl").is_file():
+                return
         args = ("--variant", variant, "--seed", str(seed), "--resume")
         run(module, "--smoke", *args)
         run(module, *args)

@@ -310,8 +310,18 @@ def main():
             print(f"{source} projects about {estimate:.2f} CPU hours across {len(seeds)} seeds. "
                   "Full-run speed is unmeasured.", flush=True)
         scale = budget / cfg["full_steps"] * len(seeds) * len(args.variant) / 3600
-        print(f"Archived feed-forward PPO projects {min(floor) * scale:.2f}ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ{max(floor) * scale:.2f} hours "
-              "sequentially for the same transition count. Recurrent runtime is unmeasured at full budget.", flush=True)
+        if any(cfg["variants"][name].get("algorithm", "ppo") == "ppo" for name in args.variant):
+            print(f"Archived feed-forward PPO projects {min(floor) * scale:.2f} to {max(floor) * scale:.2f} hours "
+                  "sequentially for a PPO variant at this transition count.", flush=True)
+        if any(cfg["variants"][name].get("algorithm") == "recurrent_ppo" for name in args.variant):
+            source = RESULTS / f"candidate_{cfg['full_steps']}" / "randomized_recurrent"
+            records = (json.loads(path.read_text(encoding="utf-8")) for path in source.glob("seed_*/progress.json"))
+            observed = [row["seconds"] for row in records if row["steps"] == cfg["full_steps"]]
+            if observed:
+                print(f"Observed v3 randomized RecurrentPPO projects {min(observed) * scale:.2f} to "
+                      f"{max(observed) * scale:.2f} hours sequentially for one recurrent variant.", flush=True)
+            else:
+                print("A completed v3 recurrent timing is not available yet.", flush=True)
     for variant in args.variant:
         for seed in seeds:
             run(variant, seed, budget, args.smoke, args.resume)
