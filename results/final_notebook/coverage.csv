@@ -1,0 +1,9 @@
+Study,Scenarios,Episodes,Completed,Successful,Catastrophic stops
+nominal,16,224,224,224,0
+robustness,30,420,377,290,43
+ablation,16,480,480,480,0
+train,128,1792,1792,1792,0
+validation,8,112,112,112,0
+quick_nominal,4,24,23,16,1
+quick_robustness,10,60,51,30,9
+quick_ablation,4,24,21,0,3

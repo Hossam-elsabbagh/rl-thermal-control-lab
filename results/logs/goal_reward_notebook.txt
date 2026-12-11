@@ -1,0 +1,29 @@
+D:\University\Year 4\RL\.venv\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+Project kernel: D:\University\Year 4\RL\.venv\Scripts\python.exe
+Gymnasium and Stable-Baselines3 environment checkers passed.
+38 passed, 14 warnings in 21.97s
+Verified budgets, selection, checkpoint pairs and TensorBoard losses for 3 quick runs.
+Verified budgets, selection, checkpoint pairs and TensorBoard losses for 15 full runs.
+full nominal: 224 episodes across 16 scenarios -> D:\University\Year 4\RL\results\final_notebook\nominal
+full test / nominal: verified 224 episode summaries against traces and frozen inputs.
+full robustness: 420 episodes across 30 scenarios -> D:\University\Year 4\RL\results\final_notebook\robustness
+full robustness / robustness: verified 420 episode summaries against traces and frozen inputs.
+full ablation: 480 episodes across 16 scenarios -> D:\University\Year 4\RL\results\final_notebook\ablation
+full test / ablation: verified 480 episode summaries against traces and frozen inputs.
+full nominal: 1792 episodes across 128 scenarios -> D:\University\Year 4\RL\results\final_notebook\train
+full train / nominal: verified 1792 episode summaries against traces and frozen inputs.
+full nominal: 112 episodes across 8 scenarios -> D:\University\Year 4\RL\results\final_notebook\validation
+full validation / nominal: verified 112 episode summaries against traces and frozen inputs.
+quick nominal: 24 episodes across 4 scenarios -> D:\University\Year 4\RL\results\final_notebook\quick_nominal
+quick smoke / nominal: verified 24 episode summaries against traces and frozen inputs.
+quick robustness: 60 episodes across 10 scenarios -> D:\University\Year 4\RL\results\final_notebook\quick_robustness
+quick smoke_robustness / robustness: verified 60 episode summaries against traces and frozen inputs.
+quick ablation: 24 episodes across 4 scenarios -> D:\University\Year 4\RL\results\final_notebook\quick_ablation
+quick smoke / ablation: verified 24 episode summaries against traces and frozen inputs.
+Nominal
+Robustness
+Ablation
+Goal checkpoint: steps_0040000
+8 code cells passed using the rl-thermal-control Jupyter kernel.
+Verified HTML comparison table and PNG figure.

@@ -1,0 +1,24 @@
+### Result
+{"experiment":"Full robustness","exportWidget":true,"browserErrors":[]}
+### Ran Playwright code
+```js
+await (async (page) => {
+    const errors = [];
+    page.on('console', message => {
+        if (message.type() === 'error') errors.push(message.text());
+    });
+    await page.goto('http://127.0.0.1:8501');
+    await page.getByRole('tab', {name: 'Research results'}).click();
+    await page.getByRole('combobox', {name: /Experiment/}).click();
+    await page.getByRole('option', {name: 'Full · robustness', exact: true}).click();
+    await page.getByText('Download episode metrics', {exact: true}).waitFor();
+    await page.getByRole('button', {name: 'Stop', exact: true}).waitFor({state: 'hidden'});
+    if (await page.getByTestId('stException').count()) throw new Error('Research tab raised an exception.');
+    return {experiment: 'Full robustness', exportWidget: true, browserErrors: errors};
+}
+
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:8501/
+- Page Title: Thermal Control Lab

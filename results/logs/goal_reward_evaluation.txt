@@ -1,0 +1,4 @@
+96 audited episodes, checkpoint steps_0040000, transitions collected 100000.
+Thermostat [14, 14] wins out of 16 each
+PID [16, 16] wins out of 16 each
+PPO [4, 4] wins out of 16 each

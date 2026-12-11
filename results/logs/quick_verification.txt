@@ -1,0 +1,4 @@
+Verified budgets, selection, checkpoint pairs and TensorBoard losses for 3 quick runs.
+quick nominal: verified 24 episode summaries against traces, saved scenarios and frozen inputs.
+quick robustness: verified 60 episode summaries against traces, saved scenarios and frozen inputs.
+quick ablation: verified 24 episode summaries against traces, saved scenarios and frozen inputs.
