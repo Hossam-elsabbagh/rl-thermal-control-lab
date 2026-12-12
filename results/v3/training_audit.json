@@ -1,0 +1,9 @@
+{
+  "command": "python -m scripts.training_audit_v3",
+  "full_runs": 120,
+  "full_transitions": 60000000,
+  "distinct_smoke_records": 115,
+  "summed_worker_seconds": 99199.01858910001,
+  "timing": "Concurrent training and validation time through saved checkpoints, excluding interrupted windows.",
+  "scope": "One row per full run. Confirmation reuses the smoke check for its candidate and seed. The 24-step PPO reference is shared across the control and algorithm comparisons."
+}

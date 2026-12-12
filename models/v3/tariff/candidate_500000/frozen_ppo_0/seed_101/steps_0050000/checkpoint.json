@@ -1,0 +1,19 @@
+{
+  "task": "tariff",
+  "algorithm": "ppo",
+  "variant": "frozen_ppo_0",
+  "seed": 101,
+  "profile": "frozen",
+  "environment": {
+    "forecast_steps": 0
+  },
+  "oracle_only": false,
+  "features": [
+    "temperature",
+    "last_action",
+    "sensor_valid",
+    "time_sin",
+    "time_cos",
+    "price"
+  ]
+}

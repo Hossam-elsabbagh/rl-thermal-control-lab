@@ -1,0 +1,44 @@
+{
+  "steps": 500000,
+  "expected_steps": 500000,
+  "best": "steps_0050000",
+  "latest": "steps_0500000",
+  "best_key": [
+    0,
+    0,
+    0.0,
+    337.4903324846068
+  ],
+  "validation_scenarios": 8,
+  "key": [
+    0,
+    0,
+    0.0,
+    367.907513323494
+  ],
+  "seconds": 299.7342161000006,
+  "imitation_loss": null,
+  "comfort_multiplier": null,
+  "task": "tariff",
+  "algorithm": "ppo",
+  "variant": "frozen_ppo_0",
+  "seed": 71,
+  "profile": "frozen",
+  "environment": {
+    "forecast_steps": 0
+  },
+  "oracle_only": false,
+  "features": [
+    "temperature",
+    "last_action",
+    "sensor_valid",
+    "time_sin",
+    "time_cos",
+    "price"
+  ],
+  "cost": 45.988439165436745,
+  "kwh": 29.79297236364684,
+  "minutes_outside": 0.0,
+  "successful": 1.0,
+  "catastrophic": 0.0
+}
