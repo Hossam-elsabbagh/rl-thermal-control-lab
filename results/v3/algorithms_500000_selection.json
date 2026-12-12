@@ -1,0 +1,19 @@
+{
+  "variant": "frozen_ppo_12",
+  "variants": [
+    "frozen_ppo_0",
+    "frozen_ppo_12",
+    "frozen_ppo_24",
+    "frozen_recurrent",
+    "frozen_sac_24"
+  ],
+  "candidate_steps": 500000,
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "scope": "validation only"
+}
