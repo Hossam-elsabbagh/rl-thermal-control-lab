@@ -21,6 +21,7 @@ from scripts.evidence_v3 import holm
 from scripts.evaluation import simulate
 from scripts.final_splits_v3 import final_path, verify
 from scripts.paired_statistics import paired_summary
+from scripts.tariff_family_v3 import FAMILIES
 from scripts.tariff_report_v3 import rank, success_rules
 from scripts.train_tariff import TariffPolicy, run_path
 from scripts.train_tariff_v3 import TariffPolicyV3, tariff_episode
@@ -123,6 +124,29 @@ def primary_nominal(variants):
     return rank(list(candidates.values()))
 
 
+def algorithm_evidence():
+    """Require completed training and paired archive outcomes for every algorithm and seed."""
+    names = FAMILIES["algorithms"]
+    expected = {(name, seed) for name in names for seed in SEEDS}
+    prefix = f"algorithms_{BUDGET}"
+    with (SOURCE / f"{prefix}_validation_per_seed.csv").open(encoding="utf-8", newline="") as handle:
+        validation = list(csv.DictReader(handle))
+    completed = {(r["variant"], int(r["seed"])) for r in validation
+                 if int(r["budget"]) == BUDGET and int(r["validation_scenarios"]) > 0 and float(r["seconds"]) > 0}
+    if completed != expected or len(validation) != len(expected):
+        raise ValueError("Matched full-budget validation records are missing or duplicated.")
+    with (SOURCE / f"{prefix}_archived_per_seed.csv").open(encoding="utf-8", newline="") as handle:
+        archive = [r for r in csv.DictReader(handle) if r["seed"]]
+    cases = {int(row["scenarios"]) for row in archive}
+    evaluated = {(row["controller"], int(row["seed"]), row["supervised"]) for row in archive}
+    if (len(archive) != 2 * len(expected) or len(cases) != 1 or min(cases) <= 0
+            or evaluated != {(name, seed, mode) for name, seed in expected for mode in ("True", "False")}):
+        raise ValueError("Algorithm replay requires identical scenario counts and both supervision modes.")
+    return {"variants": list(names), "training_runs": len(completed), "transitions_per_run": BUDGET,
+            "test_scenarios_per_run": min(cases), "validation_sha256": sha(SOURCE / f"{prefix}_validation_per_seed.csv"),
+            "archive_sha256": sha(SOURCE / f"{prefix}_archived_per_seed.csv")}
+
+
 def preparation():
     goal = full_selection(SOURCE / "goal_selection.json")
     randomized = full_selection(SOURCE / "randomized_selection.json")
@@ -153,6 +177,7 @@ def preparation():
         baseline_calibration[profile] = {"margins": margins,
                                          "feedforward_gain": json_file(source)["feedforward_gain"]}
     return {"scenarios": verify(), "groups": groups, "nominal_primary_selection": primary,
+            "algorithm_comparison": algorithm_evidence(),
             "baseline_parameters_sha256": sha(params_path),
             "baseline_parameters": json_file(params_path), "baseline_calibration": baseline_calibration,
             "nominal_plant": asdict(default_plant()), "tariff": asdict(load_tariff()),
@@ -379,8 +404,10 @@ def target_outcomes(results, lock):
         "T4": {"met": stress_success >= 0. and stress_cost < 0. and archived_success >= 0. and archived_cost < 0.,
                "success_gap_fraction": stress_success, "cost_difference": stress_cost,
                "archived_success_gap_fraction": archived_success, "archived_cost_difference": archived_cost},
-        "T5": {"met": True, "evidence": "The full-budget algorithms family validation selection was required."},
-        "T6": {"met": False, "evidence": "Repository size and CI release verification are assessed independently."},
+        "T5": {"met": lock["algorithm_comparison"]["training_runs"] == len(SEEDS) * len(FAMILIES["algorithms"]),
+               "evidence": lock["algorithm_comparison"]},
+        "T6": {"met": False, "evidence": "Legacy smoke and pilot outputs are still tracked pending retention approval. "
+                                        "See size_report.csv, deletion_candidates.csv and build_verification.json."},
     }
 
 
