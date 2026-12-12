@@ -22,6 +22,7 @@ from scripts.evaluation import simulate
 from scripts.final_splits_v3 import final_path, verify
 from scripts.paired_statistics import paired_summary
 from scripts.tariff_report_v3 import rank, success_rules
+from scripts.train_tariff import TariffPolicy, run_path
 from scripts.train_tariff_v3 import TariffPolicyV3, tariff_episode
 
 
@@ -31,6 +32,7 @@ TARIFF_SPLITS = (*GOAL_SPLITS, "randomized_final_v3", "ood_final_v3")
 BUDGET = 500_000
 SEEDS = (11, 29, 47, 71, 101)
 SOURCE = ROOT / "results/v3"
+INCUMBENT = "Archived tariff PPO"
 
 
 def json_file(path):
@@ -46,7 +48,8 @@ def full_selection(file):
     if not file.exists():
         raise ValueError(f"Missing validation selection: {file.relative_to(ROOT)}")
     row = json_file(file)
-    if row["candidate_steps"] != BUDGET or tuple(row["seeds"]) != SEEDS:
+    budget_field = "candidate_budget" if file.name == "goal_selection.json" else "candidate_steps"
+    if row.get(budget_field) != BUDGET or tuple(row.get("seeds", ())) != SEEDS:
         raise ValueError(f"Expected complete five-seed full budget selection: {file.name}")
     return row["variant"]
 
@@ -67,6 +70,20 @@ def checkpoint_family(task, variant, category):
                        "checkpoint": checkpoint.relative_to(ROOT).as_posix(),
                        "files_sha256": {name: sha(checkpoint / name) for name in names}})
     return result
+
+
+def incumbent_checkpoints():
+    records = []
+    for seed in SEEDS:
+        folder = run_path("ppo", seed, False, 24, "frozen")
+        progress = json_file(folder / "progress.json")
+        if not progress["complete"] or progress["steps"] != BUDGET or progress["seed"] != seed:
+            raise ValueError(f"Incomplete archived tariff PPO checkpoint for seed {seed}.")
+        best = folder / progress["best"]
+        records.append({"task": "tariff", "variant": INCUMBENT, "seed": seed,
+                        "checkpoint": best.relative_to(ROOT).as_posix(),
+                        "files_sha256": {name: sha(best / name) for name in ("checkpoint.json", "policy.zip")}})
+    return records
 
 
 def primary_nominal(variants):
@@ -104,6 +121,7 @@ def preparation():
         category = f"confirm_{BUDGET}" if task == "goal" else f"candidate_{BUDGET}"
         groups[label] = {"task": task, "splits": split,
                          "policies": [entry for variant in variants for entry in checkpoint_family(task, variant, category)]}
+    groups["nominal"]["reference_policies"] = incumbent_checkpoints()
     params_path = ROOT / "results/metrics/baseline_parameters.json"
     baseline_calibration = {}
     for profile in ("frozen", "randomized"):
@@ -190,12 +208,14 @@ def evaluate(lock, ledger):
     for group in lock["groups"].values():
         task = group["task"]
         policies = []
-        for row in group["policies"]:
+        for row in [*group["policies"], *group.get("reference_policies", ())]:
             checkpoint = ROOT / row["checkpoint"]
             if {name: sha(checkpoint / name) for name in row["files_sha256"]} != row["files_sha256"]:
                 raise ValueError(f"Final policy changed after locking: {row['checkpoint']}")
             if task == "goal":
                 policy, environment = PPOController.load(checkpoint), {}
+            elif row["variant"] == INCUMBENT:
+                policy, environment = TariffPolicy.load(checkpoint), {}
             else:
                 policy, info = TariffPolicyV3.load(checkpoint)
                 if info["oracle_only"]:
@@ -247,9 +267,13 @@ def final_comparisons(episodes):
         group = [row for row in episodes if row["task"] == task and row["split"] == split]
         for candidate in sorted({r["controller"] for r in group if r["seed"] is not None}):
             learned = [r for r in group if r["controller"] == candidate]
-            for baseline in ("PID", "Nominal MPC", "Oracle MPC") if task == "tariff" else ("PID",):
-                indexed = {r["scenario"]: r for r in group if r["controller"] == baseline}
-                pairs = [(r["scenario"], r["seed"], indexed[r["scenario"]], r) for r in learned]
+            references = ["PID", "Nominal MPC", "Oracle MPC"] if task == "tariff" else ["PID"]
+            if task == "tariff" and split == GOAL_SPLITS[0] and candidate != INCUMBENT:
+                references.append(INCUMBENT)
+            for baseline in references:
+                indexed = {(r["scenario"], r["seed"]): r for r in group if r["controller"] == baseline}
+                pairs = [(r["scenario"], r["seed"],
+                          indexed[r["scenario"], r["seed"] if baseline == INCUMBENT else None], r) for r in learned]
                 fields = ("successful", "minutes_outside", "kwh", "cost") if task == "tariff" else (
                     "successful", "catastrophic", "minutes_outside", "kwh")
                 for field in fields:
@@ -296,11 +320,13 @@ def target_outcomes(results, lock):
                     for split in ("randomized_final_v3", "ood_final_v3")}
     base = json_file(SOURCE / "baseline_snapshot.json")["nominal_cost_delta_percent"]
     nominal_deltas = {}
+    incumbent_cost = mean(r["cost"] for r in group(tariff, frozen, INCUMBENT))
     for name in sorted(nominal):
         cost = mean(r["cost"] for r in group(tariff, frozen, name))
         reference = {label: mean(r["cost"] for r in group(tariff, frozen, label))
                      for label in ("PID", "Oracle MPC")}
         changes = {label: 100 * (cost / target - 1.) for label, target in reference.items()}
+        changes["difference_to_incumbent_on_same_cases"] = cost - incumbent_cost
         changes["met"] = changes["PID"] <= base["PID"] and changes["Oracle MPC"] < base["MPC (known plant)"]
         nominal_deltas[name] = changes
     archived = SOURCE / "randomized_archived_episodes.csv"
@@ -312,6 +338,12 @@ def target_outcomes(results, lock):
                             for split in ("test_v2", "test_ood")}
     stress_success = compare(tariff, robust, stress, "PID", "successful")
     stress_cost = compare(tariff, robust, stress, "PID", "cost")
+    with (SOURCE / "stress_500000_archived_per_seed.csv").open(newline="", encoding="utf-8") as handle:
+        archive_stress = [{**row, "cost": float(row["cost"]),
+                           "successful": int(row["tariff_rule_successes"]) / int(row["scenarios"])}
+                          for row in csv.DictReader(handle) if row["supervised"] == "False"]
+    archived_success = compare(archive_stress, "robustness", stress, "PID", "successful")
+    archived_cost = compare(archive_stress, "robustness", stress, "PID", "cost")
     return {
         "T1": {"met": threshold_seeds >= 4 and goal_gap >= -.100000000001 and goal_catastrophic == 0,
                "confirmation_seeds_at_least_90_percent": threshold_seeds, "test_success_gap_fraction": goal_gap,
@@ -323,8 +355,9 @@ def target_outcomes(results, lock):
         "T3": {"met": nominal_deltas[lock["nominal_primary_selection"]]["met"],
                "validation_selected_primary": lock["nominal_primary_selection"],
                "candidate_cost_changes_percent": nominal_deltas},
-        "T4": {"met": stress_success >= 0. and stress_cost < 0., "success_gap_fraction": stress_success,
-               "cost_difference": stress_cost},
+        "T4": {"met": stress_success >= 0. and stress_cost < 0. and archived_success >= 0. and archived_cost < 0.,
+               "success_gap_fraction": stress_success, "cost_difference": stress_cost,
+               "archived_success_gap_fraction": archived_success, "archived_cost_difference": archived_cost},
         "T5": {"met": True, "evidence": "The full-budget algorithms family validation selection was required."},
         "T6": {"met": False, "evidence": "Repository size and CI release verification are assessed independently."},
     }

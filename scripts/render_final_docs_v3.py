@@ -74,6 +74,12 @@ def render(lock, status, before, after, verification):
                   "", "## Target decisions", ""))
     for name, item in status.items():
         lines.append(f'- **{name} {"met" if item["met"] else "not met"}.** See the target evidence.')
+    incumbent = next(row for row in after if row["split"] == "test_final_v3"
+                     and row["candidate"] == lock["nominal_primary_selection"]
+                     and row["baseline"] == "Archived tariff PPO" and row["metric"] == "cost")
+    lines.extend(("", "On the same nominal holdout scenarios and training seeds, the primary policy's "
+                  f'cost difference against the archived PPO was {contrast(incumbent, False)} '
+                  f'(95% scenario-cluster interval, Holm-adjusted p = {float(incumbent["p_holm"]):.4g}).'))
     lines.extend(("", f'The confirmation reached the validation threshold in '
                       f'{status["T1"]["confirmation_seeds_at_least_90_percent"]} seeds. The final goal test recorded '
                       f'{status["T1"]["catastrophic_test_failures"]} catastrophic learned-policy episodes.', "",

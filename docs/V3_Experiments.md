@@ -6,6 +6,8 @@ Before Phase 9, record the selected configurations, policy file hashes, baseline
 
 For each archived study, split, supervision mode and eligibility subset, Holm adjustment covers every baseline, candidate and reported cost and electricity metric in that family. Report raw signed-rank p-values, adjusted p-values, scenario-cluster bootstrap intervals, effect sizes and per-seed results. The smoke studies have no inferential role.
 
+On the final nominal scenarios, replay the archived tariff PPO at each seed's earlier validation-selected checkpoint. Pair each new policy with the corresponding archived seed and scenario. This measures the change in policy cost with weather, plant, tariff and baseline calibration held fixed. Report it alongside T3's original percentage thresholds against PID and oracle MPC. For T4, report the PID success and cost contrasts on both the archived robustness split and the independent robustness holdout.
+
 ## Commands
 
 Create the pinned environment with `uv venv --python 3.11 .venv` and `uv pip sync --python .venv/Scripts/python.exe requirements-lock.txt` on Windows. On Linux use `.venv/bin/python` for the environment interpreter. Substitute the project interpreter for `python` below.
@@ -47,28 +49,28 @@ only, with both supervisor settings. The four v3 holdouts remain untouched.
 
 Generate the diagnostics from the raw archived TensorBoard and episode logs:
 
-\`\`\`text
+```text
 python -m scripts.goal_diagnostics_v3
-\`\`\`
+```
 
 The frozen release omits some raw training logs. On a clone, reproduce those
-logs separately with \`python -m scripts.train --mode full --variant goal_reward_fixed --model-root models/v3/archive_replay\`,
-then use \`python -m scripts.goal_diagnostics_v3 --archive models/v3/archive_replay/goal_reward_fixed\`.
+logs separately with `python -m scripts.train --mode full --variant goal_reward_fixed --model-root models/v3/archive_replay`,
+then use `python -m scripts.goal_diagnostics_v3 --archive models/v3/archive_replay/goal_reward_fixed`.
 Platform and resumed-training differences can affect regenerated trajectories.
 
 Run each variant's smoke first, then start the full transition budget. Add
-\`--resume\` after an interruption. Resume restores policy and optimizer weights and
+`--resume` after an interruption. Resume restores policy and optimizer weights and
 normalization statistics, and starts fresh simulator episodes rather than
 restoring the in-flight trajectories. The smoke CSV is execution evidence.
 
-\`\`\`text
+```text
 python -m scripts.train_goal_v3 --smoke --variant goal_reference --variant goal_normalized --variant goal_optimizer --variant goal_entropy --variant goal_scaled --variant goal_shaped --variant goal_curriculum
 python -m scripts.goal_report_v3 --smoke
 python -m scripts.train_goal_v3 --variant goal_normalized --variant goal_optimizer --variant goal_entropy --variant goal_scaled --variant goal_shaped --variant goal_curriculum --variant goal_reference --resume
 python -m scripts.goal_report_v3 --select
 python -m scripts.train_goal_v3 --stage confirm --variant SELECTED_VARIANT --resume
 python -m scripts.goal_report_v3 --evaluate-confirmation
-\`\`\`
+```
 
 ## Cross-plant experiments
 
@@ -93,17 +95,17 @@ for the training and validation splits. These are fixed-scale continuous
 transforms without clipping. The audit fails if over 1% of a feature reaches
 its declared numerical bounds or any feature is non-finite.
 
-\`\`\`text
+```text
 python -m scripts.check_forecast_features_v3
 python -m scripts.train_tariff_v3 --smoke --variant randomized_oracle --resume
 python -m scripts.train_tariff_v3 --variant randomized_oracle --resume
 python -m scripts.train_tariff_v3 --smoke --variant randomized_history --variant randomized_recurrent --variant randomized_identification --variant randomized_curriculum --variant randomized_reference --resume
 python -m scripts.train_tariff_v3 --variant randomized_history --variant randomized_recurrent --variant randomized_identification --variant randomized_curriculum --variant randomized_reference --resume
 python -m scripts.tariff_report_v3 --evaluate --sensitivity
-\`\`\`
+```
 
 The archived contrast table can be generated independently with
-\`python -m scripts.target_baseline_v3\`. Confidence intervals resample scenarios,
+`python -m scripts.target_baseline_v3`. Confidence intervals resample scenarios,
 with each scenario retaining all learned seeds. The table gives per-seed ranges
 beside these intervals.
 
