@@ -66,6 +66,21 @@ def test_feature_audit_checks_attainable_ranges_with_missing_measurements():
     assert all(row["clipped_or_saturated_fraction"] <= .01 for row in rows)
 
 
+def test_feature_audit_detects_internal_clipping_inside_gym_bounds(monkeypatch):
+    from scripts.check_forecast_features_v3 import audit
+
+    original = TariffEnvV3.observe
+
+    def clipped_observation(env):
+        values = original(env)
+        values[5] = min(.4, values[5])
+        return values
+
+    monkeypatch.setattr(TariffEnvV3, "observe", clipped_observation)
+    with pytest.raises(ValueError, match="price"):
+        list(audit(read_split_v2("validation_v2")[:1], {}))
+
+
 def test_online_identification_recovers_effective_coefficients_under_excitation():
     from environment.scenarios import default_plant
     from environment.tariff import AMBIENT_SCALE, LOAD_SCALE

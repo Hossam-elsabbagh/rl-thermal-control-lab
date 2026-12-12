@@ -96,7 +96,7 @@ def goal():
     run("scripts.goal_report_v3", "--select")
     choice = json.loads((ROOT / "results/v3/goal_selection.json").read_text())["variant"]
     run("scripts.train_goal_v3", "--stage", "confirm", "--variant", choice, "--resume")
-    run("scripts.goal_report_v3", "--evaluate-confirmation")
+    run("scripts.goal_report_v3", "--evaluate-confirmation", "--validation-energy")
     run("scripts.goal_evidence_v3")
     run("scripts.goal_training_windows_v3")
 

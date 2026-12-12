@@ -69,7 +69,9 @@ python -m scripts.goal_report_v3 --smoke
 python -m scripts.train_goal_v3 --variant goal_normalized --variant goal_optimizer --variant goal_entropy --variant goal_scaled --variant goal_shaped --variant goal_curriculum --variant goal_reference --resume
 python -m scripts.goal_report_v3 --select
 python -m scripts.train_goal_v3 --stage confirm --variant SELECTED_VARIANT --resume
-python -m scripts.goal_report_v3 --evaluate-confirmation
+python -m scripts.goal_report_v3 --evaluate-confirmation --validation-energy
+python -m scripts.goal_evidence_v3
+python -m scripts.goal_training_windows_v3
 ```
 
 ## Cross-plant experiments
@@ -92,8 +94,11 @@ training scenario resets. The test and validation plants remain explicit.
 
 The [feature audit](../results/v3/forecast_feature_ranges.csv) records ranges
 for the training and validation splits. These are fixed-scale continuous
-transforms without clipping. The audit fails if over 1% of a feature reaches
-its declared numerical bounds or any feature is non-finite.
+transforms without clipping. The audit reconstructs expected inputs from
+sensor readings, issued forecasts, applied commands and estimator state. It
+fails if more than 1% of any feature reaches its declared bounds or differs
+from the unclipped physical transform beyond floating-point tolerance. It
+also rejects non-finite values.
 
 ```text
 python -m scripts.check_forecast_features_v3
@@ -137,6 +142,27 @@ The full budget can take more than a day on a single CPU. The SAC time in
 archived smoke run. There are separately resumable stages for goal, cross_plant,
 control, stress and algorithms. Change the full-run flag to the desired stage,
 for example `--stage cross_plant`.
+
+### Validation and archive reporting
+
+Use `python -m scripts.goal_report_v3 --validation-energy` after training to
+replay the selected goal checkpoints on validation and verify each recorded
+win and emergency-stop count. The [per-seed table](../results/v3/goal_validation_per_seed.csv)
+includes elapsed time because the electricity total stops at termination.
+Goal runs use kWh. Tariff runs additionally report price-weighted cost.
+
+Use `python -m scripts.thermal_audit_v3` to recalculate the physical accounting
+checks and discount constants. To regenerate the validation-selected tariff
+interventions and stress breakdown from completed runs, execute
+
+```text
+python -m scripts.tariff_mechanism_v3 --v3-control
+python -m scripts.stress_breakdown_v3 --require-v3-stress
+```
+
+The published goal and tariff tables use a single Holm family over all final
+paired contrasts. Each bootstrap draw resamples scenarios with all their
+training seeds. A zero baseline has no defined percentage change.
 
 ### Residual policy comparison
 

@@ -7,7 +7,7 @@
   "end_of_day_reward_weight": 0.05588571986991975,
   "reward_weight_after_a_full_day": 0.05532686267122055,
   "effective_discount_horizon_steps": 99.99999999999991,
-  "effective_discount_horizon_hours": 8.333333333333325,
+  "effective_discount_horizon_hours": 8.333333333333327,
   "goal_settings": {
     "safe_band": [
       20.0,

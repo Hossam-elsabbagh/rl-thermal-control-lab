@@ -1,15 +1,17 @@
 """Check thermal and electricity accounting on v3 development scenarios."""
 from collections import defaultdict
+from dataclasses import asdict
 import json
 from pathlib import Path
 
 import numpy as np
 
-from environment.plant import DECISION_SECONDS
+from environment.plant import DECISION_SECONDS, HORIZON
 from environment.scenarios import read_split
 from environment.scenarios_v2 import read_split_v2
 from environment.stress_scenarios_v3 import read_stress
-from environment.temperature_env import FIXED_GOAL, RewardWeights, TemperatureEnv
+from environment.tariff import load_tariff
+from environment.temperature_env import FIXED_GOAL, RewardWeights, TemperatureEnv, goal_reward_terms
 from scripts.evaluation import write_csv
 
 
@@ -77,6 +79,19 @@ def main():
     result["passed"] = passed
     write_csv(OUT / "thermal_accounting_episodes.csv", rows)
     (OUT / "thermal_accounting_summary.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    tariff_config = json.loads((ROOT / "config/training_tariff_v3.json").read_text(encoding="utf-8"))
+    goal_config = json.loads((ROOT / "config/training_v3.json").read_text(encoding="utf-8"))["goal"]
+    discount = tariff_config["reference"]["gamma"]
+    horizon = 1 / (1 - discount)
+    constants = {"decision_seconds": DECISION_SECONDS, "decisions_per_day": HORIZON, "discount": discount,
+                 "goal_discount": goal_config["reference"]["gamma"], "sac_discount": tariff_config["sac"]["gamma"],
+                 "end_of_day_reward_weight": discount ** (HORIZON - 1), "reward_weight_after_a_full_day": discount ** HORIZON,
+                 "effective_discount_horizon_steps": horizon, "effective_discount_horizon_hours": horizon * DECISION_SECONDS / 3600,
+                 "goal_settings": asdict(FIXED_GOAL), "safe_waiting_reward": sum(goal_reward_terms(FIXED_GOAL, 1, True, False).values()),
+                 "unsafe_reward": sum(goal_reward_terms(FIXED_GOAL, 1, False, False).values()),
+                 "terminal_goal_reward": sum(goal_reward_terms(FIXED_GOAL, 1, True, True).values()),
+                 "tariff_parameters": asdict(load_tariff())}
+    (OUT / "rl_equation_constants.json").write_text(json.dumps(constants, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
     if not passed:
         raise SystemExit(1)

@@ -190,3 +190,27 @@ comfort evidence and per-seed spread are in the
 [paired comparisons](../results/v3/randomized_archived_paired.csv),
 [per-seed replay](../results/v3/randomized_archived_per_seed.csv), and
 [validation cohorts](../results/v3/crossplant_completed_validation_spread.csv).
+
+### Tariff control and stress replay
+
+The original forecast PPO ranked ahead of both the feed-forward PID residual
+and the imitation warm start on nominal validation. Its archive savings over
+PID persisted on flat prices and fell slightly as prices became steeper.
+The flat-price run also spent longer outside the band. Repricing fixed action
+traces produced a different pattern, so energy use and comfort matter when
+interpreting the cost comparison.
+[Validation by seed](../results/v3/control_500000_validation_per_seed.csv),
+[archive replay](../results/v3/control_500000_archived_per_seed.csv),
+[tariff interventions](../results/v3/control_500000_tariff_mechanism_summary.csv).
+
+The learned comfort multiplier ranked first among the stress candidates on
+validation. On unsupervised archive replay it raised tariff success relative
+to unconstrained PPO. It still trailed PID in both success and cost. The
+selected controller failed every cold start and infeasible-load episode.
+Additional failures occurred after heat pulses and sensor dropout. The
+nominal projection had the longest time outside the band among the learned
+variants. A one-step projection can miss future disturbances and actuator
+constraints beyond the next decision.
+[Stress outcomes](../results/v3/stress_500000_archived_per_seed.csv),
+[failure types](../results/v3/stress_failure_breakdown.csv),
+[cost and comfort](../results/v3/stress_500000_archived_pareto.png).
