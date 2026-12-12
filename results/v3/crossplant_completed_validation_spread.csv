@@ -1,4 +1,7 @@
 variant,seeds,budget,evidence,cost_mean,cost_min,cost_max,minutes_outside_mean,minutes_outside_min,minutes_outside_max,successful_mean,successful_min,successful_max
+randomized_reference,5,500000,development validation,53.05232383986446,48.70688316227732,57.4295999516525,0.0,0.0,0.0,1.0,1.0,1.0
 randomized_oracle,5,500000,development validation,52.14314617895458,46.46567605752606,55.624418889739005,0.0,0.0,0.0,1.0,1.0,1.0
 randomized_history,5,500000,development validation,56.47189734253693,52.88848727212584,57.62326082918675,0.0,0.0,0.0,1.0,1.0,1.0
 randomized_recurrent,5,500000,development validation,48.01874124213893,41.28078750137725,56.93650058023877,0.0,0.0,0.0,1.0,1.0,1.0
+randomized_identification,5,500000,development validation,53.94001626089995,43.21023514791092,58.11554609772995,0.0,0.0,0.0,1.0,1.0,1.0
+randomized_curriculum,5,500000,development validation,47.73417537123421,44.30789695513175,54.579632224578646,0.0,0.0,0.0,1.0,1.0,1.0
