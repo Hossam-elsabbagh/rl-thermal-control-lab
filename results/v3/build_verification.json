@@ -1,25 +1,25 @@
 {
-  "verified_commit": "66fc4bd98161c7410bcb71592783deab8ec037a0",
+  "verified_commit": "ec800f46e96acd5901005d24db93eae57e39b23c",
   "local_command": "python -m pytest -q --junitxml=results/v3/pytest_verification.xml",
-  "tests": 81,
+  "tests": 89,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
   "workflows": [
     {
       "name": "Thermal Control Lab tests",
-      "commit": "66fc4bd98161c7410bcb71592783deab8ec037a0",
-      "url": "https://github.com/Hossam-elsabbagh/rl-thermal-control-lab/actions/runs/48888367869",
+      "commit": "ec800f46e96acd5901005d24db93eae57e39b23c",
+      "url": "https://github.com/Hossam-elsabbagh/rl-thermal-control-lab/actions/runs/48916006831",
       "status": "completed",
       "conclusion": "success",
       "jobs": [
         {
-          "name": "pytest (windows-latest)",
+          "name": "pytest (ubuntu-latest)",
           "status": "completed",
           "conclusion": "success"
         },
         {
-          "name": "pytest (ubuntu-latest)",
+          "name": "pytest (windows-latest)",
           "status": "completed",
           "conclusion": "success"
         }
@@ -27,16 +27,11 @@
     },
     {
       "name": "V3 CPU smoke",
-      "commit": "66fc4bd98161c7410bcb71592783deab8ec037a0",
-      "url": "https://github.com/Hossam-elsabbagh/rl-thermal-control-lab/actions/runs/48888367886",
+      "commit": "ec800f46e96acd5901005d24db93eae57e39b23c",
+      "url": "https://github.com/Hossam-elsabbagh/rl-thermal-control-lab/actions/runs/48916006946",
       "status": "completed",
       "conclusion": "success",
       "jobs": [
-        {
-          "name": "docker",
-          "status": "completed",
-          "conclusion": "success"
-        },
         {
           "name": "experiments (windows-latest)",
           "status": "completed",
@@ -44,6 +39,11 @@
         },
         {
           "name": "experiments (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "docker",
           "status": "completed",
           "conclusion": "success"
         }

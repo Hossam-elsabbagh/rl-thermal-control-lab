@@ -1,0 +1,48 @@
+{
+  "as_of": "2026-12-12T02:00:33.293078+00:00",
+  "source": "results/v3/tariff/candidate_500000/<variant>/seed_*/progress.json",
+  "measured_sac_windows": [
+    {
+      "seed": 11,
+      "steps": 25000,
+      "seconds": 552.2968971000009
+    },
+    {
+      "seed": 29,
+      "steps": 25000,
+      "seconds": 551.2162211999967
+    },
+    {
+      "seed": 47,
+      "steps": 25000,
+      "seconds": 545.8917217999988
+    }
+  ],
+  "randomized_recurrent_seconds": [
+    1868.0813858000001,
+    1756.1160760999992,
+    1600.107370400001,
+    1847.7976640999987,
+    1711.8490409999977
+  ],
+  "frozen_ppo_24_seconds": [
+    316.3894893999968,
+    321.3112531000006,
+    315.65178919999744,
+    316.7252512999985,
+    313.8484196999998
+  ],
+  "steps_per_seed": 500000,
+  "warmup_steps": 1000,
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "workers": 3,
+  "estimated_sac_hours_per_seed": 3.1753588549764586,
+  "estimated_algorithm_stage_training_hours_from_start": 6.4387136101029165,
+  "scope": "Planning only. Extrapolate first SAC window at observed parallel throughput after warm-up, copy recurrent and feed-forward durations from completed development runs. Reuse the completed 24-step PPO. Excludes smoke overhead, archive replay, tests, final evaluation and GitHub jobs."
+}
