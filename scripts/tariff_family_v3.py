@@ -10,7 +10,7 @@ import torch
 
 from environment.scenarios import ROOT, read_split
 from scripts.evaluation import write_csv
-from scripts.tariff_report_v3 import comparisons, evaluate, per_seed, rank, selected
+from scripts.tariff_report_v3 import comparisons, evaluate_archived_family, per_seed, rank, selected
 from scripts.train import save_json
 from scripts.train_tariff_v3 import RESULTS, configuration, scenarios
 
@@ -95,10 +95,11 @@ def main():
     parser.add_argument("--family", choices=FAMILIES, required=True)
     parser.add_argument("--budget", type=int, default=cfg["full_steps"])
     parser.add_argument("--evaluate", action="store_true")
+    parser.add_argument("--jobs", type=int, default=3)
     args = parser.parse_args()
     torch.set_num_threads(1)
     variants = FAMILIES[args.family]
-    rows, policies = selected(args.evaluate, args.budget, variants, cfg["seeds"])
+    rows, _ = selected(False, args.budget, variants, cfg["seeds"])
     out = ROOT / "results/v3"
     label = f"{args.family}_{args.budget}"
     winner = rank(rows)
@@ -111,7 +112,8 @@ def main():
     if args.evaluate:
         profile = "stress" if args.family == "stress" else "frozen"
         split = "robustness" if args.family == "stress" else "test"
-        rows = list(evaluate(policies, {split: read_split(split)}, scenarios(profile, "validation")))
+        rows = evaluate_archived_family(rows, args.budget, split, read_split(split),
+                                        scenarios(profile, "validation"), jobs=args.jobs)
         write_csv(out / f"{label}_archived_episodes.csv", rows)
         write_csv(out / f"{label}_archived_per_seed.csv", list(per_seed(rows)))
         write_csv(out / f"{label}_archived_comparisons.csv", list(comparisons(rows)))

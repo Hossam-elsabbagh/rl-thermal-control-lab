@@ -2,6 +2,7 @@
 import argparse
 import json
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 from statistics import mean
 
@@ -74,6 +75,34 @@ def evaluate(policies, groups, validation):
                        "supervised": supervised, "controller": controller, "seed": seed,
                        "oracle_only": settings["oracle_only"], "termination": trace[-1]["end_reason"],
                        **metric, **success_rules(metric)}
+
+
+def _evaluate_archived_batch(payload):
+    checkpoints, split, cases, validation = payload
+    torch.set_num_threads(1)
+    policies = {key: TariffPolicyV3.load(path) for key, path in checkpoints.items()}
+    return list(evaluate(policies, {split: cases}, validation))
+
+
+def evaluate_archived_family(validation_rows, budget, split, cases, validation, jobs=3):
+    if split not in ("test", "robustness"):
+        raise ValueError("Family replay is limited to archived development scenarios.")
+    if not cases or jobs < 1:
+        raise ValueError("Provide archive scenarios and at least one replay worker.")
+    checkpoints = {}
+    for row in validation_rows:
+        name, seed, step = row["variant"], row["seed"], row["steps"]
+        checkpoints[name, seed] = MODELS / f"candidate_{budget}" / name / f"seed_{seed}" / f"steps_{step:07d}"
+    count = min(len(cases), jobs)
+    if count == 1:
+        return _evaluate_archived_batch((checkpoints, split, cases, validation))
+    batches = [cases[index::count] for index in range(count)]
+    work = [(checkpoints, split, batch, validation) for batch in batches]
+    print(f"Replaying {split} on {count} independent CPU workers.", flush=True)
+    with ProcessPoolExecutor(max_workers=count) as pool:
+        rows = [row for completed in pool.map(_evaluate_archived_batch, work) for row in completed]
+    order = {case.identifier: i for i, case in enumerate(cases)}
+    return sorted(rows, key=lambda row: (row["supervised"], order[row["scenario"]]))
 
 
 def per_seed(rows):

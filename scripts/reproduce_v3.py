@@ -112,7 +112,7 @@ def control():
     run("scripts.mpc_comparison_v3", "--profile", "frozen")
     run("scripts.mpc_comparison_v3", "--profile", "randomized")
     run("scripts.tariff_mechanism_v3")
-    run("scripts.tariff_family_v3", "--family", "control", "--evaluate")
+    run("scripts.tariff_family_v3", "--family", "control", "--evaluate", "--jobs", str(WORKER_LIMIT))
     run("scripts.tariff_mechanism_v3", "--v3-control")
 
 
@@ -120,12 +120,12 @@ def stress():
     run("environment.stress_scenarios_v3")
     train("scripts.train_tariff_v3", STRESS)
     run("scripts.stress_breakdown_v3")
-    run("scripts.tariff_family_v3", "--family", "stress", "--evaluate")
+    run("scripts.tariff_family_v3", "--family", "stress", "--evaluate", "--jobs", str(WORKER_LIMIT))
 
 
 def algorithms():
     train("scripts.train_tariff_v3", ALGORITHMS)
-    run("scripts.tariff_family_v3", "--family", "algorithms", "--evaluate")
+    run("scripts.tariff_family_v3", "--family", "algorithms", "--evaluate", "--jobs", str(WORKER_LIMIT))
 
 
 def main():
