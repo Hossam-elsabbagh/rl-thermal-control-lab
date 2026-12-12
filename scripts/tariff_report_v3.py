@@ -1,5 +1,6 @@
 """Compare complete tariff families on validation and archived development splits."""
 import argparse
+import csv
 import json
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -16,6 +17,7 @@ from scripts.accuracy import parameter_cases
 from scripts.evaluate_tariff import baselines, tune_feedforward
 from scripts.evaluation import write_csv
 from scripts.evidence_v3 import holm
+from scripts.mpc_comparison_v3 import controller as calibrated_mpc
 from scripts.paired_statistics import paired_summary
 from scripts.train import save_json
 from scripts.train_tariff_v3 import MODELS, RESULTS, TariffPolicyV3, configuration, tariff_episode
@@ -59,16 +61,24 @@ def success_rules(row):
     return {"tariff_rule_success": thermal, "study_rule_success": thermal and row["mae"] <= .8}
 
 
-def evaluate(policies, groups, validation):
+def evaluate(policies, groups, validation, *, gain=None, margins=None):
     tariff = load_tariff()
     params = json.loads((ROOT / "results/metrics/baseline_parameters.json").read_text())
-    gain = tune_feedforward(validation, tariff)
+    if gain is None:
+        gain = tune_feedforward(validation, tariff)
     for split, cases in groups.items():
         for supervised, case in product((False, True), cases):
             traditional = baselines(case, params, tariff, gain)
-            traditional["MPC (nominal plant)"] = ThermalMPC(default_plant(), tariff)
+            if margins is None:
+                traditional["MPC (nominal plant)"] = ThermalMPC(default_plant(), tariff)
+            else:
+                traditional.pop("MPC (known plant)")
             candidates = {(name, None): (controller, {"environment": {}, "oracle_only": name == "MPC (known plant)"})
                           for name, controller in traditional.items()} | policies
+            if margins is not None:
+                for name, margin in margins.items():
+                    policy, options = calibrated_mpc(name, case, tariff, margin)
+                    candidates[name, None] = (policy, {"environment": options, "oracle_only": name == "oracle_mpc"})
             for (controller, seed), (policy, settings) in candidates.items():
                 trace, metric = tariff_episode(policy, case, settings["environment"], supervise=supervised)
                 yield {"split": split, "scenario": case.identifier, "stress_type": case.kind,
@@ -78,10 +88,10 @@ def evaluate(policies, groups, validation):
 
 
 def _evaluate_archived_batch(payload):
-    checkpoints, split, cases, validation = payload
+    checkpoints, split, cases, gain, margins = payload
     torch.set_num_threads(1)
     policies = {key: TariffPolicyV3.load(path) for key, path in checkpoints.items()}
-    return list(evaluate(policies, {split: cases}, validation))
+    return list(evaluate(policies, {split: cases}, (), gain=gain, margins=margins))
 
 
 def evaluate_archived_family(validation_rows, budget, split, cases, validation, jobs=3):
@@ -93,11 +103,17 @@ def evaluate_archived_family(validation_rows, budget, split, cases, validation, 
     for row in validation_rows:
         name, seed, step = row["variant"], row["seed"], row["steps"]
         checkpoints[name, seed] = MODELS / f"candidate_{budget}" / name / f"seed_{seed}" / f"steps_{step:07d}"
+    gain = tune_feedforward(validation, load_tariff())
+    with (ROOT / "results/v3/mpc_frozen_summary.csv").open(encoding="utf-8", newline="") as handle:
+        margins = {row["controller"]: float(row["selected_margin_c"]) for row in csv.DictReader(handle)
+                   if row["split"] == split}
+    if set(margins) != {"nominal_mpc", "adaptive_mpc", "oracle_mpc"}:
+        raise ValueError("The archived family requires all three validation-calibrated MPC margins.")
     count = min(len(cases), jobs)
     if count == 1:
-        return _evaluate_archived_batch((checkpoints, split, cases, validation))
+        return _evaluate_archived_batch((checkpoints, split, cases, gain, margins))
     batches = [cases[index::count] for index in range(count)]
-    work = [(checkpoints, split, batch, validation) for batch in batches]
+    work = [(checkpoints, split, batch, gain, margins) for batch in batches]
     print(f"Replaying {split} on {count} independent CPU workers.", flush=True)
     with ProcessPoolExecutor(max_workers=count) as pool:
         rows = [row for completed in pool.map(_evaluate_archived_batch, work) for row in completed]

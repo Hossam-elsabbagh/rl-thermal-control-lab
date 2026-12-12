@@ -199,3 +199,163 @@ tariff_randomized_24_ppo,test_ood,True,Thermostat,low_capacity,3,3,3,0,0,0,0,0.6
 tariff_randomized_24_ppo,test_ood,True,Thermostat,sensor_dropout,3,3,0,3,0,3,0,376.68401239246367,5.267162817373121,55.23458254610186,196.11111111111111
 tariff_randomized_24_ppo,test_ood,True,Thermostat,sensor_noise,3,3,1,2,0,2,0,139.68317697922527,0.9141273636178369,73.26827492175865,0.0
 tariff_randomized_24_ppo,test_ood,True,Thermostat,unseen_weather,3,3,2,1,0,1,0,13.432280282404124,0.5057640601681754,59.06173002207119,0.0
+v3_randomized,test_ood,False,Feed-forward PID,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,51.47891729808724,0.0
+v3_randomized,test_ood,False,Feed-forward PID,cold_start,3,3,2,1,0,1,0,12.131587952415572,2.0,45.824319241430295,9.166666666666668
+v3_randomized,test_ood,False,Feed-forward PID,heat_pulse,3,3,3,0,0,0,0,0.0,0.0,53.216960198905355,0.0
+v3_randomized,test_ood,False,Feed-forward PID,high_capacity,3,3,1,2,0,2,0,395.325694495323,3.1972926633986667,70.64581380240543,366.66666666666663
+v3_randomized,test_ood,False,Feed-forward PID,high_conductance,3,3,3,0,0,0,0,0.0,0.0,87.51137074599563,0.0
+v3_randomized,test_ood,False,Feed-forward PID,infeasible_load,3,3,0,3,3,3,0,67.33623121291434,14.0,17.089278291865025,500.0
+v3_randomized,test_ood,False,Feed-forward PID,low_capacity,3,3,3,0,0,0,0,0.0,0.0,29.865800989269776,0.0
+v3_randomized,test_ood,False,Feed-forward PID,sensor_dropout,3,3,2,1,0,1,0,252.8616686280198,1.5011797934800117,49.55824764287836,196.11111111111111
+v3_randomized,test_ood,False,Feed-forward PID,sensor_noise,3,3,2,1,0,1,0,20.061139852990177,0.44224544726631265,60.36711842286441,0.0
+v3_randomized,test_ood,False,Feed-forward PID,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,44.196198469002454,0.0
+v3_randomized,test_ood,False,MPC (known plant),ambient_jump,3,3,3,0,0,0,0,1.731534578541872,0.024409216619841818,38.61258414925943,0.0
+v3_randomized,test_ood,False,MPC (known plant),cold_start,3,3,1,2,0,2,0,25.030887233845533,2.0,37.75931536536652,9.166666666666668
+v3_randomized,test_ood,False,MPC (known plant),heat_pulse,3,3,3,0,0,0,0,7.102126051543567,0.40601617135190793,36.51429198180344,0.0
+v3_randomized,test_ood,False,MPC (known plant),high_capacity,3,3,1,2,0,2,0,417.29616179494826,3.200222544233302,60.22083106042805,366.66666666666663
+v3_randomized,test_ood,False,MPC (known plant),high_conductance,3,3,3,0,0,0,0,5.99543949034922,0.0459277676642138,63.61802827598289,0.0
+v3_randomized,test_ood,False,MPC (known plant),infeasible_load,3,3,0,3,3,3,0,67.1871139475733,14.0,12.686911480705996,500.0
+v3_randomized,test_ood,False,MPC (known plant),low_capacity,3,3,0,3,0,3,0,32.02265310595844,0.15045300254436592,18.56022961714162,0.0
+v3_randomized,test_ood,False,MPC (known plant),sensor_dropout,3,3,1,2,0,2,0,291.42991975406767,1.6921453093417593,38.81048088753847,196.11111111111111
+v3_randomized,test_ood,False,MPC (known plant),sensor_noise,3,3,0,3,0,3,0,294.23110973511905,0.7559278808261389,34.30484707348101,0.0
+v3_randomized,test_ood,False,MPC (known plant),unseen_weather,3,3,2,1,0,1,0,18.993125927483273,0.069157046884803,30.580742229887214,0.0
+v3_randomized,test_ood,False,MPC (nominal plant),ambient_jump,3,3,3,0,0,0,0,1.3948136166108576,0.012451431317520209,39.137267651356325,0.0
+v3_randomized,test_ood,False,MPC (nominal plant),cold_start,3,3,1,2,0,2,0,43.70511785495803,2.0,38.11725624166505,9.166666666666668
+v3_randomized,test_ood,False,MPC (nominal plant),heat_pulse,3,3,3,0,0,0,0,6.758113356139837,0.23376531196092287,37.59613764972125,0.0
+v3_randomized,test_ood,False,MPC (nominal plant),high_capacity,3,3,1,2,0,2,0,781.8578067280276,3.2405614169788897,58.422456497090906,366.66666666666663
+v3_randomized,test_ood,False,MPC (nominal plant),high_conductance,3,3,0,3,0,3,0,301.5284336048976,0.25087602447604596,62.67678472858468,0.0
+v3_randomized,test_ood,False,MPC (nominal plant),infeasible_load,3,3,0,3,3,3,0,67.18130268661132,14.0,12.86815830086687,500.0
+v3_randomized,test_ood,False,MPC (nominal plant),low_capacity,3,3,0,3,0,3,0,119.38096800204588,0.32103001698869943,18.508551363377777,0.0
+v3_randomized,test_ood,False,MPC (nominal plant),sensor_dropout,3,3,0,3,0,3,0,362.86744746014205,1.5377113618170384,38.615084554867224,196.11111111111111
+v3_randomized,test_ood,False,MPC (nominal plant),sensor_noise,3,3,0,3,0,3,0,282.2951970230451,0.7690651811852381,34.66663415872217,0.0
+v3_randomized,test_ood,False,MPC (nominal plant),unseen_weather,3,3,1,2,0,2,0,54.66790464275,0.16505998492881346,30.946972990977844,0.0
+v3_randomized,test_ood,False,PID,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,51.066684254145166,0.0
+v3_randomized,test_ood,False,PID,cold_start,3,3,2,1,0,1,0,11.274558452698631,2.0,45.741103361560576,9.166666666666668
+v3_randomized,test_ood,False,PID,heat_pulse,3,3,3,0,0,0,0,0.0,0.0,52.566812560244855,0.0
+v3_randomized,test_ood,False,PID,high_capacity,3,3,1,2,0,2,0,396.0264215679111,3.202646943483149,70.61576424042138,366.66666666666663
+v3_randomized,test_ood,False,PID,high_conductance,3,3,3,0,0,0,0,0.0,0.0,86.60753198162762,0.0
+v3_randomized,test_ood,False,PID,infeasible_load,3,3,0,3,3,3,0,67.10495356326588,14.0,16.6571424596922,500.0
+v3_randomized,test_ood,False,PID,low_capacity,3,3,3,0,0,0,0,0.0,0.0,29.662814047500586,0.0
+v3_randomized,test_ood,False,PID,sensor_dropout,3,3,1,2,0,2,0,263.69894147075087,2.019185998432963,49.635025314060854,196.11111111111111
+v3_randomized,test_ood,False,PID,sensor_noise,3,3,2,1,0,1,0,20.406494961883116,0.33540598825409756,61.54328097946947,0.0
+v3_randomized,test_ood,False,PID,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,43.54225309981114,0.0
+v3_randomized,test_ood,False,Thermostat,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,69.1859505374789,0.0
+v3_randomized,test_ood,False,Thermostat,cold_start,3,3,1,2,0,2,0,24.985421853500334,2.0,52.041702664192115,9.166666666666668
+v3_randomized,test_ood,False,Thermostat,heat_pulse,3,3,3,0,0,0,0,0.0,0.0,58.38911826584339,0.0
+v3_randomized,test_ood,False,Thermostat,high_capacity,3,3,1,2,0,2,0,500.39253157109954,4.705097356479283,64.75853074347827,366.66666666666663
+v3_randomized,test_ood,False,Thermostat,high_conductance,3,3,2,1,0,1,0,75.57636803727696,0.7369780433330971,97.25291812775005,0.0
+v3_randomized,test_ood,False,Thermostat,infeasible_load,3,3,0,3,3,3,0,60.49591935739471,14.0,16.155456091001728,500.0
+v3_randomized,test_ood,False,Thermostat,low_capacity,3,3,3,0,0,0,0,0.6558199747236027,0.06318958000171786,44.54661402362687,0.0
+v3_randomized,test_ood,False,Thermostat,sensor_dropout,3,3,0,3,1,3,0,355.2654076929765,8.007090675908344,36.88711315239496,196.11111111111111
+v3_randomized,test_ood,False,Thermostat,sensor_noise,3,3,1,2,0,2,0,177.23684061721585,1.1527511977265934,69.06344829359797,0.0
+v3_randomized,test_ood,False,Thermostat,unseen_weather,3,3,1,2,0,2,0,17.048098377321118,0.5057640601681754,58.70964927464649,0.0
+v3_randomized,test_ood,False,randomized_curriculum,ambient_jump,15,3,9,6,0,6,0,39.08393264318842,0.17750326684996645,62.34776220782304,0.0
+v3_randomized,test_ood,False,randomized_curriculum,cold_start,15,3,3,12,0,12,0,42.95255991401586,2.027932895781151,53.72827070078027,9.166666666666668
+v3_randomized,test_ood,False,randomized_curriculum,heat_pulse,15,3,7,8,0,8,0,46.09079175587505,0.6345628291383885,57.58317313971357,0.0
+v3_randomized,test_ood,False,randomized_curriculum,high_capacity,15,3,5,10,0,10,0,452.7083114027299,3.2005412263801225,67.27251663230432,366.66666666666663
+v3_randomized,test_ood,False,randomized_curriculum,high_conductance,15,3,14,1,0,1,0,7.306700130305396,0.11357384826587141,89.18609040696931,0.0
+v3_randomized,test_ood,False,randomized_curriculum,infeasible_load,15,3,0,15,15,15,0,105.91399160693729,14.0,19.654780278033503,500.0
+v3_randomized,test_ood,False,randomized_curriculum,low_capacity,15,3,12,3,0,3,0,9.503126086599211,0.12561915459161171,40.72158226867695,0.0
+v3_randomized,test_ood,False,randomized_curriculum,sensor_dropout,15,3,5,10,0,10,0,318.95048876655176,2.8015862594464394,57.874754450035766,196.11111111111111
+v3_randomized,test_ood,False,randomized_curriculum,sensor_noise,15,3,10,5,0,5,0,40.44975732203639,0.6704235039366007,59.83034529048007,0.0
+v3_randomized,test_ood,False,randomized_curriculum,unseen_weather,15,3,8,7,0,7,0,61.19520944341116,0.3750966072364136,55.98046325167428,0.0
+v3_randomized,test_ood,False,randomized_oracle,ambient_jump,15,3,13,2,0,2,0,9.788410269248777,0.1188857429450337,74.70805694293723,0.0
+v3_randomized,test_ood,False,randomized_oracle,cold_start,15,3,7,8,0,8,0,121.77335446155594,2.0,56.01717865514994,9.166666666666668
+v3_randomized,test_ood,False,randomized_oracle,heat_pulse,15,3,9,6,0,6,0,22.098575108253854,0.28098378415034375,64.63575750042348,0.0
+v3_randomized,test_ood,False,randomized_oracle,high_capacity,15,3,5,10,0,10,0,469.1164472703312,3.2000626608111022,71.13300423062695,366.66666666666663
+v3_randomized,test_ood,False,randomized_oracle,high_conductance,15,3,11,4,0,4,0,37.13542784703713,0.09651381189761518,91.38750188721453,0.0
+v3_randomized,test_ood,False,randomized_oracle,infeasible_load,15,3,0,15,15,15,0,141.8997577285383,14.0,20.78099415654856,500.0
+v3_randomized,test_ood,False,randomized_oracle,low_capacity,15,3,14,1,0,1,0,2.846994565834269,0.05177437377808166,47.91764809631581,0.0
+v3_randomized,test_ood,False,randomized_oracle,sensor_dropout,15,3,5,10,0,10,0,340.04688969458704,3.016314255239966,60.24124105297035,196.11111111111111
+v3_randomized,test_ood,False,randomized_oracle,sensor_noise,15,3,7,8,0,8,0,23.91987650023905,0.40282200461818124,56.52749526937311,0.0
+v3_randomized,test_ood,False,randomized_oracle,unseen_weather,15,3,11,4,0,4,0,27.586713174628287,0.1885841145047851,62.673718461789406,0.0
+v3_randomized,test_ood,False,randomized_reference,ambient_jump,15,3,13,2,0,2,0,23.951555148220724,0.1400970050816376,80.02611107163281,0.0
+v3_randomized,test_ood,False,randomized_reference,cold_start,15,3,7,8,0,8,0,19.65544312189629,2.0,57.0620281395796,9.166666666666668
+v3_randomized,test_ood,False,randomized_reference,heat_pulse,15,3,11,4,0,4,0,25.136878639684653,0.24925765905071864,70.32387144450881,0.0
+v3_randomized,test_ood,False,randomized_reference,high_capacity,15,3,5,10,0,10,0,464.21202233992557,3.201191425283779,71.46480671704397,366.66666666666663
+v3_randomized,test_ood,False,randomized_reference,high_conductance,15,3,12,3,0,3,0,18.336061665728067,0.12922592914882144,101.31647125756591,0.0
+v3_randomized,test_ood,False,randomized_reference,infeasible_load,15,3,0,15,15,15,0,99.91013217559669,14.0,22.769476957196428,500.0
+v3_randomized,test_ood,False,randomized_reference,low_capacity,15,3,13,2,0,2,0,12.951288700820085,0.1558684008552999,48.70656586946989,0.0
+v3_randomized,test_ood,False,randomized_reference,sensor_dropout,15,3,6,9,0,9,0,294.22473851828784,2.3417207452740243,60.3748468779377,196.11111111111111
+v3_randomized,test_ood,False,randomized_reference,sensor_noise,15,3,10,5,0,5,0,16.91907452758003,0.28939641634656205,59.404507821928625,0.0
+v3_randomized,test_ood,False,randomized_reference,unseen_weather,15,3,12,3,0,3,0,57.96740799865332,0.22569850856240284,68.37304439596438,0.0
+v3_randomized,test_ood,True,Feed-forward PID,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,51.47891729808724,0.0
+v3_randomized,test_ood,True,Feed-forward PID,cold_start,3,3,2,1,0,1,0,11.274558452698631,2.0,45.89392533241573,9.166666666666668
+v3_randomized,test_ood,True,Feed-forward PID,heat_pulse,3,3,3,0,0,0,0,0.0,0.0,53.216960198905355,0.0
+v3_randomized,test_ood,True,Feed-forward PID,high_capacity,3,3,1,2,0,2,0,395.325694495323,3.1972926633986667,70.64581380240543,366.66666666666663
+v3_randomized,test_ood,True,Feed-forward PID,high_conductance,3,3,3,0,0,0,0,0.0,0.0,87.51137074599563,0.0
+v3_randomized,test_ood,True,Feed-forward PID,infeasible_load,3,3,0,3,3,3,0,67.33623121291434,14.0,17.089278291865025,500.0
+v3_randomized,test_ood,True,Feed-forward PID,low_capacity,3,3,3,0,0,0,0,0.0,0.0,29.865800989269776,0.0
+v3_randomized,test_ood,True,Feed-forward PID,sensor_dropout,3,3,0,3,0,3,0,344.4474286207397,5.150123874318197,47.10049425660123,196.11111111111111
+v3_randomized,test_ood,True,Feed-forward PID,sensor_noise,3,3,2,1,0,1,0,20.643192597992257,0.44132117515431685,60.6716164278568,0.0
+v3_randomized,test_ood,True,Feed-forward PID,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,44.196198469002454,0.0
+v3_randomized,test_ood,True,MPC (known plant),ambient_jump,3,3,3,0,0,0,0,1.218714733445384,0.024409250090878725,38.696041647075795,0.0
+v3_randomized,test_ood,True,MPC (known plant),cold_start,3,3,1,2,0,2,0,18.100962829938464,2.0,38.513124684030046,9.166666666666668
+v3_randomized,test_ood,True,MPC (known plant),heat_pulse,3,3,3,0,0,0,0,6.0484138715549,0.40601617135190793,36.5612893493849,0.0
+v3_randomized,test_ood,True,MPC (known plant),high_capacity,3,3,1,2,0,2,0,416.135263705346,3.200222544233302,60.293676687412336,366.66666666666663
+v3_randomized,test_ood,True,MPC (known plant),high_conductance,3,3,3,0,0,0,0,4.330081854023142,0.04592755629380463,63.70693959776219,0.0
+v3_randomized,test_ood,True,MPC (known plant),infeasible_load,3,3,0,3,3,3,0,67.1871139475733,14.0,12.686911480705996,500.0
+v3_randomized,test_ood,True,MPC (known plant),low_capacity,3,3,2,1,0,1,0,14.948023111697067,0.15045299194157025,18.944299655947706,0.0
+v3_randomized,test_ood,True,MPC (known plant),sensor_dropout,3,3,0,3,0,3,0,386.2931859073341,5.51910818952403,37.791599119347495,196.11111111111111
+v3_randomized,test_ood,True,MPC (known plant),sensor_noise,3,3,0,3,0,3,0,256.24634204624095,0.5648136392095372,36.12756333217097,0.0
+v3_randomized,test_ood,True,MPC (known plant),unseen_weather,3,3,3,0,0,0,0,5.206745331427144,0.06205079936641648,31.18345961776435,0.0
+v3_randomized,test_ood,True,MPC (nominal plant),ambient_jump,3,3,3,0,0,0,0,0.8543354553305886,0.012451431317520209,39.58380346501404,0.0
+v3_randomized,test_ood,True,MPC (nominal plant),cold_start,3,3,1,2,0,2,0,33.6883889689604,2.0,38.82669807905827,9.166666666666668
+v3_randomized,test_ood,True,MPC (nominal plant),heat_pulse,3,3,3,0,0,0,0,5.538215872697015,0.23376531266755882,37.600412990494696,0.0
+v3_randomized,test_ood,True,MPC (nominal plant),high_capacity,3,3,1,2,0,2,0,559.6604667915201,3.232820652290029,59.35123383293021,366.66666666666663
+v3_randomized,test_ood,True,MPC (nominal plant),high_conductance,3,3,0,3,0,3,0,85.84759070871753,0.18631304087330255,64.8619048418913,0.0
+v3_randomized,test_ood,True,MPC (nominal plant),infeasible_load,3,3,0,3,3,3,0,67.18130268661132,14.0,12.86815830086687,500.0
+v3_randomized,test_ood,True,MPC (nominal plant),low_capacity,3,3,0,3,0,3,0,43.19475520694196,0.281809467599101,19.287673966282544,0.0
+v3_randomized,test_ood,True,MPC (nominal plant),sensor_dropout,3,3,0,3,0,3,0,447.58252007541705,5.543702757277759,37.40298643288472,196.11111111111111
+v3_randomized,test_ood,True,MPC (nominal plant),sensor_noise,3,3,0,3,0,3,0,256.00461359030726,0.9282100550917877,37.222310415906215,0.0
+v3_randomized,test_ood,True,MPC (nominal plant),unseen_weather,3,3,1,2,0,2,0,34.10793073170245,0.1793419586035109,31.321159885054527,0.0
+v3_randomized,test_ood,True,PID,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,51.066684254145166,0.0
+v3_randomized,test_ood,True,PID,cold_start,3,3,2,1,0,1,0,11.274558452698631,2.0,45.741103361560576,9.166666666666668
+v3_randomized,test_ood,True,PID,heat_pulse,3,3,3,0,0,0,0,0.0,0.0,52.566812560244855,0.0
+v3_randomized,test_ood,True,PID,high_capacity,3,3,1,2,0,2,0,396.0264215679111,3.202646943483149,70.61576424042138,366.66666666666663
+v3_randomized,test_ood,True,PID,high_conductance,3,3,3,0,0,0,0,0.0,0.0,86.60753198162762,0.0
+v3_randomized,test_ood,True,PID,infeasible_load,3,3,0,3,3,3,0,67.10495356326588,14.0,16.6571424596922,500.0
+v3_randomized,test_ood,True,PID,low_capacity,3,3,3,0,0,0,0,0.0,0.0,29.662814047500586,0.0
+v3_randomized,test_ood,True,PID,sensor_dropout,3,3,0,3,0,3,0,344.3430800140593,5.190396764230731,46.6755225687272,196.11111111111111
+v3_randomized,test_ood,True,PID,sensor_noise,3,3,2,1,0,1,0,20.406494961883116,0.33540598825409756,61.54328097946947,0.0
+v3_randomized,test_ood,True,PID,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,43.54225309981114,0.0
+v3_randomized,test_ood,True,Thermostat,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,69.1859505374789,0.0
+v3_randomized,test_ood,True,Thermostat,cold_start,3,3,1,2,0,2,0,30.308394663732685,2.0,53.979102252317126,9.166666666666668
+v3_randomized,test_ood,True,Thermostat,heat_pulse,3,3,3,0,0,0,0,0.0,0.0,58.38911826584339,0.0
+v3_randomized,test_ood,True,Thermostat,high_capacity,3,3,1,2,0,2,0,452.5326363415635,3.223428440527053,70.15358263056017,366.66666666666663
+v3_randomized,test_ood,True,Thermostat,high_conductance,3,3,2,1,0,1,0,21.4970614058316,0.07779391017729272,96.82699335780757,0.0
+v3_randomized,test_ood,True,Thermostat,infeasible_load,3,3,0,3,3,3,0,66.83074228130016,14.0,17.00646929386261,500.0
+v3_randomized,test_ood,True,Thermostat,low_capacity,3,3,3,0,0,0,0,0.6558199747236027,0.06318958000171786,44.54661402362687,0.0
+v3_randomized,test_ood,True,Thermostat,sensor_dropout,3,3,0,3,0,3,0,376.68401239246367,5.267162817373121,55.23458254610186,196.11111111111111
+v3_randomized,test_ood,True,Thermostat,sensor_noise,3,3,1,2,0,2,0,139.68317697922527,0.9141273636178369,73.26827492175865,0.0
+v3_randomized,test_ood,True,Thermostat,unseen_weather,3,3,2,1,0,1,0,13.432280282404124,0.5057640601681754,59.06173002207119,0.0
+v3_randomized,test_ood,True,randomized_curriculum,ambient_jump,15,3,9,6,0,6,0,13.213372838490534,0.12566497173369343,62.43177740255705,0.0
+v3_randomized,test_ood,True,randomized_curriculum,cold_start,15,3,8,7,0,7,0,26.02272222643343,2.0,54.37496490719416,9.166666666666668
+v3_randomized,test_ood,True,randomized_curriculum,heat_pulse,15,3,7,8,0,8,0,25.970844711323753,0.2477680599262494,57.98898974058056,0.0
+v3_randomized,test_ood,True,randomized_curriculum,high_capacity,15,3,5,10,0,10,0,440.0732593708836,3.1984111869199703,67.56891817511703,366.66666666666663
+v3_randomized,test_ood,True,randomized_curriculum,high_conductance,15,3,14,1,0,1,0,11.84597320809064,0.11357384826587141,89.18333271966128,0.0
+v3_randomized,test_ood,True,randomized_curriculum,infeasible_load,15,3,0,15,15,15,0,82.94794811338558,14.0,19.573109835730072,500.0
+v3_randomized,test_ood,True,randomized_curriculum,low_capacity,15,3,12,3,0,3,0,9.99530766795052,0.14910965845941698,40.72777172567513,0.0
+v3_randomized,test_ood,True,randomized_curriculum,sensor_dropout,15,3,0,15,0,15,0,368.06581802297615,5.048979120568371,55.37637309200017,196.11111111111111
+v3_randomized,test_ood,True,randomized_curriculum,sensor_noise,15,3,10,5,0,5,0,44.75951678225914,0.6514015906947777,60.76447193850517,0.0
+v3_randomized,test_ood,True,randomized_curriculum,unseen_weather,15,3,8,7,0,7,0,26.145896116854598,0.36419397234319484,56.63358489343516,0.0
+v3_randomized,test_ood,True,randomized_oracle,ambient_jump,15,3,13,2,0,2,0,5.219371959025763,0.08869994699536363,74.68934918917964,0.0
+v3_randomized,test_ood,True,randomized_oracle,cold_start,15,3,8,7,0,7,0,40.383770272355015,2.0,56.653354110095485,9.166666666666668
+v3_randomized,test_ood,True,randomized_oracle,heat_pulse,15,3,12,3,0,3,0,11.343854422586478,0.12457181172055982,65.53406615925113,0.0
+v3_randomized,test_ood,True,randomized_oracle,high_capacity,15,3,5,10,0,10,0,450.107781386223,3.1995574563832645,71.1304608714518,366.66666666666663
+v3_randomized,test_ood,True,randomized_oracle,high_conductance,15,3,11,4,0,4,0,24.054069385648,0.08410418575906035,90.68845751621588,0.0
+v3_randomized,test_ood,True,randomized_oracle,infeasible_load,15,3,0,15,15,15,0,94.620902953079,14.0,20.576365192459185,500.0
+v3_randomized,test_ood,True,randomized_oracle,low_capacity,15,3,14,1,0,1,0,3.613930430425587,0.07506457902035397,48.128728304375215,0.0
+v3_randomized,test_ood,True,randomized_oracle,sensor_dropout,15,3,0,15,0,15,0,366.7437465239203,5.066639694409358,56.77038870409931,196.11111111111111
+v3_randomized,test_ood,True,randomized_oracle,sensor_noise,15,3,8,7,0,7,0,24.820596261301425,0.5109935157796712,59.273512810019966,0.0
+v3_randomized,test_ood,True,randomized_oracle,unseen_weather,15,3,11,4,0,4,0,17.486031530198645,0.16022801947798299,62.58631500420296,0.0
+v3_randomized,test_ood,True,randomized_reference,ambient_jump,15,3,13,2,0,2,0,4.767046254684993,0.05651189027458893,80.07533239866814,0.0
+v3_randomized,test_ood,True,randomized_reference,cold_start,15,3,8,7,0,7,0,12.36772423778201,2.0,57.13119043133014,9.166666666666668
+v3_randomized,test_ood,True,randomized_reference,heat_pulse,15,3,12,3,0,3,0,13.510592636167413,0.11746754715562843,70.44633104738848,0.0
+v3_randomized,test_ood,True,randomized_reference,high_capacity,15,3,5,10,0,10,0,451.3256094715702,3.19982395176966,71.78582633360921,366.66666666666663
+v3_randomized,test_ood,True,randomized_reference,high_conductance,15,3,12,3,0,3,0,16.417892528695923,0.11778144302450405,101.30154175014486,0.0
+v3_randomized,test_ood,True,randomized_reference,infeasible_load,15,3,0,15,15,15,0,81.10185569886961,14.0,22.43317382863429,500.0
+v3_randomized,test_ood,True,randomized_reference,low_capacity,15,3,12,3,0,3,0,13.446510842692412,0.1558684008552999,48.70457398373761,0.0
+v3_randomized,test_ood,True,randomized_reference,sensor_dropout,15,3,0,15,0,15,0,362.9885856915063,5.057331376260235,57.44391156478595,196.11111111111111
+v3_randomized,test_ood,True,randomized_reference,sensor_noise,15,3,10,5,0,5,0,15.397797895179291,0.29107304133103945,60.13431196770865,0.0
+v3_randomized,test_ood,True,randomized_reference,unseen_weather,15,3,12,3,0,3,0,28.71287848420493,0.1809993714492715,68.68591550122692,0.0

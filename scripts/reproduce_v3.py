@@ -119,8 +119,8 @@ def control():
 def stress():
     run("environment.stress_scenarios_v3")
     train("scripts.train_tariff_v3", STRESS)
-    run("scripts.stress_breakdown_v3")
     run("scripts.tariff_family_v3", "--family", "stress", "--evaluate", "--jobs", str(WORKER_LIMIT))
+    run("scripts.stress_breakdown_v3", "--require-v3-stress")
 
 
 def algorithms():

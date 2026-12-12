@@ -112,6 +112,10 @@ def main():
     if args.evaluate:
         profile = "stress" if args.family == "stress" else "frozen"
         split = "robustness" if args.family == "stress" else "test"
+        if args.family == "stress":
+            # Evaluate the original unconstrained policy on the same stress cases.
+            reference, _ = selected(False, args.budget, ["frozen_ppo_24"], cfg["seeds"])
+            rows.extend(reference)
         rows = evaluate_archived_family(rows, args.budget, split, read_split(split),
                                         scenarios(profile, "validation"), jobs=args.jobs)
         write_csv(out / f"{label}_archived_episodes.csv", rows)

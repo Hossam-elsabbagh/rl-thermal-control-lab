@@ -184,7 +184,7 @@ cohorts. The OOD comfort difference remained significant after Holm
 adjustment. The archived OOD cost difference did not clear the adjusted
 threshold. These are development results from the fixed policy selection.
 
-The sensitivity replay passed every episode under the tariff criterion.
+Unsupervised curriculum PPO passed every sensitivity episode under the tariff criterion.
 Fewer episodes passed under the center-error criterion. The cost and
 comfort evidence and per-seed spread are in the
 [paired comparisons](../results/v3/randomized_archived_paired.csv),

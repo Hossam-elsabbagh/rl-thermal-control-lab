@@ -1,4 +1,5 @@
-"""Measure failure modes of the archived tariff models by stress type."""
+"""Measure failure modes by stress type on previously used development splits."""
+import argparse
 from collections import defaultdict
 from statistics import mean
 
@@ -8,11 +9,10 @@ from scripts.baseline_v3 import read
 from scripts.evaluation import unattainable_minutes, write_csv
 
 
-def summarize(study, split, reader):
+def summarize(study, split, reader, episodes):
     scenarios = {case.identifier: case for case in reader(split)}
     feasibility = {identifier: unattainable_minutes(case) for identifier, case in scenarios.items()}
     groups = defaultdict(list)
-    episodes = read(f"results/v2/{study}/episodes.csv")
     for row in episodes:
         if row["split"] == split:
             key = (row["supervised"] == "True", row["controller"], scenarios[row["scenario"]].kind)
@@ -35,8 +35,19 @@ def summarize(study, split, reader):
 
 
 def main():
-    rows = list(summarize("tariff_frozen_24_ppo", "robustness", read_split))
-    rows.extend(summarize("tariff_randomized_24_ppo", "test_ood", read_split_v2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-v3-stress", action="store_true")
+    args = parser.parse_args()
+    sources = [
+        ("tariff_frozen_24_ppo", "robustness", read_split, "results/v2/tariff_frozen_24_ppo/episodes.csv"),
+        ("tariff_randomized_24_ppo", "test_ood", read_split_v2, "results/v2/tariff_randomized_24_ppo/episodes.csv"),
+        ("v3_randomized", "test_ood", read_split_v2, "results/v3/randomized_archived_episodes.csv"),
+    ]
+    stress = "results/v3/stress_500000_archived_episodes.csv"
+    if args.require_v3_stress or (ROOT / stress).is_file():
+        sources.append(("v3_stress", "robustness", read_split, stress))
+    rows = [row for label, split, reader, file in sources
+            for row in summarize(label, split, reader, read(file))]
     write_csv(ROOT / "results/v3/stress_failure_breakdown.csv", rows)
     print(f"Wrote {len(rows)} archived stress/controller/supervision summaries.")
 
