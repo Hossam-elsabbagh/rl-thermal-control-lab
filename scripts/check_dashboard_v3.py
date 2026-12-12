@@ -47,6 +47,16 @@ def check_dashboard(*, include_smoke=False):
     assert [row["Controller"] for row in result["rows"]] == want
     assert all("tariff_rule_success" in row and "study_rule_success" in row for row in result["rows"])
     rows.append({"task": "Tariff", "scenarios": 1, "controller_outcomes": len(result["rows"]), "passed": True})
+    if (ROOT / "results/v3/final/release_hashes.json").is_file():
+        from ui.research_v3 import COHORTS
+
+        assert app.selectbox(key="v3_cohort").options == list(COHORTS)
+        for cohort in COHORTS:
+            app.selectbox(key="v3_cohort").set_value(cohort).run()
+            assert not app.error and not app.exception, (cohort, list(app.error), list(app.exception))
+            assert app.selectbox(key="v3_cohort").value == cohort
+        assert app.session_state["tariff_v3_result"]["schedule"] == "Flat price"
+        rows.append({"task": "Saved research views", "scenarios": 0, "controller_outcomes": 0, "passed": True})
     return rows
 
 

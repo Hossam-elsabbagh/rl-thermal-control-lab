@@ -133,6 +133,14 @@ The timing tables count work through saved checkpoints. Discarded partial
 windows and downtime are excluded. A resumed trajectory can change because
 new episodes and random streams start after restoration.
 
+On the training machine, `python -m scripts.training_audit_v3` checks each
+full run against its local smoke reload, validation history and selected
+policy bytes. The release keeps this audit in `results/v3/training_audit.csv`
+and `results/v3/training_audit.json`. Training times for concurrent workers
+overlap. Their sum measures worker time, so it exceeds elapsed wall time.
+A released checkout omits intermediate training artifacts. Use the release
+audit on that checkout to verify the reported comparisons without retraining.
+
 | Workflow | Windows PowerShell | Linux |
 | --- | --- | --- |
 | Locked environment | `uv pip sync --python .venv\Scripts\python.exe requirements-lock.txt` | `uv pip sync --python .venv/bin/python requirements-lock.txt` |
@@ -147,6 +155,53 @@ The full budget can take more than a day on a single CPU. The SAC time in
 archived smoke run. There are separately resumable stages for goal, cross_plant,
 control, stress and algorithms. Change the full-run flag to the desired stage,
 for example `--stage cross_plant`.
+
+### Notebook verification on a separate copy
+
+The original notebooks write replay evidence to their own results directory.
+Run from a clean release checkout. Export the Git index into a fresh temporary
+folder so the notebook outputs leave all published artifacts intact. The
+notebook kernel uses the project environment. The converter runs in an
+isolated, versioned uv tool environment.
+
+Windows PowerShell
+
+```powershell
+$copy = Join-Path $env:TEMP ('rl-notebooks-' + [guid]::NewGuid().ToString('N'))
+$out = Join-Path (Get-Location).Path 'results/v3/notebook_checks/recheck'
+New-Item -ItemType Directory -Force -Path $copy,$out
+$prefix = $copy.Replace('\','/') + '/'
+git checkout-index --all --prefix=$prefix
+.\.venv\Scripts\python.exe -m ipykernel install --user --name rl-thermal-control
+Push-Location $copy
+try {
+    foreach ($book in 'Project_Demo','Final_Project') {
+        uv tool run --python 3.11 --from nbconvert==7.16.6 jupyter-nbconvert --to notebook --execute "notebooks/$book.ipynb" --ExecutePreprocessor.kernel_name=rl-thermal-control --ExecutePreprocessor.timeout=900 --output "$book.executed" --output-dir $out
+        if ($LASTEXITCODE -ne 0) { throw "$book failed" }
+    }
+} finally { Pop-Location }
+```
+
+Linux
+
+```bash
+copy=$(mktemp -d)
+out="$PWD/results/v3/notebook_checks/recheck"
+mkdir -p "$out"
+git checkout-index --all --prefix="$copy/"
+.venv/bin/python -m ipykernel install --user --name rl-thermal-control
+(
+  set -e
+  cd "$copy"
+  for book in Project_Demo Final_Project; do
+    uv tool run --python 3.11 --from nbconvert==7.16.6 jupyter-nbconvert --to notebook --execute "notebooks/$book.ipynb" --ExecutePreprocessor.kernel_name=rl-thermal-control --ExecutePreprocessor.timeout=900 --output "$book.executed" --output-dir "$out"
+  done
+)
+```
+
+The [notebook verification table](../results/v3/notebook_checks.csv) counts
+executed code cells and error outputs. This check uses a local kernel.
+The team must still verify Colab in a live runtime.
 
 ### Validation and archive reporting
 

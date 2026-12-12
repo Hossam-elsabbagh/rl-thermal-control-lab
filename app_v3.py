@@ -4,10 +4,11 @@ import json
 
 import streamlit as st
 
-from app import model_options as archived_options
+from app import active_experiment, model_options as archived_options
 from environment.scenarios import ROOT
 from ui.tariff_lab import tariff_lab as archived_tariff_lab
 from ui.tariff_lab_v3 import tariff_lab_v3
+from ui.research_v3 import released_research
 
 
 def model_options(goal_task, reward_mode="legacy"):
@@ -26,6 +27,11 @@ def model_options(goal_task, reward_mode="legacy"):
     return confirmed | models
 
 
+def research_workspace(result):
+    active_experiment(result)
+    released_research()
+
+
 def tariff_workspace():
     lab, archive = st.tabs(("V3 tariff experiments", "Archived tariff experiments"))
     with lab:
@@ -39,5 +45,6 @@ if __name__ == "__main__":
     dashboard = module_from_spec(spec)
     spec.loader.exec_module(dashboard)
     dashboard.model_options = model_options
+    dashboard.active_experiment = research_workspace
     dashboard.tariff_lab = tariff_workspace
     dashboard.main()

@@ -40,3 +40,12 @@ unsupervised research comparison, turn off the safety checkbox in the relevant
 workspace. The tariff workspace uses the validation-selected MPC margins and
 labels the true-plant controller as an oracle. Its scenario selector is limited
 to development data.
+
+## V3 final results
+
+Open **Research results** and use **Final evaluation** to switch between the
+saved goal and tariff cohorts. Expand **Results by training seed and paired
+comparisons** to inspect individual policies or download the statistics.
+**Training progress on validation cases** shows how cost, outside time and
+success evolved during training. The final tables load from saved files.
+Selecting a different view never runs another holdout episode.

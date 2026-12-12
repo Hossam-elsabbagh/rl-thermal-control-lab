@@ -1,3 +1,3 @@
-notebook,code_cells,executed_cells,errors
-Final_Project.ipynb,8,8,0
-Project_Demo.ipynb,5,5,0
+notebook,code_cells,executed_cells,errors,source_commit,source_sha256,executed_sha256,command
+Final_Project.ipynb,8,8,0,e1bbfef246e84d63285ccba810a5acb0b648b8c0,7b72fc543dfb4c5569f14e2bbf20f28e63afdf3b06e8ad3390237d88624b24cc,e94ab9ea4dcd464bd7db3055cb37d23934da55fd1d7286568db96a98db3c7828,uv tool run --python 3.11 --from nbconvert==7.16.6 jupyter-nbconvert --to notebook --execute notebooks/Final_Project.ipynb --ExecutePreprocessor.kernel_name=rl-thermal-control --ExecutePreprocessor.timeout=900 --output Final_Project.executed --output-dir <isolated-output>
+Project_Demo.ipynb,5,5,0,e1bbfef246e84d63285ccba810a5acb0b648b8c0,96084919098f629f24332b5d5bba9233f9495761644e7de7864ef5c98243a3e1,c185974705dd37543050f31cc797f3be318bd59c7cf7ce180795ebb3bb98ef69,uv tool run --python 3.11 --from nbconvert==7.16.6 jupyter-nbconvert --to notebook --execute notebooks/Project_Demo.ipynb --ExecutePreprocessor.kernel_name=rl-thermal-control --ExecutePreprocessor.timeout=900 --output Project_Demo.executed --output-dir <isolated-output>
