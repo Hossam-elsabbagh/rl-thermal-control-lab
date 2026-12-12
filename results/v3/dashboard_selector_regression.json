@@ -1,0 +1,28 @@
+[
+  {
+    "test": "Submit tariff form while a new 12-step policy finishes",
+    "selected": [
+      "PID",
+      "PPO with a 12-step forecast \u00b7 seed 11 \u00b7 500,000 steps"
+    ],
+    "new_option": "PPO with a 12-step forecast \u00b7 seed 29 \u00b7 500,000 steps",
+    "simulated": [
+      "PID",
+      "Nominal MPC"
+    ],
+    "passed": false
+  },
+  {
+    "test": "Submit tariff form while a new 12-step policy finishes",
+    "selected": [
+      "PID",
+      "PPO with a 12-step forecast \u00b7 seed 11 \u00b7 500,000 steps"
+    ],
+    "new_option": "PPO with a 12-step forecast \u00b7 seed 29 \u00b7 500,000 steps",
+    "simulated": [
+      "PID",
+      "PPO with a 12-step forecast \u00b7 seed 11 \u00b7 500,000 steps"
+    ],
+    "passed": true
+  }
+]

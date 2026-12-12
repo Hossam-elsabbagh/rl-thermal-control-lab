@@ -29,7 +29,9 @@ Launch `python -m streamlit run app_v3.py` in the project environment.
 Open the Tariff Lab, choose a scenario set and tariff schedule, and compare
 controllers under the same safety setting. Nominal and adaptive MPC are
 available immediately. Recurrent, residual and other learned controllers
-appear when their checkpoints are available. The smoke checkpoint selector
+appear when their checkpoints are available. Press **Refresh saved controllers**
+before choosing controllers to pick up a newly completed training run.
+The list stays fixed while you submit an experiment. The smoke checkpoint selector
 is intended for pipeline inspection. Tables report study success and tariff
 success independently, and the trace can be downloaded as CSV.
 

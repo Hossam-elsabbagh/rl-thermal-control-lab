@@ -148,6 +148,7 @@ audit on that checkout to verify the reported comparisons without retraining.
 | Full run | `.\.venv\Scripts\python.exe -m scripts.reproduce_v3 --full` | `.venv/bin/python -m scripts.reproduce_v3 --full` |
 | Dashboard | `.\.venv\Scripts\python.exe -m streamlit run app_v3.py` | `.venv/bin/python -m streamlit run app_v3.py` |
 | Headless dashboard | `.\.venv\Scripts\python.exe -m scripts.check_dashboard_v3` | `.venv/bin/python -m scripts.check_dashboard_v3` |
+| Tariff selectors | `.\.venv\Scripts\python.exe -m scripts.check_dashboard_v3 --matrix` | `.venv/bin/python -m scripts.check_dashboard_v3 --matrix` |
 | Final readiness | `.\.venv\Scripts\python.exe -m scripts.final_evaluation_v3 --check-readiness` | `.venv/bin/python -m scripts.final_evaluation_v3 --check-readiness` |
 
 The full budget can take more than a day on a single CPU. The SAC time in
@@ -155,6 +156,12 @@ The full budget can take more than a day on a single CPU. The SAC time in
 archived smoke run. There are separately resumable stages for goal, cross_plant,
 control, stress and algorithms. Change the full-run flag to the desired stage,
 for example `--stage cross_plant`.
+
+The tariff selector check picks the last development scenario in each
+profile, changes the price schedule and toggles supervision. It checks the
+selected case, price sequence, controller identities, trace coverage and
+finite metrics. It uses a fixed training seed for every available full
+policy family. These are interface checks and carry no inferential weight.
 
 ### Notebook verification on a separate copy
 

@@ -1,0 +1,25 @@
+profile,scenario,schedule,supervised,controller_outcomes,trace_rows,passed
+Nominal test,nominal-30015,Original peak and off-peak,False,21,6048,True
+Nominal test,nominal-30015,Original peak and off-peak,True,21,6048,True
+Nominal test,nominal-30015,Flat price,False,21,6048,True
+Nominal test,nominal-30015,Flat price,True,21,6048,True
+Nominal test,nominal-30015,Steeper peak,False,21,6048,True
+Nominal test,nominal-30015,Steeper peak,True,21,6048,True
+Robustness,infeasible_load-40029,Original peak and off-peak,False,21,2770,True
+Robustness,infeasible_load-40029,Original peak and off-peak,True,21,2764,True
+Robustness,infeasible_load-40029,Flat price,False,21,2768,True
+Robustness,infeasible_load-40029,Flat price,True,21,2765,True
+Robustness,infeasible_load-40029,Steeper peak,False,21,2769,True
+Robustness,infeasible_load-40029,Steeper peak,True,21,2766,True
+Randomized plants,nominal-73015,Original peak and off-peak,False,21,6048,True
+Randomized plants,nominal-73015,Original peak and off-peak,True,21,6048,True
+Randomized plants,nominal-73015,Flat price,False,21,6048,True
+Randomized plants,nominal-73015,Flat price,True,21,6048,True
+Randomized plants,nominal-73015,Steeper peak,False,21,6048,True
+Randomized plants,nominal-73015,Steeper peak,True,21,6048,True
+Out-of-distribution,infeasible_load-74029,Original peak and off-peak,False,21,2927,True
+Out-of-distribution,infeasible_load-74029,Original peak and off-peak,True,21,2926,True
+Out-of-distribution,infeasible_load-74029,Flat price,False,21,2928,True
+Out-of-distribution,infeasible_load-74029,Flat price,True,21,2929,True
+Out-of-distribution,infeasible_load-74029,Steeper peak,False,21,2928,True
+Out-of-distribution,infeasible_load-74029,Steeper peak,True,21,2927,True

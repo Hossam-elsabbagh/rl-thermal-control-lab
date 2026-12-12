@@ -88,7 +88,14 @@ def tariff_lab_v3():
     cases = {case.identifier: case for case in read(split)}
     show_smoke = st.checkbox("Include smoke checkpoints", key="v3_show_smokes",
                              help="Smoke policies verify the training pipeline and may perform poorly.")
-    models = available_models(show_smoke)
+    # Streamlit resets a multiselect if its options change between displaying
+    # the form and submitting it. Keep exactly the catalog the user saw.
+    refresh = st.button("Refresh saved controllers", key="v3_refresh_models",
+                        help="Load checkpoints that finished training since you opened this session.")
+    if refresh or st.session_state.get("v3_catalog_smoke") != show_smoke:
+        st.session_state["v3_catalog"] = available_models(show_smoke)
+        st.session_state["v3_catalog_smoke"] = show_smoke
+    models = st.session_state["v3_catalog"]
     if not models:
         st.caption("Learned controllers become selectable when their v3 checkpoints are available.")
     names = ("PID", "Thermostat", "Feed-forward PID", "Nominal MPC", "Adaptive MPC", "Oracle MPC (true plant)")
