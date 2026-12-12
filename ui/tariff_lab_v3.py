@@ -1,4 +1,5 @@
-"""Matched tariff simulations with checklisted v3 controller loading."""
+"""Matched tariff simulations using validation-selected v3 checkpoints."""
+import csv
 import json
 
 import pandas as pd
@@ -19,6 +20,16 @@ from ui.charts import chart
 PROFILES = {"Nominal test": (read_split, "test"), "Robustness": (read_split, "robustness"),
             "Randomized plants": (read_split_v2, "test_v2"), "Out-of-distribution": (read_split_v2, "test_ood")}
 LEARNED_NAMES = {"randomized_history": "PPO with temperature history",
+                 "randomized_reference": "PPO for randomized plants",
+                 "randomized_curriculum": "Curriculum PPO for randomized plants",
+                 "randomized_identification": "PPO with online identification",
+                 "frozen_ppo_24": "PPO with a 24-step forecast",
+                 "frozen_ppo_12": "PPO with a 12-step forecast",
+                 "frozen_ppo_0": "PPO without a forecast",
+                 "frozen_sac_24": "SAC with a 24-step forecast",
+                 "stress_scheduled": "PPO with a scheduled comfort penalty",
+                 "stress_lagrangian": "PPO with a learned comfort penalty",
+                 "stress_projection": "PPO with action projection",
                  "randomized_recurrent": "Recurrent PPO for randomized plants",
                  "frozen_recurrent": "Recurrent PPO for nominal plants",
                  "frozen_residual_ff": "Residual PPO with feed-forward PID",
@@ -51,8 +62,11 @@ def run_experiment(case, profile, tariff, selection, models, supervise):
     calibration = ROOT / "results/v2" / f"tariff_{kind}_24_ppo" / "paired_summary.json"
     gain = json.loads(calibration.read_text())["feedforward_gain"] if calibration.exists() else 1.
     shared = baselines(case, params, tariff, gain)
-    shared["Nominal MPC"] = ThermalMPC(default_plant(), tariff, margin=.35)
-    shared["Adaptive MPC"] = AdaptiveMPC(tariff, margin=.35)
+    with (ROOT / f"results/v3/mpc_{kind}_summary.csv").open(newline="", encoding="utf-8") as handle:
+        margins = {row["controller"]: float(row["selected_margin_c"]) for row in csv.DictReader(handle)}
+    shared["Nominal MPC"] = ThermalMPC(default_plant(), tariff, margin=margins["nominal_mpc"])
+    shared["Adaptive MPC"] = AdaptiveMPC(tariff, margin=margins["adaptive_mpc"])
+    shared["Oracle MPC (true plant)"] = ThermalMPC(case.plant, tariff, margin=margins["oracle_mpc"])
     rows, traces = [], []
     for label in selection:
         if label in models:
@@ -77,7 +91,7 @@ def tariff_lab_v3():
     models = available_models(show_smoke)
     if not models:
         st.caption("Learned controllers become selectable when their v3 checkpoints are available.")
-    names = ("PID", "Thermostat", "Feed-forward PID", "Nominal MPC", "Adaptive MPC", "MPC (known plant)")
+    names = ("PID", "Thermostat", "Feed-forward PID", "Nominal MPC", "Adaptive MPC", "Oracle MPC (true plant)")
     with st.form("tariff_v3_form"):
         a, b = st.columns(2)
         case_name = a.selectbox("V3 scenario", tuple(cases), key="v3_case")

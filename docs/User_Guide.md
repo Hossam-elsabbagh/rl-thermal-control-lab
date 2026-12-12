@@ -1,6 +1,6 @@
 # Thermal Control Lab user guide
 
-Start with `.\.venv\Scripts\python.exe -m streamlit run app.py` from the project folder and open the URL printed by Streamlit.
+Start with `.\.venv\Scripts\python.exe -m streamlit run app_v3.py` from the project folder and open the URL printed by Streamlit. On Linux, run `.venv/bin/python -m streamlit run app_v3.py`.
 
 1. Choose **Goal challenge** to play to the 15-minute temperature goal, or **24-hour study** to replay the archived research objective. Select Thermostat, PID and optionally PPO. Choose a PPO checkpoint by mode and seed. Its label gives full, incomplete or smoke status.
 2. Choose an ambient profile and a disturbance. Reuse the seed to replay synthetic drivers. In Goal challenge, set the safe band, a goal band within it, and a consecutive hold time. Defaults are 20–24 °C, 21.8–22.2 °C and 15 minutes. The midpoint of the goal band is the control target. In the 24-hour study, enter a minimum below the target and a maximum above it. Zero capacity can disable one mode. At least one mode must be available.
@@ -32,3 +32,11 @@ available immediately. Recurrent, residual and other learned controllers
 appear when their checkpoints are available. The smoke checkpoint selector
 is intended for pipeline inspection. Tables report study success and tariff
 success independently, and the trace can be downloaded as CSV.
+
+Use **Goal challenge** and **Time penalty** to load a V3 confirmation checkpoint.
+Select PPO in **Controllers** and choose the training seed under **PPO checkpoint**.
+The simulation uses the selected checkpoint's frozen normalization. For an
+unsupervised research comparison, turn off the safety checkbox in the relevant
+workspace. The tariff workspace uses the validation-selected MPC margins and
+labels the true-plant controller as an oracle. Its scenario selector is limited
+to development data.

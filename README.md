@@ -9,7 +9,7 @@ Run from the project folder with Python 3.11 and uv installed.
 ```powershell
 uv venv --python 3.11 .venv
 uv pip sync --python .venv\Scripts\python.exe requirements-lock.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
+.\.venv\Scripts\python.exe -m streamlit run app_v3.py
 ```
 
 Open the local URL printed by Streamlit. Select controllers and a scenario, configure sensing and equipment, then run the simulation. PPO loads a saved policy and the corresponding frozen observation statistics. See the [User Guide](docs/User_Guide.md).
