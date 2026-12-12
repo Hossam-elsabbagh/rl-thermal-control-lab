@@ -359,3 +359,203 @@ v3_randomized,test_ood,True,randomized_reference,low_capacity,15,3,12,3,0,3,0,13
 v3_randomized,test_ood,True,randomized_reference,sensor_dropout,15,3,0,15,0,15,0,362.9885856915063,5.057331376260235,57.44391156478595,196.11111111111111
 v3_randomized,test_ood,True,randomized_reference,sensor_noise,15,3,10,5,0,5,0,15.397797895179291,0.29107304133103945,60.13431196770865,0.0
 v3_randomized,test_ood,True,randomized_reference,unseen_weather,15,3,12,3,0,3,0,28.71287848420493,0.1809993714492715,68.68591550122692,0.0
+v3_stress,robustness,False,Feed-forward PID,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,41.83544746199943,0.0
+v3_stress,robustness,False,Feed-forward PID,cold_start,3,3,2,1,0,1,0,14.830616588043156,2.0,36.64060383207332,12.5
+v3_stress,robustness,False,Feed-forward PID,heat_pulse,3,3,3,0,0,0,0,0.0,0.0,35.57837593015808,0.0
+v3_stress,robustness,False,Feed-forward PID,high_capacity,3,3,3,0,0,0,0,0.0,0.0,30.82502213511889,0.0
+v3_stress,robustness,False,Feed-forward PID,high_conductance,3,3,3,0,0,0,0,0.0,0.0,46.81543891527079,0.0
+v3_stress,robustness,False,Feed-forward PID,infeasible_load,3,3,0,3,3,3,0,44.731404319819646,14.0,12.31385759835136,417.5
+v3_stress,robustness,False,Feed-forward PID,low_capacity,3,3,3,0,0,0,0,0.0,0.0,25.96219034994869,0.0
+v3_stress,robustness,False,Feed-forward PID,sensor_dropout,3,3,3,0,0,0,0,0.0,0.0,42.19477781369658,0.0
+v3_stress,robustness,False,Feed-forward PID,sensor_noise,3,3,3,0,0,0,0,3.7235786570441647,0.15893623240332624,50.700138091346005,0.0
+v3_stress,robustness,False,Feed-forward PID,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,31.68744372343013,0.0
+v3_stress,robustness,False,PID,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,41.23474362366296,0.0
+v3_stress,robustness,False,PID,cold_start,3,3,2,1,0,1,0,14.688151231457717,2.0,35.51018569214865,12.5
+v3_stress,robustness,False,PID,heat_pulse,3,3,3,0,0,0,0,0.0,0.0,34.68335149921498,0.0
+v3_stress,robustness,False,PID,high_capacity,3,3,3,0,0,0,0,0.0,0.0,29.40020129603802,0.0
+v3_stress,robustness,False,PID,high_conductance,3,3,3,0,0,0,0,0.0,0.0,45.958736469779154,0.0
+v3_stress,robustness,False,PID,infeasible_load,3,3,0,3,3,3,0,44.007130622228225,14.0,11.612628017641866,417.5
+v3_stress,robustness,False,PID,low_capacity,3,3,3,0,0,0,0,0.0,0.0,25.10760511320731,0.0
+v3_stress,robustness,False,PID,sensor_dropout,3,3,3,0,0,0,0,1.9355858458391049,0.02242928363630507,42.078745408736765,0.0
+v3_stress,robustness,False,PID,sensor_noise,3,3,3,0,0,0,0,4.256980096712245,0.06695004096706114,51.533927445627654,0.0
+v3_stress,robustness,False,PID,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,31.03589218556578,0.0
+v3_stress,robustness,False,Thermostat,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,41.91893037714342,0.0
+v3_stress,robustness,False,Thermostat,cold_start,3,3,1,2,0,2,0,18.14444756639967,2.0,41.82968254500112,12.5
+v3_stress,robustness,False,Thermostat,heat_pulse,3,3,2,1,0,1,0,36.65616219964949,0.8877146581138575,38.30284190582021,0.0
+v3_stress,robustness,False,Thermostat,high_capacity,3,3,3,0,0,0,0,0.0,0.0,27.938092858150448,0.0
+v3_stress,robustness,False,Thermostat,high_conductance,3,3,3,0,0,0,0,0.0,0.0,48.36293634040806,0.0
+v3_stress,robustness,False,Thermostat,infeasible_load,3,3,0,3,3,3,0,39.153211826820595,14.0,11.21730331804892,417.5
+v3_stress,robustness,False,Thermostat,low_capacity,3,3,2,1,0,1,0,12.719980259447153,0.2634016426007335,38.599949917615774,0.0
+v3_stress,robustness,False,Thermostat,sensor_dropout,3,3,0,3,0,3,0,106.91127011142379,0.9713700825000243,41.686229363238645,0.0
+v3_stress,robustness,False,Thermostat,sensor_noise,3,3,0,3,0,3,0,30.89254962549557,0.6224786506833043,60.08463700930071,0.0
+v3_stress,robustness,False,Thermostat,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,33.720924856594,0.0
+v3_stress,robustness,False,adaptive_mpc,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,33.05516189455316,0.0
+v3_stress,robustness,False,adaptive_mpc,cold_start,3,3,2,1,0,1,0,14.876826938682157,2.0,23.763242687453182,12.5
+v3_stress,robustness,False,adaptive_mpc,heat_pulse,3,3,3,0,0,0,0,4.4660791366693395,0.2681776857376927,23.561976851740745,0.0
+v3_stress,robustness,False,adaptive_mpc,high_capacity,3,3,3,0,0,0,0,0.0,0.0,18.76955532626385,0.0
+v3_stress,robustness,False,adaptive_mpc,high_conductance,3,3,3,0,0,0,0,0.0,0.0,27.604913289709888,0.0
+v3_stress,robustness,False,adaptive_mpc,infeasible_load,3,3,0,3,3,3,0,44.55912561496765,14.0,9.383443553093278,417.5
+v3_stress,robustness,False,adaptive_mpc,low_capacity,3,3,3,0,0,0,0,0.29402591101391745,0.00882137125866933,19.443920909860296,0.0
+v3_stress,robustness,False,adaptive_mpc,sensor_dropout,3,3,1,2,0,2,0,96.6508429732995,0.3011316400762472,30.09811846755209,0.0
+v3_stress,robustness,False,adaptive_mpc,sensor_noise,3,3,3,0,0,0,0,5.622011869399089,0.044767190878182817,28.89000466281148,0.0
+v3_stress,robustness,False,adaptive_mpc,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,20.346158266892225,0.0
+v3_stress,robustness,False,frozen_ppo_24,ambient_jump,15,3,9,6,0,6,0,36.91345588899889,0.11654584961729905,37.76634719099735,0.0
+v3_stress,robustness,False,frozen_ppo_24,cold_start,15,3,0,15,0,15,0,27.821040701005725,2.0,30.435955459908843,12.5
+v3_stress,robustness,False,frozen_ppo_24,heat_pulse,15,3,3,12,0,12,0,69.61045740846383,1.2731804908740776,29.807693518371106,0.0
+v3_stress,robustness,False,frozen_ppo_24,high_capacity,15,3,15,0,0,0,0,0.0,0.0,26.27564931414506,0.0
+v3_stress,robustness,False,frozen_ppo_24,high_conductance,15,3,7,8,0,8,0,111.31637368833339,0.16971364394914612,33.15674136851645,0.0
+v3_stress,robustness,False,frozen_ppo_24,infeasible_load,15,3,0,15,15,15,0,57.30518129952094,14.0,12.005433317354056,417.5
+v3_stress,robustness,False,frozen_ppo_24,low_capacity,15,3,15,0,0,0,0,0.0,0.0,25.97477619899182,0.0
+v3_stress,robustness,False,frozen_ppo_24,sensor_dropout,15,3,15,0,0,0,0,0.0,0.0,37.82327051571696,0.0
+v3_stress,robustness,False,frozen_ppo_24,sensor_noise,15,3,15,0,0,0,0,0.0,0.0,35.99838042258629,0.0
+v3_stress,robustness,False,frozen_ppo_24,unseen_weather,15,3,15,0,0,0,0,0.0,0.0,27.225564913115257,0.0
+v3_stress,robustness,False,nominal_mpc,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,33.06158319374619,0.0
+v3_stress,robustness,False,nominal_mpc,cold_start,3,3,2,1,0,1,0,14.876826938682157,2.0,23.69393153187251,12.5
+v3_stress,robustness,False,nominal_mpc,heat_pulse,3,3,3,0,0,0,0,4.710171655343901,0.27318574234847165,23.51995840020346,0.0
+v3_stress,robustness,False,nominal_mpc,high_capacity,3,3,3,0,0,0,0,0.0,0.0,18.806411920531268,0.0
+v3_stress,robustness,False,nominal_mpc,high_conductance,3,3,3,0,0,0,0,0.0,0.0,26.83019845016138,0.0
+v3_stress,robustness,False,nominal_mpc,infeasible_load,3,3,0,3,3,3,0,44.72669560171278,14.0,9.648603079700285,417.5
+v3_stress,robustness,False,nominal_mpc,low_capacity,3,3,2,1,0,1,0,5.082757987888409,0.14352583279237527,19.574152923419444,0.0
+v3_stress,robustness,False,nominal_mpc,sensor_dropout,3,3,1,2,0,2,0,96.65667195817612,0.3824981764226507,30.152367684631333,0.0
+v3_stress,robustness,False,nominal_mpc,sensor_noise,3,3,0,3,0,3,0,80.50754943397276,0.612452013444706,28.925743612947258,0.0
+v3_stress,robustness,False,nominal_mpc,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,20.450141774386424,0.0
+v3_stress,robustness,False,oracle_mpc,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,33.02186662490406,0.0
+v3_stress,robustness,False,oracle_mpc,cold_start,3,3,2,1,0,1,0,14.92551318721063,2.0,23.76423301511234,12.5
+v3_stress,robustness,False,oracle_mpc,heat_pulse,3,3,3,0,0,0,0,3.8142718174693195,0.2299851817025195,23.58626030281675,0.0
+v3_stress,robustness,False,oracle_mpc,high_capacity,3,3,3,0,0,0,0,0.0,0.0,18.744106245787133,0.0
+v3_stress,robustness,False,oracle_mpc,high_conductance,3,3,3,0,0,0,0,0.0,0.0,27.699001890940693,0.0
+v3_stress,robustness,False,oracle_mpc,infeasible_load,3,3,0,3,3,3,0,44.725409641830254,14.0,9.626781953773637,417.5
+v3_stress,robustness,False,oracle_mpc,low_capacity,3,3,3,0,0,0,0,0.48135904190918893,0.011073138222401488,19.457057687890945,0.0
+v3_stress,robustness,False,oracle_mpc,sensor_dropout,3,3,1,2,0,2,0,97.34526713383131,0.29359052757928455,30.112305784736034,0.0
+v3_stress,robustness,False,oracle_mpc,sensor_noise,3,3,0,3,0,3,0,75.62319026284578,0.6945760369390529,28.866307991963726,0.0
+v3_stress,robustness,False,oracle_mpc,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,20.364164416308874,0.0
+v3_stress,robustness,False,stress_lagrangian,ambient_jump,15,3,15,0,0,0,0,0.003395832132939868,0.00014839858256981603,51.09698418289076,0.0
+v3_stress,robustness,False,stress_lagrangian,cold_start,15,3,0,15,0,15,0,18.29104822391126,2.0,53.00216736162761,12.5
+v3_stress,robustness,False,stress_lagrangian,heat_pulse,15,3,5,10,0,10,0,43.27257672774582,0.6802982066253378,49.415442777470844,0.0
+v3_stress,robustness,False,stress_lagrangian,high_capacity,15,3,15,0,0,0,0,0.0,0.0,46.86189976174157,0.0
+v3_stress,robustness,False,stress_lagrangian,high_conductance,15,3,15,0,0,0,0,0.0,0.0,55.673319056901946,0.0
+v3_stress,robustness,False,stress_lagrangian,infeasible_load,15,3,0,15,15,15,0,75.70968273937083,14.0,16.20309196982367,417.5
+v3_stress,robustness,False,stress_lagrangian,low_capacity,15,3,15,0,0,0,0,0.8461484952591654,0.02909313928434732,37.09734995990151,0.0
+v3_stress,robustness,False,stress_lagrangian,sensor_dropout,15,3,12,3,0,3,0,22.82395907029225,0.3163144131169285,53.337438799669336,0.0
+v3_stress,robustness,False,stress_lagrangian,sensor_noise,15,3,15,0,0,0,0,0.0,0.0,45.21502812317997,0.0
+v3_stress,robustness,False,stress_lagrangian,unseen_weather,15,3,15,0,0,0,0,0.2601230718536596,0.0042074698952542155,47.54483196285468,0.0
+v3_stress,robustness,False,stress_projection,ambient_jump,15,3,15,0,0,0,0,6.1139236971235675,0.16985508112522396,40.5860622738347,0.0
+v3_stress,robustness,False,stress_projection,cold_start,15,3,1,14,0,14,0,19.514377189807682,2.0,29.095918219926,12.5
+v3_stress,robustness,False,stress_projection,heat_pulse,15,3,14,1,0,1,0,10.260339671166227,0.45158646455080126,31.4175955536031,0.0
+v3_stress,robustness,False,stress_projection,high_capacity,15,3,15,0,0,0,0,0.0,0.0,25.947292341451565,0.0
+v3_stress,robustness,False,stress_projection,high_conductance,15,3,0,15,0,15,0,308.9875996070647,0.1651910317036761,35.02637142785668,0.0
+v3_stress,robustness,False,stress_projection,infeasible_load,15,3,0,15,15,15,0,47.72206819139161,14.0,11.805010774612464,417.5
+v3_stress,robustness,False,stress_projection,low_capacity,15,3,0,15,0,15,0,378.32616243511706,0.5909997191890066,33.92880383899381,0.0
+v3_stress,robustness,False,stress_projection,sensor_dropout,15,3,0,15,0,15,0,191.69814805259432,3.6044000326191705,34.178788374502616,0.0
+v3_stress,robustness,False,stress_projection,sensor_noise,15,3,0,15,0,15,0,392.73166101524856,1.3159282440356004,54.14381151399359,0.0
+v3_stress,robustness,False,stress_projection,unseen_weather,15,3,11,4,0,4,0,7.407788311826272,0.06699437033062523,28.504601817330464,0.0
+v3_stress,robustness,False,stress_scheduled,ambient_jump,15,3,15,0,0,0,0,0.5162520317548489,0.010750308732818325,51.146620147526704,0.0
+v3_stress,robustness,False,stress_scheduled,cold_start,15,3,0,15,0,15,0,19.324285629483715,2.0,52.3408063115449,12.5
+v3_stress,robustness,False,stress_scheduled,heat_pulse,15,3,8,7,0,7,0,43.005989334980406,0.6721355810068154,48.15740402345953,0.0
+v3_stress,robustness,False,stress_scheduled,high_capacity,15,3,15,0,0,0,0,0.0,0.0,46.32196383643211,0.0
+v3_stress,robustness,False,stress_scheduled,high_conductance,15,3,15,0,0,0,0,0.0,0.0,53.68559465982056,0.0
+v3_stress,robustness,False,stress_scheduled,infeasible_load,15,3,0,15,15,15,0,70.26889210332271,14.0,16.65448651965739,417.5
+v3_stress,robustness,False,stress_scheduled,low_capacity,15,3,15,0,0,0,0,0.3412818051139634,0.02560295248317388,36.997624285484314,0.0
+v3_stress,robustness,False,stress_scheduled,sensor_dropout,15,3,13,2,0,2,0,14.451747596912027,0.16889093099224983,51.94651131944894,0.0
+v3_stress,robustness,False,stress_scheduled,sensor_noise,15,3,15,0,0,0,0,0.0,0.0,44.32961606137493,0.0
+v3_stress,robustness,False,stress_scheduled,unseen_weather,15,3,15,0,0,0,0,0.0,0.0,46.64191957161861,0.0
+v3_stress,robustness,True,Feed-forward PID,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,41.83544746199943,0.0
+v3_stress,robustness,True,Feed-forward PID,cold_start,3,3,2,1,0,1,0,14.688151231457717,2.0,36.700023294507325,12.5
+v3_stress,robustness,True,Feed-forward PID,heat_pulse,3,3,3,0,0,0,0,0.0,0.0,35.57837593015808,0.0
+v3_stress,robustness,True,Feed-forward PID,high_capacity,3,3,3,0,0,0,0,0.0,0.0,30.82502213511889,0.0
+v3_stress,robustness,True,Feed-forward PID,high_conductance,3,3,3,0,0,0,0,0.0,0.0,46.81543891527079,0.0
+v3_stress,robustness,True,Feed-forward PID,infeasible_load,3,3,0,3,3,3,0,44.731404319819646,14.0,12.31385759835136,417.5
+v3_stress,robustness,True,Feed-forward PID,low_capacity,3,3,3,0,0,0,0,0.0,0.0,25.96219034994869,0.0
+v3_stress,robustness,True,Feed-forward PID,sensor_dropout,3,3,1,2,0,2,0,90.51144569200433,3.181536876211183,40.32933747669944,0.0
+v3_stress,robustness,True,Feed-forward PID,sensor_noise,3,3,3,0,0,0,0,3.460962132102793,0.14207075383526657,51.56770280683329,0.0
+v3_stress,robustness,True,Feed-forward PID,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,31.68744372343013,0.0
+v3_stress,robustness,True,PID,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,41.23474362366296,0.0
+v3_stress,robustness,True,PID,cold_start,3,3,2,1,0,1,0,14.688151231457717,2.0,35.51018569214865,12.5
+v3_stress,robustness,True,PID,heat_pulse,3,3,3,0,0,0,0,0.0,0.0,34.68335149921498,0.0
+v3_stress,robustness,True,PID,high_capacity,3,3,3,0,0,0,0,0.0,0.0,29.40020129603802,0.0
+v3_stress,robustness,True,PID,high_conductance,3,3,3,0,0,0,0,0.0,0.0,45.958736469779154,0.0
+v3_stress,robustness,True,PID,infeasible_load,3,3,0,3,3,3,0,44.007130622228225,14.0,11.612628017641866,417.5
+v3_stress,robustness,True,PID,low_capacity,3,3,3,0,0,0,0,0.0,0.0,25.10760511320731,0.0
+v3_stress,robustness,True,PID,sensor_dropout,3,3,1,2,0,2,0,95.88974703061623,3.1968871036498414,39.033973424987686,0.0
+v3_stress,robustness,True,PID,sensor_noise,3,3,3,0,0,0,0,4.256980096712245,0.06695004096706114,51.533927445627654,0.0
+v3_stress,robustness,True,PID,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,31.03589218556578,0.0
+v3_stress,robustness,True,Thermostat,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,41.91893037714342,0.0
+v3_stress,robustness,True,Thermostat,cold_start,3,3,2,1,0,1,0,14.688151231457717,2.0,39.927073942499305,12.5
+v3_stress,robustness,True,Thermostat,heat_pulse,3,3,2,1,0,1,0,29.11970222838379,0.07322474087688136,37.987893626382785,0.0
+v3_stress,robustness,True,Thermostat,high_capacity,3,3,3,0,0,0,0,0.0,0.0,27.938092858150448,0.0
+v3_stress,robustness,True,Thermostat,high_conductance,3,3,3,0,0,0,0,0.0,0.0,48.36293634040806,0.0
+v3_stress,robustness,True,Thermostat,infeasible_load,3,3,0,3,3,3,0,43.62920577190465,14.0,11.766542343045904,417.5
+v3_stress,robustness,True,Thermostat,low_capacity,3,3,2,1,0,1,0,12.719980259447153,0.2634016426007335,38.599949917615774,0.0
+v3_stress,robustness,True,Thermostat,sensor_dropout,3,3,0,3,0,3,0,134.73844260229592,3.2673874886838994,39.565680317356005,0.0
+v3_stress,robustness,True,Thermostat,sensor_noise,3,3,1,2,0,2,0,24.71790366213482,0.5414289773203377,60.65930921968237,0.0
+v3_stress,robustness,True,Thermostat,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,33.720924856594,0.0
+v3_stress,robustness,True,adaptive_mpc,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,33.05516189455316,0.0
+v3_stress,robustness,True,adaptive_mpc,cold_start,3,3,2,1,0,1,0,14.688151231457717,2.0,23.77510854749763,12.5
+v3_stress,robustness,True,adaptive_mpc,heat_pulse,3,3,3,0,0,0,0,4.231605058585197,0.2681776857376927,23.580369970436568,0.0
+v3_stress,robustness,True,adaptive_mpc,high_capacity,3,3,3,0,0,0,0,0.0,0.0,18.76955532626385,0.0
+v3_stress,robustness,True,adaptive_mpc,high_conductance,3,3,3,0,0,0,0,0.0,0.0,27.604913289709888,0.0
+v3_stress,robustness,True,adaptive_mpc,infeasible_load,3,3,0,3,3,3,0,44.55912561496765,14.0,9.383443553093278,417.5
+v3_stress,robustness,True,adaptive_mpc,low_capacity,3,3,3,0,0,0,0,0.1644591457599754,0.006952740174719215,19.443789075096102,0.0
+v3_stress,robustness,True,adaptive_mpc,sensor_dropout,3,3,0,3,0,3,0,192.5484137364528,3.7468845221429086,28.92931570063576,0.0
+v3_stress,robustness,True,adaptive_mpc,sensor_noise,3,3,2,1,0,1,0,14.827142635108242,0.1414010484949119,29.532600765577815,0.0
+v3_stress,robustness,True,adaptive_mpc,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,20.346158266892225,0.0
+v3_stress,robustness,True,frozen_ppo_24,ambient_jump,15,3,13,2,0,2,0,4.90668176596762,0.018056184368432326,37.91076838703656,0.0
+v3_stress,robustness,True,frozen_ppo_24,cold_start,15,3,10,5,0,5,0,14.688151231457717,2.0,30.54966260821279,12.5
+v3_stress,robustness,True,frozen_ppo_24,heat_pulse,15,3,5,10,0,10,0,35.003874904155175,0.1893881831521019,29.987963771333128,0.0
+v3_stress,robustness,True,frozen_ppo_24,high_capacity,15,3,15,0,0,0,0,0.0,0.0,26.27564931414506,0.0
+v3_stress,robustness,True,frozen_ppo_24,high_conductance,15,3,12,3,0,3,0,7.252531355429575,0.028474329118395047,33.47495864796681,0.0
+v3_stress,robustness,True,frozen_ppo_24,infeasible_load,15,3,0,15,15,15,0,49.358865737239846,14.0,12.011760951013315,417.5
+v3_stress,robustness,True,frozen_ppo_24,low_capacity,15,3,15,0,0,0,0,0.0,0.0,25.97477619899182,0.0
+v3_stress,robustness,True,frozen_ppo_24,sensor_dropout,15,3,0,15,0,15,0,152.07437555931358,3.412308267858531,35.07197835625059,0.0
+v3_stress,robustness,True,frozen_ppo_24,sensor_noise,15,3,15,0,0,0,0,0.0,0.0,37.36171197679586,0.0
+v3_stress,robustness,True,frozen_ppo_24,unseen_weather,15,3,15,0,0,0,0,0.0,0.0,27.225564913115257,0.0
+v3_stress,robustness,True,nominal_mpc,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,33.06158319374619,0.0
+v3_stress,robustness,True,nominal_mpc,cold_start,3,3,2,1,0,1,0,14.688151231457717,2.0,23.705669550193214,12.5
+v3_stress,robustness,True,nominal_mpc,heat_pulse,3,3,3,0,0,0,0,4.263018059728785,0.27318574234847165,23.546102842007066,0.0
+v3_stress,robustness,True,nominal_mpc,high_capacity,3,3,3,0,0,0,0,0.0,0.0,18.806411920531268,0.0
+v3_stress,robustness,True,nominal_mpc,high_conductance,3,3,3,0,0,0,0,0.0,0.0,26.834056011601298,0.0
+v3_stress,robustness,True,nominal_mpc,infeasible_load,3,3,0,3,3,3,0,44.72669560171278,14.0,9.648603079700285,417.5
+v3_stress,robustness,True,nominal_mpc,low_capacity,3,3,2,1,0,1,0,5.930148793893183,0.15485421716420214,19.59272477438387,0.0
+v3_stress,robustness,True,nominal_mpc,sensor_dropout,3,3,0,3,0,3,0,192.0544023264183,3.743815044671674,28.993126280366113,0.0
+v3_stress,robustness,True,nominal_mpc,sensor_noise,3,3,0,3,0,3,0,76.35381037166536,0.6006351188167377,29.144777200130754,0.0
+v3_stress,robustness,True,nominal_mpc,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,20.450141774386424,0.0
+v3_stress,robustness,True,oracle_mpc,ambient_jump,3,3,3,0,0,0,0,0.0,0.0,33.02186662490406,0.0
+v3_stress,robustness,True,oracle_mpc,cold_start,3,3,2,1,0,1,0,14.688151231457717,2.0,23.776824843080213,12.5
+v3_stress,robustness,True,oracle_mpc,heat_pulse,3,3,3,0,0,0,0,3.3983445723873595,0.2299851817025195,23.610550510368018,0.0
+v3_stress,robustness,True,oracle_mpc,high_capacity,3,3,3,0,0,0,0,0.0,0.0,18.744106245787133,0.0
+v3_stress,robustness,True,oracle_mpc,high_conductance,3,3,3,0,0,0,0,0.0,0.0,27.699001890940693,0.0
+v3_stress,robustness,True,oracle_mpc,infeasible_load,3,3,0,3,3,3,0,44.725409641830254,14.0,9.626781953773637,417.5
+v3_stress,robustness,True,oracle_mpc,low_capacity,3,3,3,0,0,0,0,0.48135904190918893,0.011073138222401488,19.457057687890945,0.0
+v3_stress,robustness,True,oracle_mpc,sensor_dropout,3,3,0,3,0,3,0,192.53391370891921,3.746540676314165,28.943706033310416,0.0
+v3_stress,robustness,True,oracle_mpc,sensor_noise,3,3,0,3,0,3,0,72.11620830092035,0.6916558419225703,29.08466322308751,0.0
+v3_stress,robustness,True,oracle_mpc,unseen_weather,3,3,3,0,0,0,0,0.0,0.0,20.364164416308874,0.0
+v3_stress,robustness,True,stress_lagrangian,ambient_jump,15,3,15,0,0,0,0,0.003395832132939868,0.00014839858256981603,51.09698418289076,0.0
+v3_stress,robustness,True,stress_lagrangian,cold_start,15,3,10,5,0,5,0,14.688151231457717,2.0,52.67430286920564,12.5
+v3_stress,robustness,True,stress_lagrangian,heat_pulse,15,3,8,7,0,7,0,27.328477307928956,0.236145442305934,49.67687652916509,0.0
+v3_stress,robustness,True,stress_lagrangian,high_capacity,15,3,15,0,0,0,0,0.0,0.0,46.86189976174157,0.0
+v3_stress,robustness,True,stress_lagrangian,high_conductance,15,3,15,0,0,0,0,0.0,0.0,55.673319056901946,0.0
+v3_stress,robustness,True,stress_lagrangian,infeasible_load,15,3,0,15,15,15,0,54.94644597041016,14.0,16.065474173942782,417.5
+v3_stress,robustness,True,stress_lagrangian,low_capacity,15,3,15,0,0,0,0,0.8461484952591654,0.02909313928434732,37.09734995990151,0.0
+v3_stress,robustness,True,stress_lagrangian,sensor_dropout,15,3,2,13,0,13,0,115.7034379465926,3.2484354443742007,48.95015829312092,0.0
+v3_stress,robustness,True,stress_lagrangian,sensor_noise,15,3,15,0,0,0,0,0.0,0.0,45.67164373033624,0.0
+v3_stress,robustness,True,stress_lagrangian,unseen_weather,15,3,15,0,0,0,0,0.2601230718536596,0.0042074698952542155,47.54483196285468,0.0
+v3_stress,robustness,True,stress_projection,ambient_jump,15,3,15,0,0,0,0,4.79029315519881,0.1698552305832957,40.85851602309811,0.0
+v3_stress,robustness,True,stress_projection,cold_start,15,3,6,9,0,9,0,17.405279016637255,2.0,30.12610793287653,12.5
+v3_stress,robustness,True,stress_projection,heat_pulse,15,3,14,1,0,1,0,8.888553121861847,0.41122689734808543,31.64952584090896,0.0
+v3_stress,robustness,True,stress_projection,high_capacity,15,3,15,0,0,0,0,0.0,0.0,25.982041692490757,0.0
+v3_stress,robustness,True,stress_projection,high_conductance,15,3,0,15,0,15,0,94.30523435818638,0.1583054759621786,38.15321618322441,0.0
+v3_stress,robustness,True,stress_projection,infeasible_load,15,3,0,15,15,15,0,45.79594933765552,14.0,11.87639960842834,417.5
+v3_stress,robustness,True,stress_projection,low_capacity,15,3,0,15,0,15,0,308.10680697874045,1.059094302141811,39.390766690329215,0.0
+v3_stress,robustness,True,stress_projection,sensor_dropout,15,3,0,15,0,15,0,191.53764535440573,3.6044000650333,34.44630488244338,0.0
+v3_stress,robustness,True,stress_projection,sensor_noise,15,3,0,15,0,15,0,342.0747313798592,1.3666159201363535,61.908523132006515,0.0
+v3_stress,robustness,True,stress_projection,unseen_weather,15,3,15,0,0,0,0,4.929556375530902,0.05682131530250392,29.525761600714066,0.0
+v3_stress,robustness,True,stress_scheduled,ambient_jump,15,3,15,0,0,0,0,0.5162520317548489,0.010750308732818325,51.146620147526704,0.0
+v3_stress,robustness,True,stress_scheduled,cold_start,15,3,10,5,0,5,0,14.688151231457717,2.0,51.83844360617771,12.5
+v3_stress,robustness,True,stress_scheduled,heat_pulse,15,3,8,7,0,7,0,25.18433501332627,0.20666899150754717,48.38020177911174,0.0
+v3_stress,robustness,True,stress_scheduled,high_capacity,15,3,15,0,0,0,0,0.0,0.0,46.32196383643211,0.0
+v3_stress,robustness,True,stress_scheduled,high_conductance,15,3,15,0,0,0,0,0.0,0.0,53.68559465982056,0.0
+v3_stress,robustness,True,stress_scheduled,infeasible_load,15,3,0,15,15,15,0,56.30761602725692,14.0,16.294468331785875,417.5
+v3_stress,robustness,True,stress_scheduled,low_capacity,15,3,15,0,0,0,0,0.3412818051139634,0.02560295248317388,36.997624285484314,0.0
+v3_stress,robustness,True,stress_scheduled,sensor_dropout,15,3,2,13,0,13,0,117.82703297485988,3.2612218034105864,47.38429302866772,0.0
+v3_stress,robustness,True,stress_scheduled,sensor_noise,15,3,15,0,0,0,0,0.0,0.0,44.957560799403275,0.0
+v3_stress,robustness,True,stress_scheduled,unseen_weather,15,3,15,0,0,0,0,0.0,0.0,46.64191957161861,0.0

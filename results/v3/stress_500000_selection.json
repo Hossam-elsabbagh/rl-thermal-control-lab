@@ -1,0 +1,17 @@
+{
+  "variant": "stress_lagrangian",
+  "variants": [
+    "stress_scheduled",
+    "stress_lagrangian",
+    "stress_projection"
+  ],
+  "candidate_steps": 500000,
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "scope": "validation only"
+}
