@@ -164,3 +164,5 @@ When a safety and equipment constraint cannot both be satisfied, it takes
 the feasible command closest to that thermal interval. The
 [reward and discount constants](../results/v3/rl_equation_constants.json) are
 generated from the experiment configuration and simulator.
+
+[Locked V3 holdout results](V3_Final_Results.md) give the target decisions, paired confidence intervals and seed ranges from the frozen holdouts.

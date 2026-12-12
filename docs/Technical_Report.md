@@ -1,6 +1,14 @@
 # Adaptive Temperature Control in Thermodynamic Systems Using Reinforcement Learning
 
-## Abstract
+<!-- v3-results -->
+## V3 locked evaluation
+
+On 32 nominal tariff scenarios, **frozen_ppo_12** had a mean cost change of -9.91% versus PID, +24.65% versus nominal MPC and +24.82% versus true-plant MPC. Compared with PID, goal success differed by -62.50 percentage points and stress tariff success by -10.50 points.
+
+[Final results](V3_Final_Results.md) include paired intervals, seed ranges, cost and comfort by controller, and the outcomes of all project targets. These runs used a synthetic single-zone simulator with supervision off. Real equipment has yet to be tested. Earlier studies and development replays are separate from this evaluation.
+<!-- /v3-results -->
+
+## Original study abstract
 
 This study evaluates an SB3 PPO controller against validation-tuned hysteresis and PID controllers in a configurable synthetic thermal zone. Results are paired by scenario and supervision mode. All nominal runs completed and stayed within the operating band. Mean eligible pairwise PPO savings were 10.43% versus thermostat and 0.47% versus PID across 16 held-out nominal cases and five PPO seeds. Dropout and infeasible-load outcomes exposed substantial limitations. [Experimental Results](Experimental_Results.md) reports the measured outcomes and case-level variability.
 
@@ -85,4 +93,4 @@ initializations. The privileged plant oracle still cost more than PID on
 randomized validation. Changing prices also showed an energy-use effect
 separate from tariff shifting. The
 [v3 protocol](V3_Experiments.md) gives the experiment commands and links
-to the paired evidence. The final holdout is reserved for the locked run.
+to the paired evidence.

@@ -1,0 +1,470 @@
+{
+  "scenarios": {
+    "test_final_v3": {
+      "path": "data/test_final_v3/synthetic_v3.json",
+      "sha256": "26214777445e4dad0d3ca3f034400e4d9532f00322d2f8982bdda26153209a43",
+      "scenarios": 32,
+      "first_seed": 81000
+    },
+    "robustness_final_v3": {
+      "path": "data/robustness_final_v3/synthetic_v3.json",
+      "sha256": "61b6d4fe1498c717f04bd5ff716748300d8e53c47cb76bd28d1d1ae7a9b9080b",
+      "scenarios": 40,
+      "first_seed": 82000
+    },
+    "randomized_final_v3": {
+      "path": "data/randomized_final_v3/synthetic_v3.json",
+      "sha256": "46a7d45a0f86e40ac4d52eb08d72645b0ceb59520474298a583ee17febe2f22c",
+      "scenarios": 32,
+      "first_seed": 83000
+    },
+    "ood_final_v3": {
+      "path": "data/ood_final_v3/synthetic_v3.json",
+      "sha256": "761fe46a6fac21a7cb3cf741525b89743d3f93a3e3fe5596b0ead495959ef0da",
+      "scenarios": 40,
+      "first_seed": 84000
+    }
+  },
+  "groups": {
+    "goal": {
+      "task": "goal",
+      "splits": [
+        "test_final_v3",
+        "robustness_final_v3"
+      ],
+      "policies": [
+        {
+          "task": "goal",
+          "variant": "goal_normalized",
+          "seed": 11,
+          "checkpoint": "models/v3/goal/confirm_500000/goal_normalized/seed_11/steps_0375000",
+          "files_sha256": {
+            "policy.zip": "1d8293f49cae7a15fb7da42277b7b67e8f58608d6509777e91966897ac876f87",
+            "checkpoint.json": "fc2d077a23aaef18d9209350f507a6376f834a6efb05b1854d303a93c024d9ac",
+            "normalization.npz": "9fd2e3993af0f181d1b3366371405c4cadec0c23bc87d673528f393b1e7ed95b"
+          }
+        },
+        {
+          "task": "goal",
+          "variant": "goal_normalized",
+          "seed": 29,
+          "checkpoint": "models/v3/goal/confirm_500000/goal_normalized/seed_29/steps_0500000",
+          "files_sha256": {
+            "policy.zip": "8e523f99be755a4165f9c9ad8dbbd4e6bf9e52c855c84d631b856055b9f36aee",
+            "checkpoint.json": "fc2d077a23aaef18d9209350f507a6376f834a6efb05b1854d303a93c024d9ac",
+            "normalization.npz": "e6b22570ff8d6716857bd784b455f76a64c9dd125e6a308a2ac78452dce796ed"
+          }
+        },
+        {
+          "task": "goal",
+          "variant": "goal_normalized",
+          "seed": 47,
+          "checkpoint": "models/v3/goal/confirm_500000/goal_normalized/seed_47/steps_0425000",
+          "files_sha256": {
+            "policy.zip": "1af26e46b44a24ea888d3ff1599cc87fc53db95b48592307fb91945149d06e6c",
+            "checkpoint.json": "fc2d077a23aaef18d9209350f507a6376f834a6efb05b1854d303a93c024d9ac",
+            "normalization.npz": "d644f99551d481ed24f81edcde894df141b277a5dd59ea5f7a43ef7838ede33b"
+          }
+        },
+        {
+          "task": "goal",
+          "variant": "goal_normalized",
+          "seed": 71,
+          "checkpoint": "models/v3/goal/confirm_500000/goal_normalized/seed_71/steps_0425000",
+          "files_sha256": {
+            "policy.zip": "c99d199e1458c5070be87ba0ce5e52f8faff21ca3c036e89869ebb67040fc86a",
+            "checkpoint.json": "fc2d077a23aaef18d9209350f507a6376f834a6efb05b1854d303a93c024d9ac",
+            "normalization.npz": "546610211f25c34325b062066f978a2ea46b496b2bfc8acbc1b1d0913d3ff59f"
+          }
+        },
+        {
+          "task": "goal",
+          "variant": "goal_normalized",
+          "seed": 101,
+          "checkpoint": "models/v3/goal/confirm_500000/goal_normalized/seed_101/steps_0350000",
+          "files_sha256": {
+            "policy.zip": "06addb10894439a808c785327fbffdfb2b254abd3ae9c000c1e333e3bdde9051",
+            "checkpoint.json": "fc2d077a23aaef18d9209350f507a6376f834a6efb05b1854d303a93c024d9ac",
+            "normalization.npz": "1c39a533334db52a957b2e3fb08c26053167ce4cbcf55142e83ebfb10646f4d0"
+          }
+        }
+      ]
+    },
+    "nominal": {
+      "task": "tariff",
+      "splits": [
+        "test_final_v3"
+      ],
+      "policies": [
+        {
+          "task": "tariff",
+          "variant": "frozen_ppo_12",
+          "seed": 11,
+          "checkpoint": "models/v3/tariff/candidate_500000/frozen_ppo_12/seed_11/steps_0425000",
+          "files_sha256": {
+            "policy.zip": "a0673053d01cd11e5d2e42d3ac936511a2c27a9e78c1d8dda736f3f17af9f48b",
+            "checkpoint.json": "48218b9499e8ad5d67afb88c6cb9ed31c27596ff6506a861508d4242e3ea2d51"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "frozen_ppo_12",
+          "seed": 29,
+          "checkpoint": "models/v3/tariff/candidate_500000/frozen_ppo_12/seed_29/steps_0300000",
+          "files_sha256": {
+            "policy.zip": "4f81336620c26bba98e4b9e0c12316f928754f084ca88d63d60b596c1e13297c",
+            "checkpoint.json": "f0cb5839eee56c18a10f78d7a6e5d8b0294e1352bba73c3fd54d166dc37881e0"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "frozen_ppo_12",
+          "seed": 47,
+          "checkpoint": "models/v3/tariff/candidate_500000/frozen_ppo_12/seed_47/steps_0475000",
+          "files_sha256": {
+            "policy.zip": "7e689bd1610dc0d0acb3a466af2f792ff3f5c50568b3da13657d1bc58572bbd6",
+            "checkpoint.json": "b177f35e092c5d4b242eebba1cf53e5ccb6fc4ccf7aa670d9d5f0e86c63d62f2"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "frozen_ppo_12",
+          "seed": 71,
+          "checkpoint": "models/v3/tariff/candidate_500000/frozen_ppo_12/seed_71/steps_0325000",
+          "files_sha256": {
+            "policy.zip": "3366da56d220a3bd92019f9b9fd989d3f6f09b6ac071fbbd1d70eaf0c0316b27",
+            "checkpoint.json": "0a3cec20cc03e8ed51b894a365d8bc93508a94edcfed02d0f472dd9273ee3d70"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "frozen_ppo_12",
+          "seed": 101,
+          "checkpoint": "models/v3/tariff/candidate_500000/frozen_ppo_12/seed_101/steps_0325000",
+          "files_sha256": {
+            "policy.zip": "6d00802f9d3e9e0760120a341c52462aa2661071ffc455983d6c26ee81589841",
+            "checkpoint.json": "cb029ebfc8c23297b5b63b50ae584759a910a97dfd58a0e07f8c27240ebcadc3"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "frozen_ppo_24",
+          "seed": 11,
+          "checkpoint": "models/v3/tariff/candidate_500000/frozen_ppo_24/seed_11/steps_0325000",
+          "files_sha256": {
+            "policy.zip": "632ffa377953599b7b51db025e41d973bc8095bab9fd9a9490c5e9aeaefef82c",
+            "checkpoint.json": "73e7e91f7507fd17fbb20173432b2f76668bb2af590ec17ebc73da22685b39db"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "frozen_ppo_24",
+          "seed": 29,
+          "checkpoint": "models/v3/tariff/candidate_500000/frozen_ppo_24/seed_29/steps_0475000",
+          "files_sha256": {
+            "policy.zip": "b8d33d20475b23ee9295e7d76a9ab6339a6d00b911aa246b64b0b0cb070493b0",
+            "checkpoint.json": "8aa12ae6e1d7b3cc7b124e94449d0dd2bce1a065dc14e932c2ee8bead67898f4"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "frozen_ppo_24",
+          "seed": 47,
+          "checkpoint": "models/v3/tariff/candidate_500000/frozen_ppo_24/seed_47/steps_0400000",
+          "files_sha256": {
+            "policy.zip": "fe8da2fa33682f6ea71b3b4fc6ac863b7cd73670dcdb152f6223c9cfb75250fe",
+            "checkpoint.json": "c5bbe2e7a936c06ed0ff5e261409cdc649926f30057a8414546237232a442cd7"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "frozen_ppo_24",
+          "seed": 71,
+          "checkpoint": "models/v3/tariff/candidate_500000/frozen_ppo_24/seed_71/steps_0225000",
+          "files_sha256": {
+            "policy.zip": "06c84e541fe3d7d26976fafaad257fba004a94321904d93ce7259760e72e917f",
+            "checkpoint.json": "db9822d7fa36889f5e801e16ae2c609596618ebeeb4624afacd3c46ef7553828"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "frozen_ppo_24",
+          "seed": 101,
+          "checkpoint": "models/v3/tariff/candidate_500000/frozen_ppo_24/seed_101/steps_0325000",
+          "files_sha256": {
+            "policy.zip": "d7de353a9c4f475d8f1bdbde3edeab29d6789955e31342d5e71c2257f0e2ce96",
+            "checkpoint.json": "78a908dbf27638850ec1caeb687a6d2199ce14f7d3af6aa86284146a6eb08df9"
+          }
+        }
+      ],
+      "reference_policies": [
+        {
+          "task": "tariff",
+          "variant": "Archived tariff PPO",
+          "seed": 11,
+          "checkpoint": "models/v2/tariff_ppo/seed_11/steps_0325000",
+          "files_sha256": {
+            "checkpoint.json": "2d148a1f032eb4de226d880e6ef066d8ae4905cf7bc0bd09cf5fc3844ee13c82",
+            "policy.zip": "73fc57bf24a1959ddb2cd3e745cc9e90f02a531d067ac999bd51b05de709494b"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "Archived tariff PPO",
+          "seed": 29,
+          "checkpoint": "models/v2/tariff_ppo/seed_29/steps_0475000",
+          "files_sha256": {
+            "checkpoint.json": "5aa69914d36306a7a17ece5083e6a5b04be119c2f8b5d653c9c3a4fad415bc6f",
+            "policy.zip": "3fe64459ade7fbfedd7a9511ecfdc2b51d529916fea054cf3e31de0d82fa894f"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "Archived tariff PPO",
+          "seed": 47,
+          "checkpoint": "models/v2/tariff_ppo/seed_47/steps_0400000",
+          "files_sha256": {
+            "checkpoint.json": "466bc8064375dc639f654b0bdbfc65c5b4a94db87f61a49d0e9a4e560ea2036c",
+            "policy.zip": "9de0b9bef4e5d2d3fbd67badb8c660164a60f112954d1562d507e28be16deeb8"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "Archived tariff PPO",
+          "seed": 71,
+          "checkpoint": "models/v2/tariff_ppo/seed_71/steps_0225000",
+          "files_sha256": {
+            "checkpoint.json": "af320897697e801bda040e21ec3580353b2f80b02742dea47599a43a518a2e62",
+            "policy.zip": "8f305b703bca75727ea7c1685d12228403e2eadab1c18847771259e8a4a113e9"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "Archived tariff PPO",
+          "seed": 101,
+          "checkpoint": "models/v2/tariff_ppo/seed_101/steps_0325000",
+          "files_sha256": {
+            "checkpoint.json": "ccd61cb3195e59dd74767695e9b82fb381bb1d3ab9b192179c405ba43a9fe151",
+            "policy.zip": "9cb83195df726c2b971f07415da3be48c747d89b36c070159e0728e2aafa3faa"
+          }
+        }
+      ]
+    },
+    "stress": {
+      "task": "tariff",
+      "splits": [
+        "robustness_final_v3"
+      ],
+      "policies": [
+        {
+          "task": "tariff",
+          "variant": "stress_lagrangian",
+          "seed": 11,
+          "checkpoint": "models/v3/tariff/candidate_500000/stress_lagrangian/seed_11/steps_0475000",
+          "files_sha256": {
+            "policy.zip": "8a117afe1658aa5576fe901bffe6f0f1332351cc7a82549c527366409f3ced28",
+            "checkpoint.json": "b50462a0aa7462b07a5b05b457abfc80ca7d05ed488fa4808adcf4f6b97b6b3d"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "stress_lagrangian",
+          "seed": 29,
+          "checkpoint": "models/v3/tariff/candidate_500000/stress_lagrangian/seed_29/steps_0250000",
+          "files_sha256": {
+            "policy.zip": "52aa97ee92c13165b6774aec031445c81341aed3d209d0d807618b1eea50dbd3",
+            "checkpoint.json": "f1829a906ed352e3152eb813c454fd97d4c39cd7c85d9ea47e5cd09d7aec5cff"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "stress_lagrangian",
+          "seed": 47,
+          "checkpoint": "models/v3/tariff/candidate_500000/stress_lagrangian/seed_47/steps_0375000",
+          "files_sha256": {
+            "policy.zip": "051ba1f9d06ee4f7e0263fec56c7540de3841fb1b785879a60a8ce8614bbdecf",
+            "checkpoint.json": "9f2e8ad987ea34950ee7aa173b8603ca145a5017fcaf4fe69f1a27118a943a24"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "stress_lagrangian",
+          "seed": 71,
+          "checkpoint": "models/v3/tariff/candidate_500000/stress_lagrangian/seed_71/steps_0325000",
+          "files_sha256": {
+            "policy.zip": "927e4c7bf0f86914de4edce601c533ea10e049217e19526720113527d3a04e0f",
+            "checkpoint.json": "1f1dd9388b2646a6dde26bd321725238ceb04c64bc8f9928c778ce25ef331759"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "stress_lagrangian",
+          "seed": 101,
+          "checkpoint": "models/v3/tariff/candidate_500000/stress_lagrangian/seed_101/steps_0225000",
+          "files_sha256": {
+            "policy.zip": "4e4adba3338857e8ee6d9a25e7c130e8ea9b6bc6d05e3843917b1062526ac893",
+            "checkpoint.json": "d5c205499ea18d8a030773c496d7455218d8410590e514cd3613f10dd6d7f077"
+          }
+        }
+      ]
+    },
+    "randomized": {
+      "task": "tariff",
+      "splits": [
+        "randomized_final_v3",
+        "ood_final_v3"
+      ],
+      "policies": [
+        {
+          "task": "tariff",
+          "variant": "randomized_curriculum",
+          "seed": 11,
+          "checkpoint": "models/v3/tariff/candidate_500000/randomized_curriculum/seed_11/steps_0500000",
+          "files_sha256": {
+            "policy.zip": "dc7c96529c19ab4a5be108f0db6b821f7293335997b1e18a2da4fda3629f5120",
+            "checkpoint.json": "4730b8086ae0a494054c440fd08603878aa3e49cc61c160f5f8d8b5be5b5ef15"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "randomized_curriculum",
+          "seed": 29,
+          "checkpoint": "models/v3/tariff/candidate_500000/randomized_curriculum/seed_29/steps_0025000",
+          "files_sha256": {
+            "policy.zip": "e9d86537e27d2c7d3e21a3f39dd2c4f7e718a3049eaae7ee3079c7fa22d1d713",
+            "checkpoint.json": "3972676802498e855be62668abaa1f47c8ef5e872b88f171247a4a360160c8e2"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "randomized_curriculum",
+          "seed": 47,
+          "checkpoint": "models/v3/tariff/candidate_500000/randomized_curriculum/seed_47/steps_0475000",
+          "files_sha256": {
+            "policy.zip": "312f4811d4d530d34f5016940bb641a09be8a81f4236bb8b7ed6dc8f931cc3a1",
+            "checkpoint.json": "267c37b2efabf8300d2004f2232826b84ef20b6601ffb8a3f53e378674db1f84"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "randomized_curriculum",
+          "seed": 71,
+          "checkpoint": "models/v3/tariff/candidate_500000/randomized_curriculum/seed_71/steps_0500000",
+          "files_sha256": {
+            "policy.zip": "611478ecfd9326b771330f00ad140adb4f1d36f4f6e97f52994a6d0b7653b027",
+            "checkpoint.json": "5b3d33f3f800afa06337c586bd009629804084d89447bf25778d9cf73aef12be"
+          }
+        },
+        {
+          "task": "tariff",
+          "variant": "randomized_curriculum",
+          "seed": 101,
+          "checkpoint": "models/v3/tariff/candidate_500000/randomized_curriculum/seed_101/steps_0025000",
+          "files_sha256": {
+            "policy.zip": "5d05f62685e60d3a1cae59969f9bcf44346657c2db0684da227928d6b1eba19a",
+            "checkpoint.json": "cd1cb7ec88fe89810e36ce2532db6fb1220cfbca2d089b67b5ea33e6c3981ffd"
+          }
+        }
+      ]
+    }
+  },
+  "nominal_primary_selection": "frozen_ppo_12",
+  "algorithm_comparison": {
+    "variants": [
+      "frozen_ppo_0",
+      "frozen_ppo_12",
+      "frozen_ppo_24",
+      "frozen_recurrent",
+      "frozen_sac_24"
+    ],
+    "training_runs": 25,
+    "transitions_per_run": 500000,
+    "test_scenarios_per_run": 16,
+    "validation_sha256": "55f10a719a7a0c977b28e13e54f07d640046b2b621905b1f49cde4c3456217a9",
+    "archive_sha256": "ee4e8c785f44957f663acf7ada10bf2d64946f2a1b4313220b48c8fd1e5172cc"
+  },
+  "baseline_parameters_sha256": "532d20576e2e3e526c0f5de36342ffb7aa3f88f4725a176731199e0ff7d243bc",
+  "baseline_parameters": {
+    "Thermostat": {
+      "on": 0.25,
+      "off": 0.15,
+      "power": 0.8
+    },
+    "PID": {
+      "kp": 0.55,
+      "ki": 1.2,
+      "kd": 0.0,
+      "filter_time_h": 0.15
+    }
+  },
+  "baseline_calibration": {
+    "frozen": {
+      "margins": {
+        "nominal_mpc": 0.35,
+        "adaptive_mpc": 0.35,
+        "oracle_mpc": 0.35
+      },
+      "feedforward_gain": 1.0
+    },
+    "randomized": {
+      "margins": {
+        "nominal_mpc": 0.35,
+        "adaptive_mpc": 0.35,
+        "oracle_mpc": 0.35
+      },
+      "feedforward_gain": 0.5
+    }
+  },
+  "nominal_plant": {
+    "capacity": 1800000,
+    "conductance": 220,
+    "heat_w": 5500,
+    "cool_w": 6200,
+    "efficiency": 0.98,
+    "cop": 3.2,
+    "ramp": 0.65,
+    "target": 22,
+    "lower": 20,
+    "upper": 24,
+    "cat_low": 10,
+    "cat_high": 38,
+    "substeps": 6
+  },
+  "tariff": {
+    "hourly_prices": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      3,
+      3,
+      3,
+      3,
+      3,
+      1.5,
+      1.5,
+      1
+    ],
+    "ambient_noise_c": 0.6,
+    "load_noise_w": 250,
+    "comfort_per_hour": 65,
+    "smoothness": 0.025,
+    "emergency_penalty": 1000
+  },
+  "supervised": false,
+  "goal_metric": "terminated in the goal after the required hold",
+  "study_rule": "full horizon, MAE at most 0.8 C, at most 14.4 minutes outside",
+  "tariff_rule": "full horizon, at most 14.4 minutes outside"
+}

@@ -1,0 +1,77 @@
+{
+  "T1": {
+    "met": false,
+    "confirmation_seeds_at_least_90_percent": 0,
+    "test_success_gap_fraction": -0.625,
+    "catastrophic_test_failures": 100
+  },
+  "T2": {
+    "met": false,
+    "final_cost_and_outside_deltas": {
+      "randomized_final_v3": {
+        "cost": 2.8367584873890905,
+        "minutes_outside": 3.05063874375179
+      },
+      "ood_final_v3": {
+        "cost": 2.566389782900437,
+        "minutes_outside": 58.57927313037189
+      }
+    },
+    "archived_cost_and_outside_deltas": {
+      "test_v2": {
+        "cost": 2.8883366710261953,
+        "minutes_outside": 17.494356740326484
+      },
+      "test_ood": {
+        "cost": 5.654132632795722,
+        "minutes_outside": 36.56434990551409
+      }
+    }
+  },
+  "T3": {
+    "met": false,
+    "validation_selected_primary": "frozen_ppo_12",
+    "candidate_cost_changes_percent": {
+      "frozen_ppo_12": {
+        "PID": -9.909341054604903,
+        "Oracle MPC": 24.818525849867545,
+        "difference_to_incumbent_on_same_cases": -0.37179613956049806,
+        "met": false
+      },
+      "frozen_ppo_24": {
+        "PID": -8.745471483897793,
+        "Oracle MPC": 26.431040241456483,
+        "difference_to_incumbent_on_same_cases": 0.0,
+        "met": false
+      }
+    }
+  },
+  "T4": {
+    "met": false,
+    "success_gap_fraction": -0.10499999999999998,
+    "cost_difference": 9.240476655332131,
+    "archived_success_gap_fraction": -0.15333333333333332,
+    "archived_cost_difference": 10.729153720443875
+  },
+  "T5": {
+    "met": true,
+    "evidence": {
+      "variants": [
+        "frozen_ppo_0",
+        "frozen_ppo_12",
+        "frozen_ppo_24",
+        "frozen_recurrent",
+        "frozen_sac_24"
+      ],
+      "training_runs": 25,
+      "transitions_per_run": 500000,
+      "test_scenarios_per_run": 16,
+      "validation_sha256": "55f10a719a7a0c977b28e13e54f07d640046b2b621905b1f49cde4c3456217a9",
+      "archive_sha256": "ee4e8c785f44957f663acf7ada10bf2d64946f2a1b4313220b48c8fd1e5172cc"
+    }
+  },
+  "T6": {
+    "met": false,
+    "evidence": "Legacy smoke and pilot outputs are still tracked pending retention approval. See size_report.csv, deletion_candidates.csv and build_verification.json."
+  }
+}

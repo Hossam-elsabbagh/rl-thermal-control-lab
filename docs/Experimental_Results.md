@@ -1,6 +1,14 @@
 # Experimental results
 
-## Full training
+<!-- v3-results -->
+## V3 locked evaluation
+
+On 32 nominal tariff scenarios, **frozen_ppo_12** had a mean cost change of -9.91% versus PID, +24.65% versus nominal MPC and +24.82% versus true-plant MPC. Compared with PID, goal success differed by -62.50 percentage points and stress tariff success by -10.50 points.
+
+[Final results](V3_Final_Results.md) include paired intervals, seed ranges, cost and comfort by controller, and the outcomes of all project targets. These runs used a synthetic single-zone simulator with supervision off. Real equipment has yet to be tested. Earlier studies and development replays are separate from this evaluation.
+<!-- /v3-results -->
+
+## Original study training
 
 | Variant | Seed | Saved transitions | Requested | Validation-selected | Wall min | Status |
 |---|---|---|---|---|---|---|

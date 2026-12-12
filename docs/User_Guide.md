@@ -51,3 +51,5 @@ comparisons** to inspect individual policies or download the statistics.
 **Training progress on validation cases** shows how cost, outside time and
 success evolved during training. The final tables load from saved files.
 Selecting a different view never runs another holdout episode.
+
+[Locked V3 holdout results](V3_Final_Results.md) give the target decisions, paired confidence intervals and seed ranges from the frozen holdouts.

@@ -1,5 +1,13 @@
 # Adaptive Temperature Control in Thermodynamic Systems Using Reinforcement Learning
 
+<!-- v3-results -->
+## V3 locked evaluation
+
+On 32 nominal tariff scenarios, **frozen_ppo_12** had a mean cost change of -9.91% versus PID, +24.65% versus nominal MPC and +24.82% versus true-plant MPC. Compared with PID, goal success differed by -62.50 percentage points and stress tariff success by -10.50 points.
+
+[Final results](docs/V3_Final_Results.md) include paired intervals, seed ranges, cost and comfort by controller, and the outcomes of all project targets. These runs used a synthetic single-zone simulator with supervision off. Real equipment has yet to be tested. Earlier studies and development replays are separate from this evaluation.
+<!-- /v3-results -->
+
 Can PPO reduce electrical energy use compared with tuned feedback controllers without increasing temperature-limit violations? This university project compares hysteresis, PID and PPO on configurable synthetic single-zone thermal scenarios. The simulation advances for up to 24 hours at five-minute control intervals.
 
 ## Install and launch on Windows
@@ -14,7 +22,10 @@ uv pip sync --python .venv\Scripts\python.exe requirements-lock.txt
 
 Open the local URL printed by Streamlit. Select controllers and a scenario, configure sensing and equipment, then run the simulation. PPO loads a saved policy and the corresponding frozen observation statistics. See the [User Guide](docs/User_Guide.md).
 
-## Goal challenge
+## Goal challenge in the original dashboard
+
+<!-- v3-goal -->
+For the confirmed V3 policy, select **Goal challenge** and **Time penalty**. A safe waiting step earns -0.01, an unsafe step earns -5, and winning earns +10. The table below describes the original reward.
 
 The dashboard and PPO training CLI default to the goal challenge. The rules use the simulated room temperature throughout each step, including brief excursions between controller decisions.
 
