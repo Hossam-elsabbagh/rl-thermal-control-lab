@@ -6,7 +6,7 @@ from math import isclose
 import sqlite3
 
 from scripts.final_evaluation_v3 import (
-    OUT, ROOT, SOURCE, final_comparisons, json_file, per_seed, target_outcomes, verify_published,
+    OUT, SOURCE, final_cases, final_comparisons, json_file, per_seed, target_outcomes, verify_published,
 )
 from scripts.render_final_docs_v3 import read_csv
 
@@ -22,10 +22,9 @@ def expected_grid(lock):
         if task == "tariff":
             controllers.update((name, None) for name in tariff_only)
         for split in group["splits"]:
-            cases = json_file(ROOT / lock["scenarios"][split]["path"])
-            for case in cases:
+            for case in final_cases(split):
                 for name, seed in controllers:
-                    yield task, split, case["identifier"], name, seed
+                    yield task, split, case.identifier, name, seed
 
 
 def parse_episode(row):

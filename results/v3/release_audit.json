@@ -1,0 +1,21 @@
+{
+  "command": "python -m scripts.audit_release_v3 --ledger",
+  "local_ledger_checked": true,
+  "unique_episodes": 2408,
+  "episodes_by_task": {
+    "goal": 504,
+    "tariff": 1904
+  },
+  "per_seed_rows": 68,
+  "paired_tests": 88,
+  "checks": [
+    "release digests",
+    "locked checkpoints",
+    "complete scenario grid",
+    "success rules",
+    "seed means",
+    "paired intervals and Holm correction",
+    "target outcomes"
+  ],
+  "passed": true
+}
