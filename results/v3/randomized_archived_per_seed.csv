@@ -1,0 +1,121 @@
+split,supervised,controller,seed,scenarios,cost,minutes_outside,study_rule_successes,tariff_rule_successes,catastrophic
+test_v2,False,Thermostat,,16,50.83149795002963,43.680310627953055,13,13,0
+test_v2,False,PID,,16,46.02998504507125,0.0,16,16,0
+test_v2,False,Feed-forward PID,,16,46.67952908135535,0.0,16,16,0
+test_v2,False,MPC (known plant),,16,34.668057127039376,6.590652832187876,0,15,0
+test_v2,False,MPC (nominal plant),,16,34.2607980581337,208.00147550899266,0,8,0
+test_v2,False,randomized_reference,11,16,53.55010604403347,0.0,14,16,0
+test_v2,False,randomized_reference,29,16,56.443931557911675,51.690163065251,10,14,0
+test_v2,False,randomized_reference,47,16,51.55387756540202,0.0,13,16,0
+test_v2,False,randomized_reference,71,16,51.23086835241903,11.132731244554563,11,15,0
+test_v2,False,randomized_reference,101,16,54.952220378489535,6.211087376244535,11,15,0
+test_v2,False,randomized_oracle,11,16,54.55338164862854,49.77230061107476,10,14,0
+test_v2,False,randomized_oracle,29,16,54.00073270300483,3.3488934479348123,12,15,0
+test_v2,False,randomized_oracle,47,16,55.17375075753298,1.207526524845243,10,15,0
+test_v2,False,randomized_oracle,71,16,46.802698460935225,7.162211943829701,8,15,0
+test_v2,False,randomized_oracle,101,16,49.877615378528404,33.35465131707543,14,15,0
+test_v2,False,randomized_curriculum,11,16,50.232249987498186,0.0,14,16,0
+test_v2,False,randomized_curriculum,29,16,45.608136368543974,45.21812209605863,10,13,0
+test_v2,False,randomized_curriculum,47,16,53.876542285942065,2.3847974101257305,10,15,0
+test_v2,False,randomized_curriculum,71,16,46.49147973178676,0.0,11,16,0
+test_v2,False,randomized_curriculum,101,16,48.38320020671624,39.868864195448054,11,13,0
+test_v2,True,Thermostat,,16,50.312368270318395,21.867436643332613,14,14,0
+test_v2,True,PID,,16,46.00051587953802,4.6432751761448365,15,15,0
+test_v2,True,Feed-forward PID,,16,46.64425583135113,4.69580211612172,15,15,0
+test_v2,True,MPC (known plant),,16,34.732507957306204,5.838890576741277,0,15,0
+test_v2,True,MPC (nominal plant),,16,34.63751247433692,89.51016929082783,0,8,0
+test_v2,True,randomized_reference,11,16,53.33255003461783,4.614107054519958,13,15,0
+test_v2,True,randomized_reference,29,16,56.34865160142604,49.497517867605154,9,13,0
+test_v2,True,randomized_reference,47,16,51.462500828318724,3.8429631376547464,12,15,0
+test_v2,True,randomized_reference,71,16,51.293683699355825,5.023412382788797,10,14,0
+test_v2,True,randomized_reference,101,16,54.80142043927996,7.364517743349776,10,14,0
+test_v2,True,randomized_oracle,11,16,54.38052177521559,46.36898311751871,9,13,0
+test_v2,True,randomized_oracle,29,16,53.873922246133006,5.2703131282841325,12,15,0
+test_v2,True,randomized_oracle,47,16,54.86588002795214,4.29304533316617,9,15,0
+test_v2,True,randomized_oracle,71,16,46.753658024352376,10.665426218359784,7,14,0
+test_v2,True,randomized_oracle,101,16,49.81199739846143,29.498055341577132,13,14,0
+test_v2,True,randomized_curriculum,11,16,50.149803416627954,3.857865558896597,13,15,0
+test_v2,True,randomized_curriculum,29,16,45.65089283265533,31.878034874004975,10,14,0
+test_v2,True,randomized_curriculum,47,16,53.82073298366063,6.399959042236042,9,14,0
+test_v2,True,randomized_curriculum,71,16,46.45392292796952,3.5685833174520414,10,15,0
+test_v2,True,randomized_curriculum,101,16,48.38156832957279,28.882050100679233,11,14,0
+test_ood,False,Thermostat,,30,56.69905011740107,121.16564074815086,15,15,4
+test_ood,False,PID,,30,50.763841229853384,75.85113700165095,21,21,3
+test_ood,False,Feed-forward PID,,30,50.9754025102704,74.77163221416629,22,22,3
+test_ood,False,MPC (known plant),,30,37.166826212159464,116.10200716194302,0,14,3
+test_ood,False,MPC (nominal plant),,30,37.15553041372301,202.16371049752283,0,9,3
+test_ood,False,randomized_reference,11,30,66.85784472750143,94.85990063583935,17,19,3
+test_ood,False,randomized_reference,29,30,70.61427644540584,128.1855390349055,16,17,3
+test_ood,False,randomized_reference,47,30,59.3258506980888,82.16177317386153,19,21,3
+test_ood,False,randomized_reference,71,30,57.63865718882766,103.53126357729033,12,17,3
+test_ood,False,randomized_reference,101,30,65.47423621659036,107.89382499629991,13,15,3
+test_ood,False,randomized_oracle,11,30,67.76892821929543,115.3051364373788,13,16,3
+test_ood,False,randomized_oracle,29,30,61.098456418823936,132.90653031069067,11,16,3
+test_ood,False,randomized_oracle,47,30,65.489584171592,137.62181292573248,10,16,3
+test_ood,False,randomized_oracle,71,30,51.08864559379527,103.32440918714454,13,19,3
+test_ood,False,randomized_oracle,101,30,57.56568372316805,108.94833444918044,11,15,3
+test_ood,False,randomized_curriculum,11,30,58.75797180053361,97.38988741493024,15,16,3
+test_ood,False,randomized_curriculum,29,30,51.88387895406297,131.8848536823954,11,13,3
+test_ood,False,randomized_curriculum,47,30,64.38183650789105,107.27814752797018,13,15,3
+test_ood,False,randomized_curriculum,71,30,52.13826601096614,98.68276127598558,13,18,3
+test_ood,False,randomized_curriculum,101,30,54.92791603979176,126.8417846345438,9,11,3
+test_ood,True,Thermostat,,30,59.765241785142834,110.16241243212446,16,16,3
+test_ood,True,PID,,30,50.46789095532002,83.9155508559818,20,20,3
+test_ood,True,Feed-forward PID,,30,50.767037581240466,83.90271053796678,20,20,3
+test_ood,True,MPC (known plant),,30,37.450490517160176,117.57148473385804,0,16,3
+test_ood,True,MPC (nominal plant),,30,37.83263422103834,153.36601200882058,0,9,3
+test_ood,True,randomized_reference,11,30,66.45481479781685,92.19685195210717,16,18,3
+test_ood,True,randomized_reference,29,30,70.44342761755671,128.8041409799668,14,15,3
+test_ood,True,randomized_reference,47,30,59.11585902601748,87.17525966206925,18,20,3
+test_ood,True,randomized_reference,71,30,57.65982696118802,91.25745554634757,11,16,3
+test_ood,True,randomized_reference,101,30,65.39712600103806,100.58453873018573,13,15,3
+test_ood,True,randomized_oracle,11,30,67.64677972747795,112.70530856700643,13,16,3
+test_ood,True,randomized_oracle,29,30,60.793952843923876,108.71412516870205,10,14,3
+test_ood,True,randomized_oracle,47,30,66.03877000253225,103.20241766342146,12,17,3
+test_ood,True,randomized_oracle,71,30,51.158288817470186,95.44878745819032,13,19,3
+test_ood,True,randomized_oracle,101,30,57.37770753927104,99.12638870506134,10,16,3
+test_ood,True,randomized_curriculum,11,30,58.61283161921092,95.78229236595615,15,16,3
+test_ood,True,randomized_curriculum,29,30,52.06616952800896,114.7117035292025,11,13,3
+test_ood,True,randomized_curriculum,47,30,64.45863375614738,113.16793607073708,12,14,3
+test_ood,True,randomized_curriculum,71,30,52.11026252332098,90.08447057477917,12,18,3
+test_ood,True,randomized_curriculum,101,30,55.06374978853965,110.77392698864902,10,12,3
+legacy_sensitivity,False,Thermostat,,64,46.011670609334395,0.14135645328016827,64,64,0
+legacy_sensitivity,False,PID,,64,41.61775537912106,0.0,64,64,0
+legacy_sensitivity,False,Feed-forward PID,,64,42.43104400770936,0.0,64,64,0
+legacy_sensitivity,False,MPC (known plant),,64,27.998001496503004,1.916250881830291,0,63,0
+legacy_sensitivity,False,MPC (nominal plant),,64,27.892429133428205,42.08749196283959,0,47,0
+legacy_sensitivity,False,randomized_reference,11,64,53.056447582365536,0.0,64,64,0
+legacy_sensitivity,False,randomized_reference,29,64,60.202726877115666,0.0,63,64,0
+legacy_sensitivity,False,randomized_reference,47,64,48.53733873721222,0.0,62,64,0
+legacy_sensitivity,False,randomized_reference,71,64,47.225275743628565,0.0,58,64,0
+legacy_sensitivity,False,randomized_reference,101,64,55.438494270741046,0.0,61,64,0
+legacy_sensitivity,False,randomized_oracle,11,64,56.868057216920725,0.0,42,64,0
+legacy_sensitivity,False,randomized_oracle,29,64,54.841856707143634,0.0,63,64,0
+legacy_sensitivity,False,randomized_oracle,47,64,56.47788262076145,0.0,50,64,0
+legacy_sensitivity,False,randomized_oracle,71,64,42.44452136219717,0.0,40,64,0
+legacy_sensitivity,False,randomized_oracle,101,64,51.87104248572819,0.0,61,64,0
+legacy_sensitivity,False,randomized_curriculum,11,64,46.13195306969594,0.0,64,64,0
+legacy_sensitivity,False,randomized_curriculum,29,64,41.24194063329184,0.0,59,64,0
+legacy_sensitivity,False,randomized_curriculum,47,64,52.05055831223814,0.0,54,64,0
+legacy_sensitivity,False,randomized_curriculum,71,64,39.48881046742903,0.0,61,64,0
+legacy_sensitivity,False,randomized_curriculum,101,64,43.539551294382036,0.03533632075074474,61,64,0
+legacy_sensitivity,True,Thermostat,,64,46.010788390435984,0.13470560752531496,64,64,0
+legacy_sensitivity,True,PID,,64,41.61775537912106,0.0,64,64,0
+legacy_sensitivity,True,Feed-forward PID,,64,42.43104400770936,0.0,64,64,0
+legacy_sensitivity,True,MPC (known plant),,64,28.11503922229006,1.297793792754746,0,64,0
+legacy_sensitivity,True,MPC (nominal plant),,64,28.10421281323122,15.44198807541707,0,49,0
+legacy_sensitivity,True,randomized_reference,11,64,53.056447582365536,0.0,64,64,0
+legacy_sensitivity,True,randomized_reference,29,64,60.202726877115666,0.0,63,64,0
+legacy_sensitivity,True,randomized_reference,47,64,48.53733873721222,0.0,62,64,0
+legacy_sensitivity,True,randomized_reference,71,64,47.23279616232154,0.0,58,64,0
+legacy_sensitivity,True,randomized_reference,101,64,55.438494270741046,0.0,61,64,0
+legacy_sensitivity,True,randomized_oracle,11,64,56.868057216920725,0.0,42,64,0
+legacy_sensitivity,True,randomized_oracle,29,64,54.841856707143634,0.0,63,64,0
+legacy_sensitivity,True,randomized_oracle,47,64,56.47788262076145,0.0,50,64,0
+legacy_sensitivity,True,randomized_oracle,71,64,42.44452136219717,0.0,40,64,0
+legacy_sensitivity,True,randomized_oracle,101,64,51.87104248572819,0.0,61,64,0
+legacy_sensitivity,True,randomized_curriculum,11,64,46.13195306969594,0.0,64,64,0
+legacy_sensitivity,True,randomized_curriculum,29,64,41.24194063329184,0.0,59,64,0
+legacy_sensitivity,True,randomized_curriculum,47,64,52.05055831223814,0.0,54,64,0
+legacy_sensitivity,True,randomized_curriculum,71,64,39.48881046742903,0.0,61,64,0
+legacy_sensitivity,True,randomized_curriculum,101,64,43.53936562571326,0.03430320111744251,61,64,0
