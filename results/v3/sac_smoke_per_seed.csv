@@ -1,0 +1,6 @@
+variant,seed,steps,seconds,checkpoint_reloaded,evidence
+frozen_sac_24,11,4000,55.361932899999374,True,smoke
+frozen_sac_24,29,4000,57.969671499999095,True,smoke
+frozen_sac_24,47,4000,57.36635030000252,True,smoke
+frozen_sac_24,71,4000,59.674610900001426,True,smoke
+frozen_sac_24,101,4000,58.353101400000014,True,smoke
