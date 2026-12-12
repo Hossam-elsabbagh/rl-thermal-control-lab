@@ -1,8 +1,9 @@
 scope,files,bytes
-whole_worktree,1605,261047900
-tracked_results,387,206061226
-tracked_models,1064,42728798
-tracked_v3_results,148,7951245
-tracked_v3_models,95,5393471
-local_v3_artifacts,6172,457060296
-git_including_history,765,309652584
+whole_worktree,1761,269918320
+tracked_results,460,208648267
+tracked_models,1142,48963372
+tracked_v3_results,221,10538286
+tracked_v3_models,173,11628045
+local_v3_artifacts,7008,4613510504
+git_including_history,1039,315187395
+review_local_intermediate_sac_buffers,90,3644049017

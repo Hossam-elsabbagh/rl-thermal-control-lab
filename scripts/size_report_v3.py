@@ -1,5 +1,6 @@
 """Inventory the repository and propose archive candidates while retaining all files."""
 import csv
+import json
 from pathlib import Path
 import subprocess
 
@@ -42,10 +43,29 @@ def proposals(tracked):
         for row in csv.DictReader(handle):
             name = row["path"]
             path = ROOT / name
-            if path.is_file():
-                yield {"path": name, "bytes": path.stat().st_size, "tracked": name in tracked,
-                       "reason": "Inherited archival candidate. Confirm references and retention before removal.",
-                       "action": "keep pending approval"}
+            if path.exists():
+                # The inherited manifest names checkpoint directories, not only files.
+                files = [path] if path.is_file() else [f for f in path.rglob("*") if f.is_file()]
+                yield {"path": name, "bytes": sum(f.stat().st_size for f in files),
+                       "tracked": any(f.relative_to(ROOT).as_posix() in tracked for f in files),
+                       "reason": "Inherited archival checkpoint. Its path is part of the frozen study.",
+                       "action": "keep frozen"}
+    recovery = json.loads((OUT / "training_interruptions.json").read_text(encoding="utf-8"))
+    protected = {item["checkpoint"] for item in recovery["sac_resume_points"]}
+    for run in sorted((ROOT / "models/v3/tariff").glob("candidate_*/frozen_sac_24/seed_*")):
+        if not (run / "progress.json").is_file():
+            continue
+        info = json.loads((run / "progress.json").read_text(encoding="utf-8"))
+        if info["steps"] != info["expected_steps"]:
+            continue
+        for path in sorted(run.glob("steps_*/resume_replay.pkl.gz")):
+            name = path.relative_to(ROOT).as_posix()
+            if (name in tracked or path.parent.name in (info["best"], info["latest"])
+                    or path.parent.relative_to(ROOT).as_posix() in protected):
+                continue
+            yield {"path": name, "bytes": path.stat().st_size, "tracked": False,
+                   "reason": "Intermediate SAC buffer. Removal would prevent resuming at this earlier step.",
+                   "action": "keep pending approval"}
     for root in (ROOT / "results/v3", ROOT / "models/v3"):
         for path in sorted(root.glob("*/smoke/**/*")):
             if path.is_file():
@@ -57,8 +77,11 @@ def proposals(tracked):
 
 def main():
     rows, tracked = report()
-    write_csv(OUT / "size_report.csv", rows)
     candidates = list(proposals(tracked))
+    buffers = [r for r in candidates if r["path"].endswith("resume_replay.pkl.gz") and "/smoke/" not in r["path"]]
+    rows.append({"scope": "review_local_intermediate_sac_buffers", "files": len(buffers),
+                 "bytes": sum(r["bytes"] for r in buffers)})
+    write_csv(OUT / "size_report.csv", rows)
     if candidates:
         write_csv(OUT / "deletion_candidates.csv", candidates)
     print(f"Recorded {len(rows)} size scopes and {len(candidates)} proposed candidates. No files were removed.")

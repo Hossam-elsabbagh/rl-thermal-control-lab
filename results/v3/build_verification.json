@@ -1,15 +1,15 @@
 {
-  "verified_commit": "ec800f46e96acd5901005d24db93eae57e39b23c",
+  "verified_commit": "1ff9cbf371b9ad624c52c3e530b006dde532c2ad",
   "local_command": "python -m pytest -q --junitxml=results/v3/pytest_verification.xml",
-  "tests": 89,
+  "tests": 93,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
   "workflows": [
     {
       "name": "Thermal Control Lab tests",
-      "commit": "ec800f46e96acd5901005d24db93eae57e39b23c",
-      "url": "https://github.com/Hossam-elsabbagh/rl-thermal-control-lab/actions/runs/48916006831",
+      "commit": "1ff9cbf371b9ad624c52c3e530b006dde532c2ad",
+      "url": "https://github.com/Hossam-elsabbagh/rl-thermal-control-lab/actions/runs/48949453464",
       "status": "completed",
       "conclusion": "success",
       "jobs": [
@@ -27,11 +27,16 @@
     },
     {
       "name": "V3 CPU smoke",
-      "commit": "ec800f46e96acd5901005d24db93eae57e39b23c",
-      "url": "https://github.com/Hossam-elsabbagh/rl-thermal-control-lab/actions/runs/48916006946",
+      "commit": "1ff9cbf371b9ad624c52c3e530b006dde532c2ad",
+      "url": "https://github.com/Hossam-elsabbagh/rl-thermal-control-lab/actions/runs/48949453504",
       "status": "completed",
       "conclusion": "success",
       "jobs": [
+        {
+          "name": "docker",
+          "status": "completed",
+          "conclusion": "success"
+        },
         {
           "name": "experiments (windows-latest)",
           "status": "completed",
@@ -41,14 +46,9 @@
           "name": "experiments (ubuntu-latest)",
           "status": "completed",
           "conclusion": "success"
-        },
-        {
-          "name": "docker",
-          "status": "completed",
-          "conclusion": "success"
         }
       ]
     }
   ],
-  "final_holdout_executed": false
+  "final_holdout_executed": true
 }

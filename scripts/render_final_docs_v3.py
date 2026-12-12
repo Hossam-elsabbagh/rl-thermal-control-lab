@@ -111,7 +111,41 @@ def final_metrics(rows):
     return lines + [""]
 
 
+def target_notes(lock, status, before, rows):
+    def success(task, split, name):
+        return mean(float(r["successful"]) for r in rows if
+                    (r["task"], r["split"], r["controller"]) == (task, split, name))
+
+    goal = lock["groups"]["goal"]["policies"][0]["variant"]
+    stress = lock["groups"]["stress"]["policies"][0]["variant"]
+    primary = lock["nominal_primary_selection"]
+    changes = status["T3"]["candidate_cost_changes_percent"][primary]
+    archive = {r["baseline"]: float(r["percent_change"]) for r in before if r["target"] == "T3"}
+    budget = status["T5"]["evidence"]
+    return {
+        "T1": (f'Goal success was {success("goal", "test_final_v3", goal):.2%} for the confirmed policy and '
+               f'{success("goal", "test_final_v3", "PID"):.2%} for PID. On stress scenarios the rates were '
+               f'{success("goal", "robustness_final_v3", goal):.2%} and '
+               f'{success("goal", "robustness_final_v3", "PID"):.2%}, respectively.'),
+        "T2": ("Curriculum PPO cost more than PID and spent longer outside the band on both final plant cohorts. "
+               "The estimated out-of-distribution cost difference has an interval spanning zero. "
+               "The increase in minutes outside remained significant after Holm adjustment."),
+        "T3": (f'The saving against PID was {-changes["PID"]:.2f}% compared with {-archive["PID"]:.2f}% in the archive. '
+               f'The premium over true-plant MPC fell from {archive["MPC (known plant)"]:.2f}% to '
+               f'{changes["Oracle MPC"]:.2f}%. The scenarios and MPC calibration differ across these studies.'),
+        "T4": (f'Stress tariff success was {success("tariff", "robustness_final_v3", stress):.2%} for the learned '
+               f'comfort penalty versus {success("tariff", "robustness_final_v3", "PID"):.2%} for PID. '
+               f'The learned policy cost {status["T4"]["cost_difference"]:.2f} units more per scenario.'),
+        "T5": (f'The algorithm comparison includes {budget["training_runs"]} full runs at '
+               f'{budget["transitions_per_run"]:,} transitions per run. Validation selected {primary}.'),
+        "T6": ("The repository retains the archived smoke and pilot files. "
+               "[Retention candidates](../results/v3/deletion_candidates.csv) await review."),
+    }
+
+
 def render(lock, status, before, after, verification):
+    rows = read_csv(FINAL / "per_seed.csv")
+    notes = target_notes(lock, status, before, rows)
     lines = [
         "# V3 final results", "",
         "Final controllers were locked using validation before replaying the frozen holdouts. The archive and final scenarios "
@@ -126,19 +160,22 @@ def render(lock, status, before, after, verification):
         archive = [(float(old[f"ppo_seed_{side}"]) - float(old["baseline_mean"])) * scale for side in ("min", "max")]
         lines.append(f'| {target} | {label} on {split} | {baseline} | {contrast(old, rate)} | '
                      f'{archive[0]:+.2f} to {archive[1]:+.2f} | {contrast(new, rate)} | '
-                     f'{bounds[0]:+.2f} to {bounds[1]:+.2f} | {new["scenarios"]} | {float(new["p_holm"]):.4g} |')
+                     f'{bounds[0]:+z.2f} to {bounds[1]:+z.2f} | {new["scenarios"]} | {float(new["p_holm"]):.4g} |')
     lines.extend(("", "Differences are learned policy minus reference. Positive success differences favor the learned policy. "
                   "Negative cost and comfort-violation differences favor the learned policy. Success differences are in percentage points. "
                   "Seed ranges are the minimum and maximum differences from the reference. Scenario bootstrap intervals keep the seeds together.",
                   "", "## Target decisions", ""))
     for name, item in status.items():
-        lines.append(f'- **{name} {"met" if item["met"] else "not met"}.** See the target evidence.')
+        lines.append(f'- **{name} {"met" if item["met"] else "not met"}.** {notes[name]}')
     incumbent = next(row for row in after if row["split"] == "test_final_v3"
                      and row["candidate"] == lock["nominal_primary_selection"]
                      and row["baseline"] == "Archived tariff PPO" and row["metric"] == "cost")
     lines.extend(("", "On the same nominal holdout scenarios and training seeds, the primary policy's "
                   f'cost difference against the archived PPO was {contrast(incumbent, False)} '
-                  f'(95% scenario-cluster interval, Holm-adjusted p = {float(incumbent["p_holm"]):.4g}).'))
+                  f'(95% scenario-cluster interval, Holm-adjusted p = {float(incumbent["p_holm"]):.4g}). '
+                  'The unadjusted bootstrap interval concerns a mean difference. The signed-rank test uses ranks '
+                  f'and its p-value accounts for {len(after)} final comparisons. The matched improvement does '
+                  'not clear the adjusted significance threshold.'))
     lines.extend(("", f'The confirmation reached the validation threshold in '
                       f'{status["T1"]["confirmation_seeds_at_least_90_percent"]} seeds. The final goal test recorded '
                       f'{status["T1"]["catastrophic_test_failures"]} catastrophic learned-policy episodes.', "",
@@ -153,8 +190,12 @@ def render(lock, status, before, after, verification):
                   "- [Target evidence](../results/v3/final/target_status.json)",
                   "- [Archived paired reference intervals](../results/v3/target_baseline_intervals.csv)",
                   "- [Build verification](../results/v3/build_verification.json)",
+                  "- [Full training run audit](../results/v3/training_audit.csv)",
+                  "- [Episode ledger and statistics audit](../results/v3/release_audit.json)",
+                  "- [Dashboard tariff checks](../results/v3/dashboard_tariff_matrix.csv)",
+                  "- [Notebook execution](../results/v3/notebook_checks.csv)",
                   "- [Manual verification checklist](Manual_Verification_Checklist.md)", ""))
-    lines.extend(final_metrics(read_csv(FINAL / "per_seed.csv")))
+    lines.extend(final_metrics(rows))
     lines.extend(algorithm_table())
     return "\n".join(lines)
 

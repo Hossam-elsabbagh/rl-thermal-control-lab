@@ -281,5 +281,11 @@ regenerated. Keep those local or attach an appropriate versioned release asset
 after confirming which artifacts are needed for independent reproduction.
 [The size report](../results/v3/size_report.csv) and
 [candidate list](../results/v3/deletion_candidates.csv) record what to review.
+Regenerate them with `python -m scripts.size_report_v3`. Entries marked
+**keep frozen** are inherited checkpoint directories. The local SAC buffer
+estimate excludes the latest and validation-selected checkpoints and any
+recovery points named in the interruption record. Removing a replay buffer
+would prevent resuming that particular intermediate state. The inventory
+command never removes files.
 Team-side mentor, independent-machine and live Colab checks are in the
 [manual checklist](Manual_Verification_Checklist.md).

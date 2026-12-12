@@ -11,25 +11,25 @@ Final controllers were locked using validation before replaying the frozen holdo
 | T2 | Minutes outside on ood_final_v3 | PID | +27.48 [+14.22, +42.98] | +6.31 to +52.33 | +58.58 [+33.32, +87.25] | +22.49 to +107.87 | 40 | 0.0001531 |
 | T3 | Tariff cost on test_final_v3 | PID | -5.08 [-6.55, -3.59] | -6.10 to -3.37 | -3.17 [-4.19, -2.17] | -3.64 to -2.69 | 32 | 4.407e-06 |
 | T3 | Tariff cost on test_final_v3 | Oracle MPC | +8.00 [+7.28, +8.62] | +6.97 to +9.71 | +5.72 [+5.30, +6.16] | +5.25 to +6.20 | 32 | 3.586e-08 |
-| T4 | Tariff success on robustness_final_v3 | PID | -24.00 pp [-37.33, -11.33] | -30.00 to -10.00 | -10.50 pp [-17.50, -4.50] | -22.50 to -0.00 | 40 | 0.04492 |
+| T4 | Tariff success on robustness_final_v3 | PID | -24.00 pp [-37.33, -11.33] | -30.00 to -10.00 | -10.50 pp [-17.50, -4.50] | -22.50 to +0.00 | 40 | 0.04492 |
 | T4 | Tariff cost on robustness_final_v3 | PID | -5.17 [-7.28, -3.24] | -6.47 to -2.38 | +9.24 [+6.24, +12.14] | +1.70 to +11.32 | 40 | 0.0001364 |
 
 Differences are learned policy minus reference. Positive success differences favor the learned policy. Negative cost and comfort-violation differences favor the learned policy. Success differences are in percentage points. Seed ranges are the minimum and maximum differences from the reference. Scenario bootstrap intervals keep the seeds together.
 
 ## Target decisions
 
-- **T1 not met.** See the target evidence.
-- **T2 not met.** See the target evidence.
-- **T3 not met.** See the target evidence.
-- **T4 not met.** See the target evidence.
-- **T5 met.** See the target evidence.
-- **T6 not met.** See the target evidence.
+- **T1 not met.** Goal success was 37.50% for the confirmed policy and 100.00% for PID. On stress scenarios the rates were 27.00% and 100.00%, respectively.
+- **T2 not met.** Curriculum PPO cost more than PID and spent longer outside the band on both final plant cohorts. The estimated out-of-distribution cost difference has an interval spanning zero. The increase in minutes outside remained significant after Holm adjustment.
+- **T3 not met.** The saving against PID was 9.91% compared with 12.82% in the archive. The premium over true-plant MPC fell from 30.16% to 24.82%. The scenarios and MPC calibration differ across these studies.
+- **T4 not met.** Stress tariff success was 72.00% for the learned comfort penalty versus 82.50% for PID. The learned policy cost 9.24 units more per scenario.
+- **T5 met.** The algorithm comparison includes 25 full runs at 500,000 transitions per run. Validation selected frozen_ppo_12.
+- **T6 not met.** The repository retains the archived smoke and pilot files. [Retention candidates](../results/v3/deletion_candidates.csv) await review.
 
-On the same nominal holdout scenarios and training seeds, the primary policy's cost difference against the archived PPO was -0.37 [-0.62, -0.12] (95% scenario-cluster interval, Holm-adjusted p = 0.6944).
+On the same nominal holdout scenarios and training seeds, the primary policy's cost difference against the archived PPO was -0.37 [-0.62, -0.12] (95% scenario-cluster interval, Holm-adjusted p = 0.6944). The unadjusted bootstrap interval concerns a mean difference. The signed-rank test uses ranks and its p-value accounts for 88 final comparisons. The matched improvement does not clear the adjusted significance threshold.
 
 The confirmation reached the validation threshold in 0 seeds. The final goal test recorded 100 catastrophic learned-policy episodes.
 
-The verification snapshot at ec800f4 contains 89 local pytest tests. Its GitHub links identify the platform and Docker jobs. Size reduction remains pending review of the retention candidates.
+The verification snapshot at 1ff9cbf contains 93 local pytest tests. Its GitHub links identify the platform and Docker jobs. Size reduction remains pending review of the retention candidates.
 
 - [Algorithm and forecast learning curves](../results/v3/algorithms_500000_curves.csv)
 - [Algorithm validation per seed](../results/v3/algorithms_500000_validation_per_seed.csv)
@@ -39,6 +39,10 @@ The verification snapshot at ec800f4 contains 89 local pytest tests. Its GitHub 
 - [Target evidence](../results/v3/final/target_status.json)
 - [Archived paired reference intervals](../results/v3/target_baseline_intervals.csv)
 - [Build verification](../results/v3/build_verification.json)
+- [Full training run audit](../results/v3/training_audit.csv)
+- [Episode ledger and statistics audit](../results/v3/release_audit.json)
+- [Dashboard tariff checks](../results/v3/dashboard_tariff_matrix.csv)
+- [Notebook execution](../results/v3/notebook_checks.csv)
 - [Manual verification checklist](Manual_Verification_Checklist.md)
 
 ## Cost and comfort on the final scenarios
