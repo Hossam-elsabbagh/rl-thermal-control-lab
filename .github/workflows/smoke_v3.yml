@@ -19,6 +19,9 @@ jobs:
           cache-dependency-path: requirements-lock.txt
       - run: python -m pip install --requirement requirements-lock.txt
       - run: python -m scripts.reproduce_v3 --smoke
+      - name: Verify the released scenarios, metrics and paired tests
+        if: ${{ hashFiles('results/v3/final/release_hashes.json') != '' }}
+        run: python -m scripts.audit_release_v3
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 25

@@ -127,6 +127,11 @@ SAC runs are scheduled early in the algorithm stage because they take the
 longest on this CPU. The [SAC resume check](../results/v3/sac_resume_verification.json)
 records the initial checkpoint failure and recovery. On resume, the optimizer
 and replay buffer are restored and the simulator starts a fresh episode.
+The [interruption record](../results/v3/training_interruptions.json) includes the
+saved SAC replay and policy hashes for the two runs interrupted by a restart.
+The timing tables count work through saved checkpoints. Discarded partial
+windows and downtime are excluded. A resumed trajectory can change because
+new episodes and random streams start after restoration.
 
 | Workflow | Windows PowerShell | Linux |
 | --- | --- | --- |
@@ -199,6 +204,11 @@ training windows with `python -m scripts.goal_training_windows_v3`. Use
 After final publication, `python -m scripts.final_evaluation_v3 --verify-published`
 checks the release tables, frozen scenarios and locked policy files without
 opening simulator episodes. JSON hashes use LF line endings on both platforms.
+Run `python -m scripts.audit_release_v3` to verify the complete scenario,
+controller and seed grid, both success rules, the per-seed aggregates,
+paired tests and target decisions. The release machine also runs
+`python -m scripts.audit_release_v3 --ledger` to compare against the local
+SQLite record of episode attempts. All these checks reuse recorded outcomes.
 The complete reproduction script verifies these published measurements when
 run from a released checkout.
 

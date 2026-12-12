@@ -58,17 +58,24 @@ def contrast(row, rate):
 def algorithm_table():
     validation = read_csv(OUT / "algorithms_500000_validation_per_seed.csv")
     replay = read_csv(OUT / "algorithms_500000_archived_per_seed.csv")
+    comparisons = read_csv(OUT / "algorithms_500000_archived_comparisons.csv")
     selection = read_json(OUT / "algorithms_500000_selection.json")
     lines = ["## Algorithm and forecast comparison", "",
-             "| Policy | Validation cost, mean [seed range] | Archive cost | Archive minutes outside | Archive success | Training minutes per seed, mean |",
-             "| --- | ---: | ---: | ---: | ---: | ---: |"]
+             "| Policy | Validation cost [seed range] | Archive cost | Archive cost vs PID [95% CI] | Archive minutes outside | Archive success | Mean training minutes per seed |",
+             "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for name in selection["variants"]:
         val = [row for row in validation if row["variant"] == name]
         tested = [row for row in replay if row["controller"] == name and row["supervised"] == "False"]
         costs = [float(row["cost"]) for row in val]
         success = sum(int(row["tariff_rule_successes"]) for row in tested) / sum(int(row["scenarios"]) for row in tested)
+        comp = next(r for r in comparisons if r["supervised"] == "False" and r["candidate"] == name
+                    and r["baseline"] == "PID" and r["metric"] == "cost")
+        # Archive exports order the two controllers in the opposite direction.
+        diff = -float(comp["difference_baseline_minus_candidate"])
+        low, high = -float(comp["ci95_upper"]), -float(comp["ci95_lower"])
         lines.append(f'| {name} | {mean(costs):.2f} [{min(costs):.2f}, {max(costs):.2f}] | '
                      f'{mean(float(row["cost"]) for row in tested):.2f} | '
+                     f'{diff:+.2f} [{low:+.2f}, {high:+.2f}] | '
                      f'{mean(float(row["minutes_outside"]) for row in tested):.2f} | {success:.1%} | '
                      f'{mean(float(row["seconds"]) for row in val) / 60:.1f} |')
     lines.extend(("", f'Validation selected **{selection["variant"]}** for the nominal algorithm comparison. '
@@ -76,8 +83,32 @@ def algorithm_table():
                   f'{len(selection["seeds"])} seeds. Runtime measures elapsed training and validation through the '
                   'saved checkpoints. Concurrent workers shared the CPU. Archive outcomes are exploratory. '
                   '[Per-seed validation](../results/v3/algorithms_500000_validation_per_seed.csv), '
-                  '[per-seed archive outcomes](../results/v3/algorithms_500000_archived_per_seed.csv).', ""))
+                  '[per-seed archive outcomes](../results/v3/algorithms_500000_archived_per_seed.csv), '
+                  '[paired tests](../results/v3/algorithms_500000_archived_comparisons.csv), '
+                  '[interrupted runs and recovery](../results/v3/training_interruptions.json).', "",
+                  "![Validation performance over training with seed intervals](../results/v3/algorithms_500000_curves.png)", ""))
     return lines
+
+
+def final_metrics(rows):
+    """Separate spending, band violations and center tracking, including classical policies."""
+    lines = ["## Cost and comfort on the final scenarios", "",
+             "Each row averages seed means on the same scenarios with supervision disabled. "
+             "Costs are in tariff units. A controller that stops early can incur less cost. "
+             "Consult the completion and comfort outcomes alongside spending.", "",
+             "| Split | Controller | Cost | kWh | Minutes outside | Study success | Tariff success | Catastrophic |",
+             "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    grouped = {}
+    for row in rows:
+        if row["task"] == "tariff":
+            grouped.setdefault((row["split"], row["controller"]), []).append(row)
+    for (split, name), records in grouped.items():
+        def value(metric):
+            return mean(float(r[metric]) for r in records)
+        lines.append(f'| {split} | {name} | {value("cost"):.2f} | {value("kwh"):.2f} | '
+                     f'{value("minutes_outside"):.2f} | {value("study_rule_success"):.2%} | '
+                     f'{value("tariff_rule_success"):.2%} | {value("catastrophic"):.2%} |')
+    return lines + [""]
 
 
 def render(lock, status, before, after, verification):
@@ -86,16 +117,19 @@ def render(lock, status, before, after, verification):
         "Final controllers were locked using validation before replaying the frozen holdouts. The archive and final scenarios "
         "are distinct. Their before-and-after contrasts describe the two studies. The matched incumbent comparison below uses the same scenarios.",
         "",
-        "| Target | Metric and final split | Reference | Archived difference [95% CI] | Final difference [95% CI] | Final seed range of differences | Final scenarios | Holm adjusted p |",
-        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |",
+        "| Target | Metric and final split | Reference | Archived difference [95% CI] | Archived seed range | Final difference [95% CI] | Final seed range | Final scenarios | Holm adjusted p |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for target, label, split, baseline, rate, old, new in table_rows(lock, before, after):
         scale = 100 if rate else 1
         bounds = [float(new[f"seed_{side}_difference"]) * scale for side in ("min", "max")]
-        lines.append(f'| {target} | {label} on {split} | {baseline} | {contrast(old, rate)} | {contrast(new, rate)} | '
+        archive = [(float(old[f"ppo_seed_{side}"]) - float(old["baseline_mean"])) * scale for side in ("min", "max")]
+        lines.append(f'| {target} | {label} on {split} | {baseline} | {contrast(old, rate)} | '
+                     f'{archive[0]:+.2f} to {archive[1]:+.2f} | {contrast(new, rate)} | '
                      f'{bounds[0]:+.2f} to {bounds[1]:+.2f} | {new["scenarios"]} | {float(new["p_holm"]):.4g} |')
     lines.extend(("", "Differences are learned policy minus reference. Positive success differences favor the learned policy. "
-                  "Negative cost and comfort-violation differences favor the learned policy. Success differences are in percentage points.",
+                  "Negative cost and comfort-violation differences favor the learned policy. Success differences are in percentage points. "
+                  "Seed ranges are the minimum and maximum differences from the reference. Scenario bootstrap intervals keep the seeds together.",
                   "", "## Target decisions", ""))
     for name, item in status.items():
         lines.append(f'- **{name} {"met" if item["met"] else "not met"}.** See the target evidence.')
@@ -120,21 +154,71 @@ def render(lock, status, before, after, verification):
                   "- [Archived paired reference intervals](../results/v3/target_baseline_intervals.csv)",
                   "- [Build verification](../results/v3/build_verification.json)",
                   "- [Manual verification checklist](Manual_Verification_Checklist.md)", ""))
+    lines.extend(final_metrics(read_csv(FINAL / "per_seed.csv")))
     lines.extend(algorithm_table())
     return "\n".join(lines)
 
 
-def link_documentation():
+def headline(lock, pairs, link):
+    primary = lock["nominal_primary_selection"]
+    costs = {r["baseline"]: r for r in pairs if r["split"] == "test_final_v3"
+             and r["candidate"] == primary and r["metric"] == "cost"}
+    def gap(group, split):
+        name = lock["groups"][group]["policies"][0]["variant"]
+        row = next(r for r in pairs if r["split"] == split and r["candidate"] == name
+                   and r["metric"] == "successful" and r["baseline"] == "PID")
+        return 100 * float(row["ppo_minus_baseline"])
+    return (
+        "## V3 locked evaluation\n\n"
+        f'On {costs["PID"]["scenarios"]} nominal tariff scenarios, **{primary}** had a mean cost change of '
+        f'{float(costs["PID"]["percent_change"]):+.2f}% versus PID, '
+        f'{float(costs["Nominal MPC"]["percent_change"]):+.2f}% versus nominal MPC and '
+        f'{float(costs["Oracle MPC"]["percent_change"]):+.2f}% versus true-plant MPC. '
+        f'Compared with PID, goal success differed by {gap("goal", "test_final_v3"):+.2f} percentage points '
+        f'and stress tariff success by {gap("stress", "robustness_final_v3"):+.2f} points.\n\n'
+        f'[Final results]({link}) include paired intervals, seed ranges, cost and comfort by controller, '
+        'and the outcomes of all project targets. These runs used a synthetic single-zone simulator with supervision off. '
+        'Real equipment has yet to be tested. Earlier studies and development replays are separate from this evaluation.'
+    )
+
+
+def insert_headline(source, text):
+    start, end = "<!-- v3-results -->", "<!-- /v3-results -->"
+    block = f"{start}\n{text}\n{end}"
+    if start in source:
+        prefix, remainder = source.split(start, 1)
+        _, suffix = remainder.split(end, 1)
+        return prefix + block + suffix
+    title, body = source.split("\n", 1)
+    return f"{title}\n\n{block}\n\n{body.lstrip()}"
+
+
+def link_documentation(lock, pairs):
     files = ("README.md", "docs/Technical_Report.md", "docs/Mathematical_Background.md",
-             "docs/Experimental_Results.md", "docs/User_Guide.md", "docs/Oral_Defense.md")
+             "docs/Experimental_Results.md", "docs/User_Guide.md")
     for name in files:
         path = ROOT / name
         link = "docs/V3_Final_Results.md" if name == "README.md" else "V3_Final_Results.md"
         paragraph = (f"[Locked V3 holdout results]({link}) give the target decisions, paired confidence intervals "
                      "and seed ranges from the frozen holdouts.")
         source = path.read_text(encoding="utf-8")
-        if paragraph not in source:
-            path.write_text(source.rstrip() + "\n\n" + paragraph + "\n", encoding="utf-8", newline="\n")
+        if name in ("README.md", "docs/Technical_Report.md", "docs/Experimental_Results.md"):
+            source = insert_headline(source, headline(lock, pairs, link))
+            source = source.replace(" The final holdout is reserved for the locked run.", "")
+            source = source.replace("## Abstract\n", "## Original study abstract\n")
+            source = source.replace("## Full training\n", "## Original study training\n")
+            source = source.replace("## Goal challenge\n", "## Goal challenge in the original dashboard\n")
+            if name == "README.md" and "<!-- v3-goal -->" not in source:
+                reward = read_json(OUT / "rl_equation_constants.json")
+                intro = ("<!-- v3-goal -->\nFor the confirmed V3 policy, select **Goal challenge** and "
+                         f'**Time penalty**. A safe waiting step earns {reward["safe_waiting_reward"]}, '
+                         f'an unsafe step earns {reward["unsafe_reward"]:g}, and winning earns '
+                         f'{reward["terminal_goal_reward"]:+g}. The table below describes the original reward.\n\n')
+                heading = "## Goal challenge in the original dashboard\n\n"
+                source = source.replace(heading, heading + intro, 1)
+        elif paragraph not in source:
+            source = source.rstrip() + "\n\n" + paragraph + "\n"
+        path.write_text(source, encoding="utf-8", newline="\n")
 
 
 def write_defense(lock, status):
@@ -230,7 +314,7 @@ def main():
                     read_csv(OUT / "target_baseline_intervals.csv"), read_csv(FINAL / "paired_comparisons.csv"),
                     read_json(OUT / "build_verification.json"))
     DEST.write_text(report, encoding="utf-8", newline="\n")
-    link_documentation()
+    link_documentation(read_json(FINAL / "evaluation_lock.json"), read_csv(FINAL / "paired_comparisons.csv"))
     write_defense(read_json(FINAL / "evaluation_lock.json"), read_json(status))
     print(f"Wrote {DEST.relative_to(ROOT)}.")
 

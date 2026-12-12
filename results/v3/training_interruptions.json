@@ -1,0 +1,119 @@
+{
+  "interrupted_processes": [
+    {
+      "module_and_arguments": [
+        "scripts.train_tariff_v3",
+        "--resume",
+        "--variant",
+        "randomized_history",
+        "--variant",
+        "randomized_recurrent",
+        "--variant",
+        "randomized_identification",
+        "--variant",
+        "randomized_curriculum",
+        "--variant",
+        "randomized_reference"
+      ],
+      "seconds": 8433.892035199999,
+      "exit_code": 4294967295
+    },
+    {
+      "module_and_arguments": [
+        "scripts.train_tariff_v3",
+        "--variant",
+        "frozen_residual_ff",
+        "--seed",
+        "101",
+        "--resume"
+      ],
+      "seconds": 178.8761413999964,
+      "exit_code": 1073807364
+    },
+    {
+      "module_and_arguments": [
+        "scripts.train_tariff_v3",
+        "--variant",
+        "frozen_bc_mpc",
+        "--seed",
+        "29",
+        "--resume"
+      ],
+      "seconds": 70.50560229999974,
+      "exit_code": 1073807364
+    },
+    {
+      "module_and_arguments": [
+        "scripts.train_tariff_v3",
+        "--variant",
+        "frozen_sac_24",
+        "--seed",
+        "101",
+        "--resume"
+      ],
+      "seconds": 2220.4761318999954,
+      "exit_code": 1073807364
+    },
+    {
+      "module_and_arguments": [
+        "scripts.train_tariff_v3",
+        "--variant",
+        "frozen_sac_24",
+        "--seed",
+        "71",
+        "--resume"
+      ],
+      "seconds": 2224.896656100005,
+      "exit_code": 1073807364
+    },
+    {
+      "module_and_arguments": [
+        "scripts.train_tariff_v3",
+        "--variant",
+        "frozen_recurrent",
+        "--seed",
+        "29",
+        "--resume"
+      ],
+      "seconds": 33.46914670000115,
+      "exit_code": 1073807364
+    },
+    {
+      "module_and_arguments": [
+        "scripts.train_tariff_v3",
+        "--smoke",
+        "--variant",
+        "frozen_recurrent",
+        "--seed",
+        "47",
+        "--resume"
+      ],
+      "seconds": 1.386249700000917,
+      "exit_code": 3221226091
+    }
+  ],
+  "sac_resume_points": [
+    {
+      "seed": 71,
+      "saved_transitions": 100000,
+      "checkpoint": "models/v3/tariff/candidate_500000/frozen_sac_24/seed_71/steps_0100000",
+      "training_seconds_through_checkpoint": 1897.4754384999978,
+      "sha256": {
+        "resume_replay.pkl.gz": "60c49e4988986273f9ee76b2d7152330d12a9a57fa144e3de41acd479c8d8586",
+        "policy.zip": "1b3f820facabbeaa016be75728a7bb84e4d922a1355ce17f75ff2f9046f25c0d"
+      }
+    },
+    {
+      "seed": 101,
+      "saved_transitions": 100000,
+      "checkpoint": "models/v3/tariff/candidate_500000/frozen_sac_24/seed_101/steps_0100000",
+      "training_seconds_through_checkpoint": 1895.7712241000045,
+      "sha256": {
+        "resume_replay.pkl.gz": "5d311a146e68ca7bce6ba834339f784b9daa8c37476737e9d616f76ff571c205",
+        "policy.zip": "ae52a7788efe984e5ba2ac054b75080213aaa41d7dbf8126951c3833fd25d74b"
+      }
+    }
+  ],
+  "recovery": "Resume with restored policy, optimizer and replay buffer. Fresh simulator episodes and random streams can change subsequent training. CPU time reported in training tables counts saved segments through validation and excludes interrupted partial windows.",
+  "command": "python -m scripts.reproduce_v3 --stage algorithms --jobs 3"
+}
