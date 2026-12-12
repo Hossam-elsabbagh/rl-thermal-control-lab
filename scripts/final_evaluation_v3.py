@@ -2,7 +2,7 @@
 import argparse
 import csv
 from dataclasses import asdict
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 import json
 import sqlite3
 from statistics import mean
@@ -33,6 +33,8 @@ BUDGET = 500_000
 SEEDS = (11, 29, 47, 71, 101)
 SOURCE = ROOT / "results/v3"
 INCUMBENT = "Archived tariff PPO"
+RELEASE_FILES = ("evaluation_lock.json", "goal_episodes.csv", "tariff_episodes.csv", "per_seed.csv",
+                 "paired_comparisons.csv", "target_status.json")
 
 
 def json_file(path):
@@ -40,8 +42,27 @@ def json_file(path):
 
 
 def sha(path):
+    if path.suffix == ".json":
+        # Git checks out JSON as LF. Windows-generated records can contain CRLF.
+        return sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     with path.open("rb") as handle:
         return file_digest(handle, "sha256").hexdigest()
+
+
+def verify_published():
+    expected = json_file(OUT / "release_hashes.json")
+    actual = {name: sha(OUT / name) for name in RELEASE_FILES}
+    if actual != expected:
+        raise ValueError("A published final measurement or report differs from its release digest.")
+    lock = json_file(OUT / "evaluation_lock.json")
+    if lock["scenarios"] != verify():
+        raise ValueError("The frozen scenario manifest differs from the final evaluation lock.")
+    for group in lock["groups"].values():
+        for row in [*group["policies"], *group.get("reference_policies", ())]:
+            checkpoint = ROOT / row["checkpoint"]
+            if any(sha(checkpoint / name) != value for name, value in row["files_sha256"].items()):
+                raise ValueError(f"Published checkpoint changed: {row['checkpoint']}")
+    print("Verified the published final measurements, frozen inputs and locked policies.")
 
 
 def full_selection(file):
@@ -365,8 +386,14 @@ def target_outcomes(results, lock):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check-readiness", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check-readiness", action="store_true")
+    mode.add_argument("--verify-published", action="store_true",
+                      help="Check released files without running simulator episodes.")
     args = parser.parse_args()
+    if args.verify_published:
+        verify_published()
+        return
     try:
         locked = preparation()
     except (OSError, ValueError) as error:
@@ -399,6 +426,8 @@ def main():
     write_rows(OUT / "paired_comparisons.csv", final_comparisons(rows))
     (OUT / "target_status.json").write_text(json.dumps(target_outcomes(results, current), indent=2) + "\n",
                                             encoding="utf-8")
+    digests = {name: sha(OUT / name) for name in RELEASE_FILES}
+    (OUT / "release_hashes.json").write_text(json.dumps(digests, indent=2) + "\n", encoding="utf-8")
     print(f"Final ledger contains {len(rows)} distinct controller operating points and scenarios.")
 
 

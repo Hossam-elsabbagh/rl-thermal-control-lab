@@ -164,6 +164,18 @@ catastrophic endings, excess time outside the band and stress category.
 
 ### Artifact retention
 
+The confirmation diagnostics and raw episode returns are available as gzip files.
+The [confirmation log manifest](../results/v3/goal_confirmation_log_manifest.csv)
+records SHA-256 digests and byte counts for both representations. Rebuild the
+training windows with `python -m scripts.goal_training_windows_v3`. Use
+`--archive-confirmation-logs` to check or regenerate the compressed copies.
+
+After final publication, `python -m scripts.final_evaluation_v3 --verify-published`
+checks the release tables, frozen scenarios and locked policy files without
+opening simulator episodes. JSON hashes use LF line endings on both platforms.
+The complete reproduction script verifies these published measurements when
+run from a released checkout.
+
 Keep frozen artifacts in their existing paths. Publish small validation
 summaries, paired comparisons and example figures with the branch. The raw
 v3 smoke, intermediate checkpoint, replay-buffer and notebook outputs can be

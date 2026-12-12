@@ -1,6 +1,6 @@
 import pytest
 
-from scripts.final_evaluation_v3 import EpisodeLedger, INCUMBENT, SOURCE, final_comparisons, full_selection
+from scripts.final_evaluation_v3 import EpisodeLedger, INCUMBENT, SOURCE, final_comparisons, full_selection, sha
 from scripts.tariff_report_v3 import success_rules
 
 
@@ -55,3 +55,12 @@ def test_final_learned_reference_pairs_the_same_training_seed():
 def test_final_gate_accepts_published_goal_and_randomized_selection_formats():
     assert full_selection(SOURCE / "goal_selection.json").startswith("goal_")
     assert full_selection(SOURCE / "randomized_selection.json").startswith("randomized_")
+
+
+def test_final_digests_are_checkout_portable_and_preserve_binary_policy_bytes(tmp_path):
+    for suffix, equal in ((".json", True), (".zip", False)):
+        path = tmp_path / ("artifact" + suffix)
+        path.write_bytes(b"one\r\ntwo\r\n")
+        windows = sha(path)
+        path.write_bytes(b"one\ntwo\n")
+        assert (windows == sha(path)) is equal

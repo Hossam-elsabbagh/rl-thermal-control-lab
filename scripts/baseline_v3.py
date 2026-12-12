@@ -1,12 +1,14 @@
 """Recompute the v3 starting point without modifying the archived releases."""
 import csv
 import json
+import subprocess
 from collections import Counter, defaultdict
 from statistics import mean
 
 from environment.scenarios import ROOT
 
 OUTPUT = ROOT / "results" / "v3"
+BASELINE_COMMIT = "1d572eda6f889b2c832263734e264badc80df74d"
 
 
 def read(relative):
@@ -70,13 +72,18 @@ def timings():
 
 def disk_usage():
     # Scope is the Git tree plus the Git object database, not local venvs and caches.
-    import subprocess
-    files = subprocess.check_output(["git", "ls-tree", "-rz", "--name-only", "improve-rl"], cwd=ROOT)
-    tracked = [ROOT / name.decode() for name in files.split(b"\0") if name]
-    return {"tracked_worktree_bytes": sum(path.stat().st_size for path in tracked),
-            "git_directory_bytes": sum(path.stat().st_size for path in (ROOT / ".git").rglob("*") if path.is_file()),
-            "tracked_results_bytes": sum(path.stat().st_size for path in tracked
-                                         if path.relative_to(ROOT).parts[0] == "results")}
+    tree = subprocess.check_output(["git", "ls-tree", "-rlz", BASELINE_COMMIT], cwd=ROOT)
+    blobs = {}
+    for entry in tree.split(b"\0"):
+        if entry:
+            metadata, name = entry.split(b"\t", 1)
+            blobs[name] = int(metadata.split()[-1])
+    git_dir = ROOT / subprocess.check_output(["git", "rev-parse", "--git-common-dir"],
+                                              cwd=ROOT, text=True).strip()
+    return {"tracked_worktree_bytes": sum(blobs.values()),
+            "git_directory_bytes": sum(path.stat().st_size for path in git_dir.rglob("*") if path.is_file()),
+            "tracked_results_bytes": sum(size for name, size in blobs.items() if name.startswith(b"results/")),
+            "source_commit": BASELINE_COMMIT, "scope": "Git blob bytes in the original tree; Git directory on this machine"}
 
 
 def snapshot():

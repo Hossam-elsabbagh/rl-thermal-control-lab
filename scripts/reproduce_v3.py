@@ -97,12 +97,16 @@ def goal():
     choice = json.loads((ROOT / "results/v3/goal_selection.json").read_text())["variant"]
     run("scripts.train_goal_v3", "--stage", "confirm", "--variant", choice, "--resume")
     run("scripts.goal_report_v3", "--evaluate-confirmation")
+    run("scripts.goal_evidence_v3")
+    run("scripts.goal_training_windows_v3")
 
 
 def cross_plant():
     train("scripts.train_tariff_v3", ("randomized_oracle",))
+    run("scripts.plant_oracle_audit_v3")
     train("scripts.train_tariff_v3", CROSS_PLANT)
     run("scripts.check_forecast_features_v3")
+    run("scripts.tariff_report_v3", "--validation-progress")
     run("scripts.tariff_report_v3", "--evaluate", "--sensitivity")
 
 
@@ -150,6 +154,9 @@ def main():
     else:
         print("The full CPU schedule can exceed a day. Each training job prints its estimate and saves checkpoints.",
               flush=True)
+        published = (ROOT / "results/v3/final/release_hashes.json").is_file()
+        if published:
+            run("scripts.final_evaluation_v3", "--verify-published")
         run("scripts.baseline_v3")
         run("pytest", "-q")
         run("scripts.final_splits_v3", "--verify")
@@ -162,7 +169,10 @@ def main():
         run("scripts.check_dashboard_v3")
         run("scripts.size_report_v3")
         run("scripts.thermal_audit_v3")
-        run("scripts.final_evaluation_v3")
+        if published:
+            run("scripts.final_evaluation_v3", "--verify-published")
+        else:
+            run("scripts.final_evaluation_v3")
         run("scripts.render_final_docs_v3")
         run("pytest", "-q")
 
