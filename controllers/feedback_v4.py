@@ -65,7 +65,7 @@ class Feedback:
         if self.name in ("dispatch","tracking","reserve","buffer"):
             from controllers.adaptive_v4 import dispatch
             return dispatch(self,b)
-        if self.name in ("history","rls","hybrid","curriculum"):
+        if self.name in ("history","rls","hybrid","curriculum","dual","conservative","shield","handover"):
             from controllers.adaptive_v4 import adaptive
             return adaptive(self,b)
         if self.name in ("PID","Feed-forward PID"):

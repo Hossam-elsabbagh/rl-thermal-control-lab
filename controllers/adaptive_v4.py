@@ -72,11 +72,18 @@ def adaptive(ctl,b):
         cmd = np.where(abs(free-22)<edge,0.,raw)
         cmd = np.where(pre>0,feedback*(aim-temp)-ff*drift/np.maximum(.5,obs.response),cmd)
         cmd = np.where(abs(temp-22)>1.85,feedback*(22.-temp)-drift/obs.response,cmd)
-        if ctl.name in ("hybrid","curriculum"):
+        if ctl.name in ("hybrid","curriculum","handover","dual","conservative","shield"):
             mix = np.clip(blend-.15,.35,.9)
             cmd = mix*cmd+(1.-mix)*pid
     ctl.previous = temp
     requested = np.clip(cmd,b.u-rate,b.u+rate).clip(-1,1)
+    if ctl.name=="handover":
+        requested = np.where((abs(temp-22)>1.65)|~b.valid,pid,requested)
+    if ctl.name=="shield":
+        passive = temp+(220.*(a-temp)+l)*.000164
+        low,high = (20.5-passive)/.000164,(23.5-passive)/.000164
+        bound = lambda x:x/np.where(x>=0.,5500.,6200.)
+        requested = np.clip(requested,bound(low),bound(high)).clip(-1.,1.)
     obs.record(requested,l)
     return requested
 
