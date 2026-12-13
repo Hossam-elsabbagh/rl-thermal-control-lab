@@ -58,7 +58,16 @@ class Feedback:
             return np.clip(kp*e+ff*feed,-1.,1.)
         return np.clip(raw,b.u-slew,b.u+slew).clip(-1.,1.)
 
+    def pid_step(self,b):
+        return pid_step(self,b.measured,b.valid,b.u,self.gains)
+
     def act(self,b):
+        if self.name in ("dispatch","tracking","reserve","buffer"):
+            from controllers.adaptive_v4 import dispatch
+            return dispatch(self,b)
+        if self.name in ("history","rls","hybrid","curriculum"):
+            from controllers.adaptive_v4 import adaptive
+            return adaptive(self,b)
         if self.name in ("PID","Feed-forward PID"):
             u = pid_step(self,b.measured,b.valid,b.u,self.gains)
             if self.name=="PID":
@@ -158,6 +167,7 @@ def forecasts(b,horizon):
         # Prefix-consistent noisy forecasts. Never expose actual future loads to the controller.
         n = len(bank.cases)
         features = np.zeros((288,n,3))
+        peak_load = np.zeros((288,n))
         prices = np.array([b.tariff.price(k) for k in range(288+horizon)])
         ahead = np.arange(288)[:,None]+np.arange(1,horizon+1)
         ratio = prices[ahead]/prices[:288,None]
@@ -169,9 +179,10 @@ def forecasts(b,horizon):
             L = bank.load[:,j][idx]+rng.normal(0.,b.tariff.load_noise_w,(288,48))[:,:horizon]
             features[:,j,0] = A[:,0]
             features[:,j,1] = L[:,0]
+            peak_load[:,j] = L.max(axis=1)
             demand = (220*(A-22.)+L)
             features[:,j,2] = np.where(ratio.max(axis=1)>1.2,
                 (demand*(ratio>1.2)).sum(1)/np.maximum(1,(ratio>1.2).sum(1)),demand.mean(1))
-        bank.tables[key] = features,lead,ratio.max(axis=1)
-    f,lead,ratio = bank.tables[key]
+        bank.tables[key] = features,lead,ratio.max(axis=1),peak_load
+    f,lead,ratio,bank.future_load = bank.tables[key]
     return *f[i,b.ids].T,lead[i],ratio[i]
