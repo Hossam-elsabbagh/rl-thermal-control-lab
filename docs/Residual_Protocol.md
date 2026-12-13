@@ -47,3 +47,41 @@ replicates, signed-rank tests and Holm correction. Report the seed spread separa
 Audit equipment limits after evaluation using maximum feasible heating and cooling,
 including ramp limits. The resulting bound can certify some failures as unavoidable.
 An inconclusive bound does not establish that a failed episode was controllable.
+
+The new bank contains 80 days per family. The disjointness check uses both seeds and
+scenario fingerprints. In the CSVs, `test` denotes the nominal family and `ood` denotes
+extreme equipment. Use the family-specific V4 baseline settings. The prior GPU weights
+use the earlier search seeds. Only the comparison on development A matches training
+seeds between experiments. The audit pairs scenarios, averaging over each algorithm's
+own seeds first. The bootstrap intervals describe variation across days at those weights.
+
+For reproduction on B, a confirmation seed must lose at most five percentage points
+in tariff success, increase mean cost by at most 5% and add at most ten minutes of
+exposure, relative to the selected search average, in every domain. These are the V4
+tolerances. A failed seed stays in the audit. The cost analysis includes all runs and
+an additional table restricted to scenarios completed by every seed in each comparison.
+The latter table addresses truncated bills, with different subsets possible by comparator.
+
+## Reproduction
+
+Use Python 3.11 with `requirements-lock.txt`. On Windows, replace `python` with
+`.\.venv-v4-clean\Scripts\python.exe` and on Linux use `.venv/bin/python`.
+
+* `python -m scripts.v4_residual_audit freeze` checks the audit archive. On first use
+  in an empty study it generates that archive without running any controllers.
+* Run [the bundled notebook](../notebooks/Thermal_Residual_PPO_T4.ipynb) on Kaggle
+  on two T4 GPUs. Two workers distribute separate seeds across the devices. NumPy
+  integrates the rooms on CPU and PyTorch trains the GRU on CUDA. Each worker
+  checkpoints its optimizer, random states, training curve and multipliers every ten
+  updates and at completion. Resume uses the same working directory and configuration.
+* In an independent output directory, import with
+  `python -m scripts.v4_residual_audit validate --archive "results.zip"`.
+  Imported raw files are immutable. A new training run needs a separate checkout
+  without the previous GPU outputs. GPU kernels and Kaggle's image can change.
+* To check the saved weights, run `python -m scripts.v4_residual_audit validate`.
+  This repeats development inference on CPU, checks selection and reports the maximum
+  absolute CPU versus GPU discrepancy for each metric. It never simulates audit cases.
+* The original evaluator used `python -m scripts.v4_residual_audit audit` once,
+  after validation. A digest lock precedes all trajectories. Never rerun it for the release.
+  Use `python -m scripts.v4_residual_audit tables` to check and summarize cached
+  trajectories. The latter command never calls the simulator.
