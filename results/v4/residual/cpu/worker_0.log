@@ -1,0 +1,75 @@
+search_wide_11_smoke 1 / 1 updates 1.4 s
+search_wide_11 estimate 97.45 seconds
+search_wide_11 10 / 68 updates 5.8 s
+search_wide_11 20 / 68 updates 11.3 s
+search_wide_11 30 / 68 updates 16.6 s
+search_wide_11 40 / 68 updates 21.7 s
+search_wide_11 50 / 68 updates 27.0 s
+search_wide_11 60 / 68 updates 31.8 s
+search_wide_11 68 / 68 updates 35.6 s
+search_wide_47_smoke 1 / 1 updates 0.3 s
+search_wide_47 estimate 19.59 seconds
+search_wide_47 10 / 68 updates 4.9 s
+search_wide_47 20 / 68 updates 9.8 s
+search_wide_47 30 / 68 updates 14.6 s
+search_wide_47 40 / 68 updates 19.4 s
+search_wide_47 50 / 68 updates 24.5 s
+search_wide_47 60 / 68 updates 29.7 s
+search_wide_47 68 / 68 updates 33.6 s
+search_wide_101_smoke 1 / 1 updates 0.2 s
+search_wide_101 estimate 15.37 seconds
+search_wide_101 10 / 68 updates 5.5 s
+search_wide_101 20 / 68 updates 12.2 s
+search_wide_101 30 / 68 updates 17.7 s
+search_wide_101 40 / 68 updates 23.2 s
+search_wide_101 50 / 68 updates 28.4 s
+search_wide_101 60 / 68 updates 33.6 s
+search_wide_101 68 / 68 updates 37.8 s
+search_frequent_11_smoke 1 / 1 updates 0.2 s
+search_frequent_11 estimate 30.53 seconds
+search_frequent_11 10 / 136 updates 3.4 s
+search_frequent_11 20 / 136 updates 7.0 s
+search_frequent_11 30 / 136 updates 10.9 s
+search_frequent_11 40 / 136 updates 14.7 s
+search_frequent_11 50 / 136 updates 18.5 s
+search_frequent_11 60 / 136 updates 22.2 s
+search_frequent_11 70 / 136 updates 25.7 s
+search_frequent_11 80 / 136 updates 29.5 s
+search_frequent_11 90 / 136 updates 33.1 s
+search_frequent_11 100 / 136 updates 36.6 s
+search_frequent_11 110 / 136 updates 39.8 s
+search_frequent_11 120 / 136 updates 43.0 s
+search_frequent_11 130 / 136 updates 46.2 s
+search_frequent_11 136 / 136 updates 48.1 s
+search_frequent_47_smoke 1 / 1 updates 0.2 s
+search_frequent_47 estimate 31.17 seconds
+search_frequent_47 10 / 136 updates 3.2 s
+search_frequent_47 20 / 136 updates 6.3 s
+search_frequent_47 30 / 136 updates 9.5 s
+search_frequent_47 40 / 136 updates 12.7 s
+search_frequent_47 50 / 136 updates 15.9 s
+search_frequent_47 60 / 136 updates 18.9 s
+search_frequent_47 70 / 136 updates 22.2 s
+search_frequent_47 80 / 136 updates 25.4 s
+search_frequent_47 90 / 136 updates 28.3 s
+search_frequent_47 100 / 136 updates 31.2 s
+search_frequent_47 110 / 136 updates 34.1 s
+search_frequent_47 120 / 136 updates 37.2 s
+search_frequent_47 130 / 136 updates 40.1 s
+search_frequent_47 136 / 136 updates 41.8 s
+search_frequent_101_smoke 1 / 1 updates 0.2 s
+search_frequent_101 estimate 27.77 seconds
+search_frequent_101 10 / 136 updates 2.9 s
+search_frequent_101 20 / 136 updates 5.8 s
+search_frequent_101 30 / 136 updates 8.7 s
+search_frequent_101 40 / 136 updates 11.6 s
+search_frequent_101 50 / 136 updates 14.8 s
+search_frequent_101 60 / 136 updates 17.9 s
+search_frequent_101 70 / 136 updates 21.1 s
+search_frequent_101 80 / 136 updates 24.0 s
+search_frequent_101 90 / 136 updates 26.9 s
+search_frequent_101 100 / 136 updates 29.8 s
+search_frequent_101 110 / 136 updates 32.7 s
+search_frequent_101 120 / 136 updates 35.6 s
+search_frequent_101 130 / 136 updates 38.6 s
+search_frequent_101 136 / 136 updates 40.3 s

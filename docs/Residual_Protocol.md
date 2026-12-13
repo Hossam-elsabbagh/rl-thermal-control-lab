@@ -85,3 +85,16 @@ Use Python 3.11 with `requirements-lock.txt`. On Windows, replace `python` with
   after validation. A digest lock precedes all trajectories. Never rerun it for the release.
   Use `python -m scripts.v4_residual_audit tables` to check and summarize cached
   trajectories. The latter command never calls the simulator.
+* `python -m scripts.v4_residual_cpu --summarize` verifies the separate CPU search,
+  compares its validation A trials to the prior GRU and to zero correction, and joins
+  CPU and GPU development scores by recipe, seed, split and family when available.
+  The repeat ran while waiting for Kaggle. Its results have no role in selection.
+  To train the CPU repeat from scratch in a study without those outputs, omit
+  `--summarize`. Both workers resume from checkpoints. The raw CPU curves and
+  validation rows are archived under `results/v4/residual/cpu/`.
+* `python -m scripts.v4_residual_effect` compares the selected GRU and zero correction
+  on validation B. Within each day it pairs decisions only while both trajectories
+  are active. `python -m scripts.v4_residual_report` draws the figure and renders
+  the tables from cached results. `python -m scripts.v4_residual_dashboard` runs
+  headless UI checks. To explore development scenarios, launch
+  `python -m streamlit run app_v4.py`.
