@@ -25,6 +25,7 @@ output/
 .venv-v2/
 .venv-v4/
 .venv-v4-clean/
+/models/v4/work/
 /results/v4/*.log
 
 # V2 checkpoints and raw runs remain local unless explicitly released.
