@@ -119,7 +119,7 @@ def search(name,family,budget,confirmation=False,resume=False,horizon=24,smoke=F
     seeds = CFG["confirm" if confirmation else "search"]
     label = f"{family}_{name}_{horizon}_{budget}"+("_confirm" if confirmation else "")+("_repeat" if repeat else "")
     if smoke:
-        label += "_smoke"
+        label += "_smoke" if smoke is True else f"_smoke_for_{smoke}"
     path = MODELS/"work"/label
     path.mkdir(parents=True,exist_ok=True)
     center,scale = initial(name)
@@ -174,7 +174,7 @@ def search(name,family,budget,confirmation=False,resume=False,horizon=24,smoke=F
         adv = (values - np.tile((values[:,:block]+values[:,block:])*.5,(1,2)))
         stable = np.maximum(np.median(abs(diff),axis=1,keepdims=True),.01)
         grad = (paired*np.tanh(adv/stable)[:,:,None]).mean(axis=1)
-        if name in ("goal_ppo","imitation","ppo","dual","residual_mpc"):
+        if name in ("goal_ppo","imitation","ppo","guard_ppo","dual","residual_mpc"):
             # Single macro-action per episode. Four epochs of clipped Gaussian PPO.
             # Fixed exploration covariance within an update. A centered linear critic
             # is replaced by the mean paired return used as a state baseline.
@@ -215,7 +215,7 @@ def search(name,family,budget,confirmation=False,resume=False,horizon=24,smoke=F
         if update%10==0:
             print(update,seen.min(),data["seconds"],flush=True)
     meta = dict(name=name,family=family,horizon=horizon,seeds=seeds,theta=theta.tolist(),steps=seen.tolist(),
-                budget=budget,seconds=data["seconds"],smoke=smoke,confirm=confirmation,label=label)
+                budget=budget,seconds=data["seconds"],smoke=bool(smoke),confirm=confirmation,label=label)
     write(MODELS/(label+".json"),meta)
     pd.DataFrame(history).to_csv(OUT/(label+"_curve.csv"),index=False)
     print(label,seen,meta["seconds"],flush=True)
@@ -235,7 +235,7 @@ def assess(meta,stage):
 
 
 def train(family,name,budget,horizon=24,confirmation=False,repeat=False,resume=True):
-    smoke = search(name,family,4000,confirmation,resume,horizon,True,repeat)
+    smoke = search(name,family,4000,confirmation,resume,horizon,budget,repeat)
     assert min(smoke["steps"])>=4000
     print("Projected from short smoke (seconds)",smoke["seconds"]*budget/4000,flush=True)
     meta = search(name,family,budget,confirmation,resume,horizon,False,repeat)
