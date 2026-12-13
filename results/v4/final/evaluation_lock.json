@@ -1,0 +1,62 @@
+{
+  "hash_format": "SHA-256, LF canonical text and exact compressed bytes",
+  "files": {
+    "results/v4/split_manifest.json": "ae72fa6f8df913213f2229149e4d81db4f20cf4f61a25f74aa46c21063fc538e",
+    "results/v4/selection.json": "a84fe6aee0172380acb5c81fb3268837e61760274e1f634bafe5055c1a9a9c8c",
+    "config/search_v4.json": "6bcd753e7d2ae6b1545c7aaa98da638ab6d85e5ff72c410455a972fb50d35f46",
+    "config/default.json": "e88de93b2170a1c245ec8ab3669dee1f73d21a0e529a1caca15841e6f71470ab",
+    "config/tariff.json": "5c7413b46c928c251bc5ca06866b6f374007728858ccc7dc6478ce04979b421d",
+    "controllers/feedback_v4.py": "8176931924214b20e102078d1dd5f83ef607ed9096f4956e18c3aaaef4819dc6",
+    "controllers/adaptive_v4.py": "d19cb8c896f47e146ed03c24de707f69b872345fe3fad8b000b63fd40868e43d",
+    "environment/batch_v4.py": "a40d6cf08810fbfbc576a498a2aa016503120edf6eb8d9447e0841ba0a0b7a68",
+    "environment/plant.py": "8ccb7e65d2b8ebeb7fb405eb9751cd9bc85871b7f0da3b67233130081dc7c6ee",
+    "environment/tariff.py": "edc61330d03f723670c4d1224218e337d90fa1437a864f309ec408ca2fc4e272",
+    "scripts/v4_train.py": "1fd4eee2ce9e8b65d361887c341fb853faec5d25203b0e21a76b3a0309c0b4d0",
+    "scripts/v4_final.py": "0a54f034c1fe57f12cb0dcc21a9be8a9734497fdea6c68cf71563edda653b396",
+    "models/v4/goal_residual_24_50000_confirm.json": "d5a5b902d60d1aa9d541acd63555a7457659bf0ed0d487b5b92162d24a96c6de",
+    "results/v4/goal_baselines.json": "b62ca5fcc17ba2ff3646be542903b0f0acbe2d89bac573c98d67e4a5d565b792",
+    "models/v4/tariff_guard_ppo_24_5000000_confirm.json": "62071b94f9a03749f84d89e45ff37a4a77c47b33388fd4700ff59fa8e0b0c263",
+    "results/v4/tariff_baselines.json": "99d4f9cb3a08cfab8bb50fad75793210430c4d6c7078a14bd43e8ca6d056a2af",
+    "models/v4/cross_buffer_24_1000000_confirm.json": "e0905bf9ccac597441c67258a97f9f76e7a4299bde32960f196629a5ae60bf1e",
+    "results/v4/cross_baselines.json": "08c705e5852dd2c2d291117273bff7b32100601e55e6e4a07909fc51af058934",
+    "models/v4/stress_buffer_24_500000_confirm.json": "2ad895cede79dc87126db636477ccabc59a4b72cbd6166b4114accd054123af8",
+    "results/v4/stress_baselines.json": "0855aea3e07eb0b7336650cc80dc9648cfe08d9ad7171d9e3f3ba49cb7a91daa"
+  },
+  "selection": {
+    "recipes": {
+      "goal": {
+        "selected": "goal_residual_24_50000",
+        "confirmed": "goal_residual_24_50000_confirm",
+        "reproduced": 5
+      },
+      "tariff": {
+        "selected": "tariff_guard_ppo_24_5000000",
+        "confirmed": "tariff_guard_ppo_24_5000000_confirm",
+        "reproduced": 5
+      },
+      "cross": {
+        "selected": "cross_buffer_24_1000000",
+        "confirmed": "cross_buffer_24_1000000_confirm",
+        "reproduced": 5
+      },
+      "stress": {
+        "selected": "stress_buffer_24_500000",
+        "confirmed": "stress_buffer_24_500000_confirm",
+        "reproduced": 5
+      }
+    },
+    "deterministic": true
+  },
+  "splits": {
+    "test_final_v4": "55c69df61e515f0e6a7e738748129e5f12de76806c5d8f681892e37953aea12b",
+    "robustness_final_v4": "ca25ea89e9f53ba5de12995589cd96180f5248a8a143381680a60b8f0e566c39",
+    "randomized_final_v4": "7848d308eae30e09f9ddf5f9bc67af4f6f2cf8e569d179ea1dc31a3c2be12afd",
+    "ood_final_v4": "e05c3a253448d3e5b07c49eafc9edd368ff28fbf8b121ddcb55e094f48a3ce60"
+  },
+  "normalization": "Fixed physical scales in hash-locked controller source",
+  "supervision": [
+    false,
+    true
+  ],
+  "bootstrap": 10000
+}

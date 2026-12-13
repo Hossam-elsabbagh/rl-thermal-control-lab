@@ -20,5 +20,5 @@ python3.11 -m scripts.independent_machine_check --machine second-computer
 ```
 
 The script writes the command outputs, statuses, commit and checksums to
-`results/v3/independent_check_second-computer.json`. The checklist tracks
+`results/v4/independent_check_second-computer.json`. The checklist tracks
 external verification that a local run cannot establish.

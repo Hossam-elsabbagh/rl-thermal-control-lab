@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="25" failures="0" skipped="0" tests="25" time="17.994" timestamp="2026-12-13T22:10:27.375050+02:00" hostname="Hossamlap"><testcase classname="" name="tests.test_accuracy" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_accuracy' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_accuracy.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_accuracy.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_adaptive_v4" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_adaptive_v4' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_adaptive_v4.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_adaptive_v4.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_batch_v4" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_batch_v4' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_batch_v4.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_batch_v4.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_economic_v4" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_economic_v4' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_economic_v4.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_economic_v4.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_environment" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_environment' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_environment.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_environment.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_equivalence_edges_v4" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_equivalence_edges_v4' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_equivalence_edges_v4.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_equivalence_edges_v4.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_evidence_v3" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_evidence_v3' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_evidence_v3.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_evidence_v3.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_final_evaluation_v3" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_final_evaluation_v3' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_final_evaluation_v3.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_final_evaluation_v3.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_goal_reward" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_goal_reward' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_goal_reward.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_goal_reward.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_goal_v3" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_goal_v3' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_goal_v3.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_goal_v3.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_learning_v4" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_learning_v4' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_learning_v4.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_learning_v4.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_mpc_v3" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_mpc_v3' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_mpc_v3.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_mpc_v3.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_neural_v4" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_neural_v4' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_neural_v4.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_neural_v4.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_normalization_v2" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_normalization_v2' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_normalization_v2.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_normalization_v2.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_parallel_archive_v3" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_parallel_archive_v3' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_parallel_archive_v3.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_parallel_archive_v3.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_physics" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_physics' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_physics.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_physics.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_pipeline" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_pipeline' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_pipeline.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_pipeline.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_release_audit_v3" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_release_audit_v3' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_release_audit_v3.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_release_audit_v3.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_reproduce_v3" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_reproduce_v3' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_reproduce_v3.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_reproduce_v3.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_scenarios_v2" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_scenarios_v2' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_scenarios_v2.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_scenarios_v2.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_selection_v4" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_selection_v4' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_selection_v4.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_selection_v4.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_tariff" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_tariff' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_tariff.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_tariff.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_tariff_control_v3" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_tariff_control_v3' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_tariff_control_v3.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_tariff_control_v3.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_tariff_v3" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_tariff_v3' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_tariff_v3.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_tariff_v3.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_v4_data" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_v4_data' has this __file__ attribute:
+  D:\University\Year 4\RL\output\notebooks_v4_1797192454187517800\tests\test_v4_data.py
+which is not the same as the test file we want to collect:
+  D:\University\Year 4\RL\tests\test_v4_data.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase></testsuite></testsuites>

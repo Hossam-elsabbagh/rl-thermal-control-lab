@@ -1,5 +1,13 @@
 # Experimental results
 
+<!-- v4 -->
+## Current V4 study
+
+On the new nominal scenarios, residual control won 400 of 400 goal trials with a median of 19.20 min versus 71.66 for PID. The separate guarded tariff policy reduced mean cost by 29.40% against PID. Its MAE was 1.357 °C and 0.00% passed the stricter study rule. Cross-plant success still fell short.
+
+[Results, limitations and reproduction commands](V4_Results.md). Launch with `python -m streamlit run app_v4.py`. The sections below preserve the archive.
+<!-- /v4 -->
+
 <!-- v3-results -->
 ## V3 locked evaluation
 

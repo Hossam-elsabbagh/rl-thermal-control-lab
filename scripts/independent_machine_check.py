@@ -14,8 +14,9 @@ import venv
 ROOT = Path(__file__).resolve().parents[1]
 
 
-KEY_ARTIFACTS = ("requirements-lock.txt", "results/v3/final_split_manifest.json",
-                 "results/v3/baseline_snapshot.json", "config/training_v3.json", "config/training_tariff_v3.json")
+KEY_ARTIFACTS = ("requirements-lock.txt", "results/v4/split_manifest.json",
+                 "results/v4/final/evaluation_lock.json", "config/search_v4.json",
+                 "results/v4/final/paired_comparisons.csv")
 
 
 def hash_file(path):
@@ -42,14 +43,14 @@ def main():
         parser.error("Use 2â€“30 letters, numbers, underscores or hyphens.")
     if sys.version_info[:2] != (3, 11):
         parser.error("Run this check with Python 3.11.")
-    base = ROOT / f".venv-v3-independent-{args.machine}"
-    output = ROOT / "results/v3" / f"independent_check_{args.machine}.json"
+    base = ROOT / f".venv-v4-independent-{args.machine}"
+    output = ROOT / "results/v4" / f"independent_check_{args.machine}.json"
     if base.exists() or output.exists():
         parser.error("Choose a new machine/run label for a fresh environment and log.")
     venv.EnvBuilder(with_pip=True).create(base)
     python = base / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     commands = ([python, "-m", "pip", "install", "--requirement", ROOT / "requirements-lock.txt"],
-                [python, "-m", "pytest", "-q"], [python, "-m", "scripts.reproduce_v3", "--smoke"])
+                [python, "-m", "pytest", "-q"], [python, "-m", "scripts.v4_reproduce", "--smoke"])
     record = {"machine_label": args.machine, "system": platform.system(), "architecture": platform.machine(),
               "base_python": platform.python_version(), "commit": None, "commands": [], "hashes_sha256": {}}
     version = run_command(["git", "rev-parse", "HEAD"])

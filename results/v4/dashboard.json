@@ -1,0 +1,26 @@
+[
+  {
+    "task": "Goal",
+    "controllers": [
+      "residual",
+      "PID"
+    ],
+    "passed": true
+  },
+  {
+    "task": "Study",
+    "controllers": [
+      "guard_ppo",
+      "PID"
+    ],
+    "passed": true
+  },
+  {
+    "task": "Tariff",
+    "controllers": [
+      "guard_ppo",
+      "PID"
+    ],
+    "passed": true
+  }
+]

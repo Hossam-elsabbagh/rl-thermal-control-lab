@@ -1,5 +1,13 @@
 # Thermal Control Lab user guide
 
+<!-- v4 -->
+## Current V4 study
+
+Select Experiment, a task, a validation scenario and a confirmed seed. Run the controller alongside PID. Study scores a tariff trajectory using the stricter MAE rule. Research results reads the frozen tables. The oracle is diagnostic only.
+
+[Results, limitations and reproduction commands](V4_Results.md). Launch with `python -m streamlit run app_v4.py`. The sections below preserve the archive.
+<!-- /v4 -->
+
 Start with `.\.venv\Scripts\python.exe -m streamlit run app_v3.py` from the project folder and open the URL printed by Streamlit. On Linux, run `.venv/bin/python -m streamlit run app_v3.py`.
 
 1. Choose **Goal challenge** to play to the 15-minute temperature goal, or **24-hour study** to replay the archived research objective. Select Thermostat, PID and optionally PPO. Choose a PPO checkpoint by mode and seed. Its label gives full, incomplete or smoke status.

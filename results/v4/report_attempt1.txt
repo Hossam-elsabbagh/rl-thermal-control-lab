@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\University\Year 4\RL\scripts\v4_final.py", line 190, in <module>
+    run()
+  File "D:\University\Year 4\RL\scripts\v4_final.py", line 91, in run
+    summarize()
+  File "D:\University\Year 4\RL\scripts\v4_final.py", line 128, in summarize
+    assert len(full)==2*80*(2*(2+5)+4*(4+5))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

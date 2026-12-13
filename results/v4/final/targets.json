@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "goal_robustness": {
+      "success": true,
+      "catastrophes": true,
+      "median": true
+    },
+    "goal_test": {
+      "success": true,
+      "catastrophes": true,
+      "median": true,
+      "replication": true
+    },
+    "tariff_ood": {
+      "cost": true,
+      "success": false,
+      "outside": true
+    },
+    "tariff_randomized": {
+      "cost": true,
+      "success": false,
+      "outside": false
+    },
+    "tariff_robustness": {
+      "cost": true,
+      "success": true
+    },
+    "tariff_test": {
+      "cost": true,
+      "success": true,
+      "outside": true,
+      "mpc": true
+    }
+  },
+  "targets": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "verified_on": "Windows CPU",
+  "development_only": true,
+  "gpu_run_verified": false,
+  "smoke": "passed"
+}

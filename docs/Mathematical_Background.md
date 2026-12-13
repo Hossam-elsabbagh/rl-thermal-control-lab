@@ -1,5 +1,30 @@
 # Mathematical background
 
+<!-- v4 -->
+## Current V4 study
+
+The hidden state includes plant parameters, forcing and hold time. The actor receives observed temperature, validity,
+previous input and causal measurements or issued forecasts. Commands are signed fractions of installed power.
+For substep length h, T' = T + h[G(A − T) + Q(u) + L]/C. Electrical demand divides heating by efficiency
+and cooling magnitude by COP. The batch model matches the scalar substep and fractional boundary accounting.
+
+For goal training Φ = −0.25 max(|T−22|−0.2,0) + 0.15 hold/900. The reward adds Φ'−Φ,
+sets terminal Φ' to zero, charges 0.01 per decision, 0.02 for a breach, 0.005 for saturation
+and 0.005 times the action change. A win adds 20 and shutdown subtracts 25.
+The undiscounted training score subtracts 0.01 per elapsed minute and 2 for an unresolved short rollout.
+Goal training caps the screening horizon at 24 decisions. Evaluation allows the full day.
+The residual controller limits the adjustment to PI feedback before slew and hardware limits.
+
+Structured PPO samples a parameter vector per episode and clips the likelihood ratio across updates.
+The residual and buffer policies use antithetic Gaussian parameter search on paired disturbances.
+The dual experiment updates a nonnegative comfort multiplier from time outside relative to 14.4 minutes.
+The neural ablation uses GRU state for memory, TD3 twin critics, a DAgger-style expert loss on visited states,
+and truncated gradients through the Euler model over 12 decisions. The gradient experiment starts independent
+short windows from initial conditions and uses a smooth cost surrogate. Its reported validation uses full days.
+
+[Results, limitations and reproduction commands](V4_Results.md). Launch with `python -m streamlit run app_v4.py`. The sections below preserve the archive.
+<!-- /v4 -->
+
 ## Heat and electricity
 
 $T$ and $T^a$ denote indoor and ambient temperature in °C, $C$ is heat capacity in J/K, $UA$ is conductance in W/K, and $Q^c$ and $Q^d$ are control and disturbance powers in W.

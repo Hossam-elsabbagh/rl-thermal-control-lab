@@ -1,3 +1,19 @@
+# Oral defense · V4
+
+1. **What does the controller optimize?** Goal control minimizes time to a sustained hold. Tariff control minimizes electricity cost under comfort constraints.
+2. **What caused reward hacking?** Accumulating the legacy safe reward could outweigh winning. A time charge, zero terminal potential and explicit shutdown penalty remove the waiting bonus.
+3. **Why did the old validation result collapse?** An easy small set and noisy initialization favored lucky checkpoints. Screening and confirmation now use separate validation and training seeds.
+4. **What improved the goal?** A bounded learned correction to feedback achieved a median of 19.20 min. Credit is shared between feedback and learning.
+5. **Why PPO and why compare TD3?** Clipped updates suit the structured actor. TD3 had lower short-run cost but lost comfort in the matched development trial. SAC evidence remains archived.
+6. **Why a recurrent policy?** The problem is partially observable. A GRU summarizes earlier readings. It did not close the cost gap in the short trial. Discounting matters for long episodes. The neural PPO trial used 0.99 while the structured policy scores a full episode.
+7. **Why does tariff success differ from study success?** A controller can stay in the comfort band while exceeding 0.8 °C MAE. The guarded policy passed 0.00% under the stricter rule.
+8. **Did price shifting explain the saving?** The saving persisted under flat prices on validation B. Allowing larger tracking errors also reduces energy.
+9. **Did we beat MPC fairly?** Cost remained 2.54% above the tuned nominal planner. The oracle has privileged parameters. The V4 planner differs from the V3 beam search.
+10. **What is still unresolved?** Randomized and OOD success fell below PID. Scenario-cluster intervals and Holm corrections account for repeated measurements and multiplicity. External validation is pending.
+
+[Measured evidence and commands](V4_Results.md)
+
+<!-- archived -->
 # Oral defense
 
 1. **Why compare PPO and SAC, and which policy should we use?** PPO updates from current-policy rollouts. SAC reuses past transitions from a replay buffer. With identical forecast length and transition budgets, PPO averaged 42.14 and SAC 44.23 cost units on validation. The prespecified ranking also checks catastrophes and comfort. It selected frozen_ppo_12. [Algorithm comparison](V3_Final_Results.md#algorithm-and-forecast-comparison).
