@@ -1,0 +1,26 @@
+{
+  "source_sha256": {
+    "environment/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "environment/plant.py": "8ccb7e65d2b8ebeb7fb405eb9751cd9bc85871b7f0da3b67233130081dc7c6ee",
+    "environment/scenarios.py": "b1c51e84b9325ba8ebcfca2f00a898b9a0c2a0087142507ea77dcbb0e61f943a",
+    "environment/scenarios_v2.py": "33fe84e0a5a56da6aeedf481429dc4bf04ed402af75f45b00797ce3d9c6a0bc6",
+    "environment/tariff.py": "edc61330d03f723670c4d1224218e337d90fa1437a864f309ec408ca2fc4e272",
+    "environment/batch_v4.py": "a40d6cf08810fbfbc576a498a2aa016503120edf6eb8d9447e0841ba0a0b7a68",
+    "controllers/__init__.py": "cf1637a2dadfcd093018fa9f3b496c75beb303a88b443040ca99df19db590305",
+    "controllers/feedback_v4.py": "8176931924214b20e102078d1dd5f83ef607ed9096f4956e18c3aaaef4819dc6",
+    "controllers/adaptive_v4.py": "d19cb8c896f47e146ed03c24de707f69b872345fe3fad8b000b63fd40868e43d",
+    "scripts/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "scripts/v4_data.py": "fde03a377a9f3e9ec825ad7cacad2e94113db8bd8aba01781b848f97a9abf685",
+    "scripts/v4_train.py": "1fd4eee2ce9e8b65d361887c341fb853faec5d25203b0e21a76b3a0309c0b4d0",
+    "scripts/v4_neural.py": "2303af4a698c4d6c8ccace03064b426af95fea1cafdbe966b3707726c23643a2",
+    "config/default.json": "e88de93b2170a1c245ec8ab3669dee1f73d21a0e529a1caca15841e6f71470ab",
+    "config/tariff.json": "5c7413b46c928c251bc5ca06866b6f374007728858ccc7dc6478ce04979b421d",
+    "config/search_v4.json": "6bcd753e7d2ae6b1545c7aaa98da638ab6d85e5ff72c410455a972fb50d35f46"
+  },
+  "status": "packaged only",
+  "devices_requested": [
+    "T4",
+    "T4"
+  ],
+  "steps_per_seed": 5013504
+}
