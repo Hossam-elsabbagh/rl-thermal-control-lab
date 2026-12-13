@@ -24,6 +24,7 @@ output/
 /models/pilot_single_env/
 .venv-v2/
 .venv-v4/
+.venv-v4-clean/
 /results/v4/*.log
 
 # V2 checkpoints and raw runs remain local unless explicitly released.
