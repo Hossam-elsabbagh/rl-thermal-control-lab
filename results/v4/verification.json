@@ -1,0 +1,107 @@
+{
+  "head_tested": "833edd5cb2610547416487e7122b954b9ab0ef62",
+  "suites": {
+    "test0.xml": {
+      "tests": "94",
+      "failures": "0",
+      "errors": "0",
+      "time": "92.232"
+    },
+    "test1.xml": {
+      "tests": "98",
+      "failures": "1",
+      "errors": "0",
+      "time": "95.567"
+    },
+    "test1b.xml": {
+      "tests": "98",
+      "failures": "0",
+      "errors": "0",
+      "time": "634.326"
+    },
+    "test2.xml": {
+      "tests": "99",
+      "failures": "0",
+      "errors": "0",
+      "time": "203.680"
+    },
+    "test3.xml": {
+      "tests": "102",
+      "failures": "0",
+      "errors": "0",
+      "time": "25633.918"
+    },
+    "test4.xml": {
+      "tests": "104",
+      "failures": "0",
+      "errors": "0",
+      "time": "99.385"
+    },
+    "test5.xml": {
+      "tests": "105",
+      "failures": "0",
+      "errors": "0",
+      "time": "72.777"
+    },
+    "test6.xml": {
+      "tests": "105",
+      "failures": "0",
+      "errors": "0",
+      "time": "50.918"
+    },
+    "test7.xml": {
+      "tests": "107",
+      "failures": "0",
+      "errors": "0",
+      "time": "68.604"
+    },
+    "test8.xml": {
+      "tests": "108",
+      "failures": "0",
+      "errors": "0",
+      "time": "63.560"
+    },
+    "test9.xml": {
+      "tests": "25",
+      "failures": "0",
+      "errors": "25",
+      "time": "17.994"
+    },
+    "test9b.xml": {
+      "tests": "109",
+      "failures": "0",
+      "errors": "0",
+      "time": "72.410"
+    }
+  },
+  "notebooks": [
+    {
+      "notebook": "Project_Demo",
+      "status": 0,
+      "seconds": 20.352628000022378
+    },
+    {
+      "notebook": "Final_Project",
+      "status": 0,
+      "seconds": 420.6052381999907
+    }
+  ],
+  "targets": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true,
+    "G6": true
+  },
+  "notes": [
+    "First Study equivalence test detected a floating point power discrepancy. Exact agreement after float_power.",
+    "The first copied notebook fixture lacked test files. Full isolated tracked fixture passed.",
+    "Ignore generated output copies during root discovery to avoid duplicate test module names.",
+    "The wall clock jumped during the phase 3 suite. Do not interpret that duration as training time.",
+    "Check phase 9 reporting correction in final/integrity.json. No final batch was retried."
+  ],
+  "unique_episodes": 8640,
+  "paired_tests": 188,
+  "runtime_seconds_all_final_batches": 7.3774855999217825
+}
