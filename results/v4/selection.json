@@ -1,0 +1,25 @@
+{
+  "recipes": {
+    "goal": {
+      "selected": "goal_residual_24_50000",
+      "confirmed": "goal_residual_24_50000_confirm",
+      "reproduced": 5
+    },
+    "tariff": {
+      "selected": "tariff_guard_ppo_24_5000000",
+      "confirmed": "tariff_guard_ppo_24_5000000_confirm",
+      "reproduced": 5
+    },
+    "cross": {
+      "selected": "cross_buffer_24_1000000",
+      "confirmed": "cross_buffer_24_1000000_confirm",
+      "reproduced": 5
+    },
+    "stress": {
+      "selected": "stress_buffer_24_500000",
+      "confirmed": "stress_buffer_24_500000_confirm",
+      "reproduced": 5
+    }
+  },
+  "deterministic": true
+}
