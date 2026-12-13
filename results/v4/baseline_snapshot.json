@@ -1,0 +1,2006 @@
+{
+  "goal": [
+    {
+      "split": "robustness_final_v3",
+      "controller": "PID",
+      "successful": 1.0,
+      "minutes_outside": 1.7661228387528112,
+      "mae": 0.2990155958450813,
+      "kwh": 2.3919272943019054,
+      "saturation_pct": 2.1730003172351116,
+      "n": 40,
+      "catastrophes": 0
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "Thermostat",
+      "successful": 0.925,
+      "minutes_outside": 4.711043283242476,
+      "mae": 0.36376853825402405,
+      "kwh": 11.081266187549879,
+      "saturation_pct": 0.0,
+      "n": 40,
+      "catastrophes": 1
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "goal_normalized",
+      "successful": 0.27,
+      "minutes_outside": 64.7679406637177,
+      "mae": 4.279496147178704,
+      "kwh": 4.9491948988099415,
+      "saturation_pct": 41.39489432106977,
+      "n": 200,
+      "catastrophes": 146
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "PID",
+      "successful": 1.0,
+      "minutes_outside": 0.0,
+      "mae": 0.2328000790931722,
+      "kwh": 1.1077020146281409,
+      "saturation_pct": 0.0,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Thermostat",
+      "successful": 0.875,
+      "minutes_outside": 0.0,
+      "mae": 0.2204533104380048,
+      "kwh": 10.155943079909177,
+      "saturation_pct": 0.0,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "goal_normalized",
+      "successful": 0.375,
+      "minutes_outside": 50.56219316300262,
+      "mae": 3.2725408018469473,
+      "kwh": 3.2780277120785195,
+      "saturation_pct": 33.104995861342914,
+      "n": 160,
+      "catastrophes": 100
+    }
+  ],
+  "tariff": [
+    {
+      "split": "ood_final_v3",
+      "controller": "Adaptive MPC",
+      "successful": 0.375,
+      "minutes_outside": 172.31690098921314,
+      "mae": 1.932426627766364,
+      "kwh": 27.510836182158734,
+      "saturation_pct": 13.414634672431532,
+      "cost": 39.64143184217439,
+      "study_rule_success": 0.0,
+      "n": 40,
+      "catastrophes": 4
+    },
+    {
+      "split": "ood_final_v3",
+      "controller": "Feed-forward PID",
+      "successful": 0.475,
+      "minutes_outside": 147.31964502825613,
+      "mae": 0.9342618089055522,
+      "kwh": 36.984024208882005,
+      "saturation_pct": 15.368727564819153,
+      "cost": 54.57792547092655,
+      "study_rule_success": 0.475,
+      "n": 40,
+      "catastrophes": 4
+    },
+    {
+      "split": "ood_final_v3",
+      "controller": "Nominal MPC",
+      "successful": 0.35,
+      "minutes_outside": 210.68762361002956,
+      "mae": 1.9118843987420107,
+      "kwh": 27.43935585649559,
+      "saturation_pct": 12.912539860292881,
+      "cost": 39.51443649623845,
+      "study_rule_success": 0.0,
+      "n": 40,
+      "catastrophes": 4
+    },
+    {
+      "split": "ood_final_v3",
+      "controller": "Oracle MPC",
+      "successful": 0.4,
+      "minutes_outside": 157.5356420702561,
+      "mae": 1.9019594599340426,
+      "kwh": 27.797416249385503,
+      "saturation_pct": 14.631646499286845,
+      "cost": 40.044981533374504,
+      "study_rule_success": 0.0,
+      "n": 40,
+      "catastrophes": 4
+    },
+    {
+      "split": "ood_final_v3",
+      "controller": "PID",
+      "successful": 0.45,
+      "minutes_outside": 151.2389513144524,
+      "mae": 0.8892794168794538,
+      "kwh": 37.102591465170605,
+      "saturation_pct": 14.813077709646967,
+      "cost": 54.66991197731129,
+      "study_rule_success": 0.45,
+      "n": 40,
+      "catastrophes": 4
+    },
+    {
+      "split": "ood_final_v3",
+      "controller": "Thermostat",
+      "successful": 0.275,
+      "minutes_outside": 215.09983199067838,
+      "mae": 1.2741141370614035,
+      "kwh": 38.77364042767333,
+      "saturation_pct": 0.0,
+      "cost": 57.86768754930047,
+      "study_rule_success": 0.275,
+      "n": 40,
+      "catastrophes": 6
+    },
+    {
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "successful": 0.32,
+      "minutes_outside": 209.81822444482427,
+      "mae": 1.3941568410666696,
+      "kwh": 38.90539911267505,
+      "saturation_pct": 14.400525758159418,
+      "cost": 57.23630176021172,
+      "study_rule_success": 0.27,
+      "n": 200,
+      "catastrophes": 20
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "Adaptive MPC",
+      "successful": 0.90625,
+      "minutes_outside": 12.782624136329797,
+      "mae": 1.4574784023538736,
+      "kwh": 22.351897653141393,
+      "saturation_pct": 2.3546006944444446,
+      "cost": 33.37920736196366,
+      "study_rule_success": 0.0,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "Feed-forward PID",
+      "successful": 0.9375,
+      "minutes_outside": 4.865404424058022,
+      "mae": 0.17649000972802673,
+      "kwh": 29.26190343055773,
+      "saturation_pct": 2.951388888888889,
+      "cost": 44.36741383986562,
+      "study_rule_success": 0.9375,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "Nominal MPC",
+      "successful": 0.875,
+      "minutes_outside": 28.825435587190995,
+      "mae": 1.4631739894679336,
+      "kwh": 22.235913590942854,
+      "saturation_pct": 1.6710069444444444,
+      "cost": 33.182026698167896,
+      "study_rule_success": 0.0,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "Oracle MPC",
+      "successful": 0.9375,
+      "minutes_outside": 6.606928577232445,
+      "mae": 1.4545563144445728,
+      "kwh": 22.397574718928624,
+      "saturation_pct": 2.549913194444444,
+      "cost": 33.41459805400387,
+      "study_rule_success": 0.0,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "PID",
+      "successful": 0.90625,
+      "minutes_outside": 8.204974280237147,
+      "mae": 0.09721259799566243,
+      "kwh": 28.84245937864975,
+      "saturation_pct": 2.1809895833333335,
+      "cost": 43.67697457039601,
+      "study_rule_success": 0.90625,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "Thermostat",
+      "successful": 0.84375,
+      "minutes_outside": 50.49256279892557,
+      "mae": 0.41935956056328644,
+      "kwh": 31.560271217242903,
+      "saturation_pct": 0.0,
+      "cost": 48.1260618180943,
+      "study_rule_success": 0.84375,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "successful": 0.90625,
+      "minutes_outside": 11.255613023988937,
+      "mae": 0.5859385953251897,
+      "kwh": 30.8906457131636,
+      "saturation_pct": 2.664930555555556,
+      "cost": 46.5137330577851,
+      "study_rule_success": 0.775,
+      "n": 160,
+      "catastrophes": 0
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "Adaptive MPC",
+      "successful": 0.7,
+      "minutes_outside": 23.918102037875286,
+      "mae": 1.4371339830712109,
+      "kwh": 15.089001473890807,
+      "saturation_pct": 1.8785682903500152,
+      "cost": 22.79500069556956,
+      "study_rule_success": 0.0,
+      "n": 40,
+      "catastrophes": 4
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "Feed-forward PID",
+      "successful": 0.825,
+      "minutes_outside": 9.845824342102631,
+      "mae": 0.2549305526544984,
+      "kwh": 22.80909877540434,
+      "saturation_pct": 1.8638439435312768,
+      "cost": 34.69153599756202,
+      "study_rule_success": 0.825,
+      "n": 40,
+      "catastrophes": 4
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "Nominal MPC",
+      "successful": 0.65,
+      "minutes_outside": 25.698835915564207,
+      "mae": 1.4297368757276232,
+      "kwh": 15.182167198452257,
+      "saturation_pct": 2.126046111741479,
+      "cost": 22.95326469710745,
+      "study_rule_success": 0.0,
+      "n": 40,
+      "catastrophes": 4
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "Oracle MPC",
+      "successful": 0.65,
+      "minutes_outside": 24.399099040459525,
+      "mae": 1.4251081219311463,
+      "kwh": 15.216894154593854,
+      "saturation_pct": 2.2021003810184405,
+      "cost": 23.00684190788518,
+      "study_rule_success": 0.0,
+      "n": 40,
+      "catastrophes": 4
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "PID",
+      "successful": 0.825,
+      "minutes_outside": 12.046854986160094,
+      "mae": 0.21058374587191517,
+      "kwh": 22.405299490705538,
+      "saturation_pct": 1.6128647085137904,
+      "cost": 34.06878446727679,
+      "study_rule_success": 0.825,
+      "n": 40,
+      "catastrophes": 4
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "Thermostat",
+      "successful": 0.625,
+      "minutes_outside": 32.33938969441923,
+      "mae": 0.4671527394502368,
+      "kwh": 24.828109663802376,
+      "saturation_pct": 0.0,
+      "cost": 38.07103115377031,
+      "study_rule_success": 0.6,
+      "n": 40,
+      "catastrophes": 4
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "successful": 0.72,
+      "minutes_outside": 20.533593520824816,
+      "mae": 0.5530299226649784,
+      "kwh": 28.684439089328304,
+      "saturation_pct": 3.0109662674778392,
+      "cost": 43.30926112260892,
+      "study_rule_success": 0.72,
+      "n": 200,
+      "catastrophes": 20
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Adaptive MPC",
+      "successful": 1.0,
+      "minutes_outside": 0.0,
+      "mae": 1.4388295617101237,
+      "kwh": 15.221723322111695,
+      "saturation_pct": 0.3038194444444444,
+      "cost": 23.04716170711537,
+      "study_rule_success": 0.0,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "successful": 1.0,
+      "minutes_outside": 0.0,
+      "mae": 0.6004598289232501,
+      "kwh": 19.03487969483284,
+      "saturation_pct": 0.0,
+      "cost": 29.151102729738927,
+      "study_rule_success": 0.94375,
+      "n": 160,
+      "catastrophes": 0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Feed-forward PID",
+      "successful": 1.0,
+      "minutes_outside": 0.0,
+      "mae": 0.08583449395051408,
+      "kwh": 21.326584269230114,
+      "saturation_pct": 0.0,
+      "cost": 32.80725004474566,
+      "study_rule_success": 1.0,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Nominal MPC",
+      "successful": 1.0,
+      "minutes_outside": 0.0,
+      "mae": 1.4333319830769176,
+      "kwh": 15.248356142583521,
+      "saturation_pct": 0.29296875,
+      "cost": 23.088113590798194,
+      "study_rule_success": 0.0,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Oracle MPC",
+      "successful": 1.0,
+      "minutes_outside": 0.0,
+      "mae": 1.438089974561148,
+      "kwh": 15.21895583260003,
+      "saturation_pct": 0.3363715277777778,
+      "cost": 23.05691915060297,
+      "study_rule_success": 0.0,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "PID",
+      "successful": 1.0,
+      "minutes_outside": 0.0,
+      "mae": 0.04332688990193478,
+      "kwh": 20.795197556935882,
+      "saturation_pct": 0.0,
+      "cost": 31.944828606062114,
+      "study_rule_success": 1.0,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Thermostat",
+      "successful": 1.0,
+      "minutes_outside": 0.0,
+      "mae": 0.21929237263630583,
+      "kwh": 22.50725267530557,
+      "saturation_pct": 0.0,
+      "cost": 34.72440698001091,
+      "study_rule_success": 1.0,
+      "n": 32,
+      "catastrophes": 0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "successful": 1.0,
+      "minutes_outside": 0.12132162704453246,
+      "mae": 0.6857278294427374,
+      "kwh": 18.88010293245353,
+      "saturation_pct": 0.0,
+      "cost": 28.77930659017843,
+      "study_rule_success": 0.76875,
+      "n": 160,
+      "catastrophes": 0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "successful": 1.0,
+      "minutes_outside": 0.0,
+      "mae": 0.6004598289232501,
+      "kwh": 19.03487969483284,
+      "saturation_pct": 0.0,
+      "cost": 29.151102729738927,
+      "study_rule_success": 0.94375,
+      "n": 160,
+      "catastrophes": 0
+    }
+  ],
+  "settings": {
+    "decision_seconds": 300,
+    "decisions_per_day": 288,
+    "discount": 0.99,
+    "goal_discount": 0.99,
+    "sac_discount": 0.99,
+    "end_of_day_reward_weight": 0.05588571986991975,
+    "reward_weight_after_a_full_day": 0.05532686267122055,
+    "effective_discount_horizon_steps": 99.99999999999991,
+    "effective_discount_horizon_hours": 8.333333333333327,
+    "goal_settings": {
+      "safe_band": [
+        20.0,
+        24.0
+      ],
+      "goal_band": [
+        21.8,
+        22.2
+      ],
+      "hold_seconds": 900,
+      "reward_mode": "time_penalty",
+      "potential_scale": 0.0,
+      "potential_gamma": 0.99
+    },
+    "safe_waiting_reward": -0.01,
+    "unsafe_reward": -5.0,
+    "terminal_goal_reward": 10.0,
+    "tariff_parameters": {
+      "hourly_prices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1.5,
+        1.5,
+        1
+      ],
+      "ambient_noise_c": 0.6,
+      "load_noise_w": 250,
+      "comfort_per_hour": 65,
+      "smoothness": 0.025,
+      "emergency_penalty": 1000
+    }
+  },
+  "goal_counts": {
+    "all": 360,
+    "all_catastrophic": 246,
+    "example": {
+      "scenario": "nominal-81000",
+      "seed": 11.0,
+      "mae": 5.8633375571729776,
+      "saturation_pct": 69.89141869758163
+    }
+  },
+  "selection": [
+    {
+      "seed": 11,
+      "candidate": 1.0,
+      "confirm": 0.375,
+      "change": -0.625
+    },
+    {
+      "seed": 29,
+      "candidate": 1.0,
+      "confirm": 0.5,
+      "change": -0.5
+    },
+    {
+      "seed": 47,
+      "candidate": 0.625,
+      "confirm": 0.375,
+      "change": -0.25
+    },
+    {
+      "seed": 71,
+      "candidate": 0.625,
+      "confirm": 0.375,
+      "change": -0.25
+    },
+    {
+      "seed": 101,
+      "candidate": 1.0,
+      "confirm": 0.25,
+      "change": -0.75
+    }
+  ],
+  "seed_sd": {
+    "candidate": 0.2053959590644373,
+    "confirm": 0.08838834764831845,
+    "change": 0.22360679774997896
+  },
+  "validation_n": [
+    8
+  ],
+  "reproduced90": {
+    "candidate": 3,
+    "confirm": 0,
+    "change": 0
+  },
+  "algorithms": [
+    {
+      "variant": "frozen_bc_mpc",
+      "cost": 42.23257877341899,
+      "sd": 1.0192265996254133,
+      "seeds": 5,
+      "seconds": 350.2516744999986,
+      "budget": 500000,
+      "scenarios": 8
+    },
+    {
+      "variant": "frozen_ppo_0",
+      "cost": 42.0967105569358,
+      "sd": 0.37623750314715915,
+      "seeds": 5,
+      "seconds": 293.91051473999994,
+      "budget": 500000,
+      "scenarios": 8
+    },
+    {
+      "variant": "frozen_ppo_12",
+      "cost": 41.93539036276604,
+      "sd": 0.38245283860876983,
+      "seeds": 5,
+      "seconds": 287.66480269999977,
+      "budget": 500000,
+      "scenarios": 8
+    },
+    {
+      "variant": "frozen_ppo_24",
+      "cost": 42.13543775013112,
+      "sd": 0.5789470387077685,
+      "seeds": 5,
+      "seconds": 316.78524053999865,
+      "budget": 500000,
+      "scenarios": 8
+    },
+    {
+      "variant": "frozen_recurrent",
+      "cost": 43.24864868220048,
+      "sd": 0.656386430165136,
+      "seeds": 5,
+      "seconds": 2023.0335604800002,
+      "budget": 500000,
+      "scenarios": 8
+    },
+    {
+      "variant": "frozen_residual_ff",
+      "cost": 46.01255167145946,
+      "sd": 0.36483632414478934,
+      "seeds": 5,
+      "seconds": 431.91371097999945,
+      "budget": 500000,
+      "scenarios": 8
+    },
+    {
+      "variant": "frozen_sac_24",
+      "cost": 44.22798049445574,
+      "sd": 3.228389261178493,
+      "seeds": 5,
+      "seconds": 9434.393905480001,
+      "budget": 500000,
+      "scenarios": 8
+    },
+    {
+      "variant": "stress_lagrangian",
+      "cost": 47.41856727196058,
+      "sd": 4.229208708180261,
+      "seeds": 5,
+      "seconds": 362.93742488000134,
+      "budget": 500000,
+      "scenarios": 28
+    },
+    {
+      "variant": "stress_projection",
+      "cost": 37.85325694268952,
+      "sd": 2.0511586018282473,
+      "seeds": 5,
+      "seconds": 412.28980692000187,
+      "budget": 500000,
+      "scenarios": 28
+    },
+    {
+      "variant": "stress_scheduled",
+      "cost": 46.991183048981725,
+      "sd": 3.396989000976966,
+      "seeds": 5,
+      "seconds": 405.5215591,
+      "budget": 500000,
+      "scenarios": 28
+    }
+  ],
+  "rescued_kwh": {
+    "unsupervised_kwh": 2.8319936720415684,
+    "supervised_kwh": 46.47441132621099,
+    "supervised_kwh_after_original_end": 43.52143970979829
+  },
+  "oracle_cost_by_controller": {
+    "PID": 43.68436900932471,
+    "archived_randomized_ppo": 53.05232383986446,
+    "randomized_oracle": 52.14314617895458
+  },
+  "comparisons": [
+    {
+      "task": "goal",
+      "split": "robustness_final_v3",
+      "controller": "goal_normalized",
+      "baseline": "PID",
+      "metric": "successful",
+      "delta": -0.73,
+      "ci": [
+        -0.8149999999999998,
+        -0.6449999999999999
+      ],
+      "p": 3.637978807091713e-12,
+      "pct": -73.0,
+      "holm": 2.9467628337442875e-10
+    },
+    {
+      "task": "goal",
+      "split": "robustness_final_v3",
+      "controller": "goal_normalized",
+      "baseline": "PID",
+      "metric": "catastrophic",
+      "delta": 0.73,
+      "ci": [
+        0.6449999999999999,
+        0.8149999999999998
+      ],
+      "p": 3.637978807091713e-12,
+      "pct": null,
+      "holm": 2.9467628337442875e-10
+    },
+    {
+      "task": "goal",
+      "split": "robustness_final_v3",
+      "controller": "goal_normalized",
+      "baseline": "PID",
+      "metric": "minutes_outside",
+      "delta": 63.00181782496488,
+      "ci": [
+        46.73248360947644,
+        81.43606065682451
+      ],
+      "p": 3.637978807091713e-12,
+      "pct": 3567.2387244284255,
+      "holm": 2.9467628337442875e-10
+    },
+    {
+      "task": "goal",
+      "split": "robustness_final_v3",
+      "controller": "goal_normalized",
+      "baseline": "PID",
+      "metric": "kwh",
+      "delta": 2.557267604508036,
+      "ci": [
+        0.21488960254979242,
+        5.007412056324881
+      ],
+      "p": 0.0005381573264457984,
+      "pct": 106.91243043214597,
+      "holm": 0.025293394342952524
+    },
+    {
+      "task": "goal",
+      "split": "test_final_v3",
+      "controller": "goal_normalized",
+      "baseline": "PID",
+      "metric": "successful",
+      "delta": -0.625,
+      "ci": [
+        -0.73125,
+        -0.51875
+      ],
+      "p": 1.862645149230957e-09,
+      "pct": -62.5,
+      "holm": 1.1362135410308838e-07
+    },
+    {
+      "task": "goal",
+      "split": "test_final_v3",
+      "controller": "goal_normalized",
+      "baseline": "PID",
+      "metric": "catastrophic",
+      "delta": 0.625,
+      "ci": [
+        0.51875,
+        0.73125
+      ],
+      "p": 1.862645149230957e-09,
+      "pct": null,
+      "holm": 1.1362135410308838e-07
+    },
+    {
+      "task": "goal",
+      "split": "test_final_v3",
+      "controller": "goal_normalized",
+      "baseline": "PID",
+      "metric": "minutes_outside",
+      "delta": 50.56219316300262,
+      "ci": [
+        38.43490641820306,
+        63.45025547276498
+      ],
+      "p": 1.862645149230957e-09,
+      "pct": null,
+      "holm": 1.1362135410308838e-07
+    },
+    {
+      "task": "goal",
+      "split": "test_final_v3",
+      "controller": "goal_normalized",
+      "baseline": "PID",
+      "metric": "kwh",
+      "delta": 2.1703256974503784,
+      "ci": [
+        1.3896919707199127,
+        3.123190620851471
+      ],
+      "p": 3.548339009284973e-07,
+      "pct": 195.93046404081554,
+      "holm": 1.9515864551067352e-05
+    },
+    {
+      "task": "tariff",
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "PID",
+      "metric": "successful",
+      "delta": -0.13,
+      "ci": [
+        -0.24500000000000002,
+        -0.019999999999999997
+      ],
+      "p": 0.035400390625,
+      "pct": -28.88888888888889,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "PID",
+      "metric": "minutes_outside",
+      "delta": 58.57927313037186,
+      "ci": [
+        33.32237448974282,
+        87.25348513491757
+      ],
+      "p": 3.061257302761078e-06,
+      "pct": 38.73292734526785,
+      "holm": 0.0001530628651380539
+    },
+    {
+      "task": "tariff",
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "PID",
+      "metric": "kwh",
+      "delta": 1.8028076475044468,
+      "ci": [
+        -0.8368401324224881,
+        5.119252395906972
+      ],
+      "p": 0.40493773964954016,
+      "pct": 4.858980400861757,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "PID",
+      "metric": "cost",
+      "delta": 2.5663897829004325,
+      "ci": [
+        -1.7944443564260153,
+        8.013862285113474
+      ],
+      "p": 0.3826448613508546,
+      "pct": 4.694336775163489,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Nominal MPC",
+      "metric": "successful",
+      "delta": -0.030000000000000006,
+      "ci": [
+        -0.165,
+        0.11000000000000001
+      ],
+      "p": 0.7021484375,
+      "pct": -8.571428571428573,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Nominal MPC",
+      "metric": "minutes_outside",
+      "delta": -0.8693991652053136,
+      "ci": [
+        -33.50580539538851,
+        35.758413856066994
+      ],
+      "p": 0.5317529394524172,
+      "pct": -0.4126484272348719,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Nominal MPC",
+      "metric": "kwh",
+      "delta": 11.466043256179457,
+      "ci": [
+        8.374360291658073,
+        15.201735679354622
+      ],
+      "p": 1.8189894035458565e-12,
+      "pct": 41.78685285523987,
+      "holm": 1.6007106751203537e-10
+    },
+    {
+      "task": "tariff",
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Nominal MPC",
+      "metric": "cost",
+      "delta": 17.721865263973267,
+      "ci": [
+        12.588073265548953,
+        23.923274381828552
+      ],
+      "p": 1.8189894035458565e-12,
+      "pct": 44.8490901943149,
+      "holm": 1.6007106751203537e-10
+    },
+    {
+      "task": "tariff",
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Oracle MPC",
+      "metric": "successful",
+      "delta": -0.08,
+      "ci": [
+        -0.205,
+        0.04999999999999999
+      ],
+      "p": 0.2626953125,
+      "pct": -20.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Oracle MPC",
+      "metric": "minutes_outside",
+      "delta": 52.282582374568165,
+      "ci": [
+        25.849289231402434,
+        83.65319690313429
+      ],
+      "p": 6.773427594453096e-05,
+      "pct": 33.187780039803144,
+      "holm": 0.0032512452453374863
+    },
+    {
+      "task": "tariff",
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Oracle MPC",
+      "metric": "kwh",
+      "delta": 11.107982863289552,
+      "ci": [
+        7.881832881412449,
+        15.050613015203377
+      ],
+      "p": 3.637978807091713e-12,
+      "pct": 39.96048684393503,
+      "holm": 2.9467628337442875e-10
+    },
+    {
+      "task": "tariff",
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Oracle MPC",
+      "metric": "cost",
+      "delta": 17.191320226837217,
+      "ci": [
+        11.86500319299321,
+        23.65939931133198
+      ],
+      "p": 1.8189894035458565e-12,
+      "pct": 42.93002410928704,
+      "holm": 1.6007106751203537e-10
+    },
+    {
+      "task": "tariff",
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "PID",
+      "metric": "successful",
+      "delta": -1.734723475976807e-18,
+      "ci": [
+        -0.04375,
+        0.05
+      ],
+      "p": 1.0,
+      "pct": -1.914177628664063e-16,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "PID",
+      "metric": "minutes_outside",
+      "delta": 3.0506387437517897,
+      "ci": [
+        0.5675608681871088,
+        6.362538087976169
+      ],
+      "p": 0.03125,
+      "pct": 37.18035717795836,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "PID",
+      "metric": "kwh",
+      "delta": 2.048186334513846,
+      "ci": [
+        0.9277530428723977,
+        3.207047187020742
+      ],
+      "p": 0.0016667949967086315,
+      "pct": 7.101288789644577,
+      "holm": 0.07500577485188842
+    },
+    {
+      "task": "tariff",
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "PID",
+      "metric": "cost",
+      "delta": 2.8367584873890905,
+      "ci": [
+        1.2095270654136587,
+        4.492826817351807
+      ],
+      "p": 0.0031568114645779133,
+      "pct": 6.494860313222858,
+      "holm": 0.13574289297685027
+    },
+    {
+      "task": "tariff",
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Nominal MPC",
+      "metric": "successful",
+      "delta": 0.031249999999999997,
+      "ci": [
+        -0.025,
+        0.10625
+      ],
+      "p": 0.5,
+      "pct": 3.5714285714285707,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Nominal MPC",
+      "metric": "minutes_outside",
+      "delta": -17.569822563202063,
+      "ci": [
+        -38.72212169998862,
+        -0.27150616563387797
+      ],
+      "p": 0.109375,
+      "pct": -60.952496312005316,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Nominal MPC",
+      "metric": "kwh",
+      "delta": 8.654732122220743,
+      "ci": [
+        7.504230488981207,
+        9.82169130582635
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 38.92231406109616,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Nominal MPC",
+      "metric": "cost",
+      "delta": 13.331706359617208,
+      "ci": [
+        11.481937895737312,
+        15.205452151703529
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 40.177492715818055,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Oracle MPC",
+      "metric": "successful",
+      "delta": -0.03125,
+      "ci": [
+        -0.06875,
+        0.0
+      ],
+      "p": 0.25,
+      "pct": -3.3333333333333335,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Oracle MPC",
+      "metric": "minutes_outside",
+      "delta": 4.648684446756492,
+      "ci": [
+        -1.7677524612008328,
+        13.09767306553954
+      ],
+      "p": 0.21875,
+      "pct": 70.36074921069851,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Oracle MPC",
+      "metric": "kwh",
+      "delta": 8.493070994234973,
+      "ci": [
+        7.305039182086281,
+        9.696196667891329
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 37.919601121175475,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "baseline": "Oracle MPC",
+      "metric": "cost",
+      "delta": 13.099135003781235,
+      "ci": [
+        11.239284622872479,
+        14.968523128707538
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 39.20183323052616,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "baseline": "PID",
+      "metric": "successful",
+      "delta": -0.10499999999999998,
+      "ci": [
+        -0.175,
+        -0.045000000000000005
+      ],
+      "p": 0.0009765625,
+      "pct": -12.727272727272727,
+      "holm": 0.044921875
+    },
+    {
+      "task": "tariff",
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "baseline": "PID",
+      "metric": "minutes_outside",
+      "delta": 8.48673853466472,
+      "ci": [
+        3.491887928373808,
+        14.027135470090531
+      ],
+      "p": 0.0029667913913726807,
+      "pct": 70.4477520847941,
+      "holm": 0.13053882122039795
+    },
+    {
+      "task": "tariff",
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "baseline": "PID",
+      "metric": "kwh",
+      "delta": 6.2791395986227645,
+      "ci": [
+        4.438521833400159,
+        8.081149027285417
+      ],
+      "p": 7.880189514253289e-07,
+      "pct": 28.025242872685368,
+      "holm": 4.09769854741171e-05
+    },
+    {
+      "task": "tariff",
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "baseline": "PID",
+      "metric": "cost",
+      "delta": 9.240476655332127,
+      "ci": [
+        6.244250626366348,
+        12.137869197884752
+      ],
+      "p": 2.6737125153886154e-06,
+      "pct": 27.123000716998405,
+      "holm": 0.0001363593382848194
+    },
+    {
+      "task": "tariff",
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "baseline": "Nominal MPC",
+      "metric": "successful",
+      "delta": 0.07,
+      "ci": [
+        -0.05500000000000001,
+        0.20500000000000002
+      ],
+      "p": 0.2572021484375,
+      "pct": 10.76923076923077,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "baseline": "Nominal MPC",
+      "metric": "minutes_outside",
+      "delta": -5.1652423947393915,
+      "ci": [
+        -17.76674576145399,
+        5.690299409903622
+      ],
+      "p": 0.871207794174552,
+      "pct": -20.09912982716513,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "baseline": "Nominal MPC",
+      "metric": "kwh",
+      "delta": 13.502271890876042,
+      "ci": [
+        12.04806324209512,
+        14.913590074034142
+      ],
+      "p": 1.8189894035458565e-12,
+      "pct": 88.93507570021048,
+      "holm": 1.6007106751203537e-10
+    },
+    {
+      "task": "tariff",
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "baseline": "Nominal MPC",
+      "metric": "cost",
+      "delta": 20.355996425501473,
+      "ci": [
+        17.768768558665986,
+        22.897239596853495
+      ],
+      "p": 1.8189894035458565e-12,
+      "pct": 88.68453657516841,
+      "holm": 1.6007106751203537e-10
+    },
+    {
+      "task": "tariff",
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "baseline": "Oracle MPC",
+      "metric": "successful",
+      "delta": 0.07,
+      "ci": [
+        -0.05500000000000001,
+        0.20500000000000002
+      ],
+      "p": 0.2572021484375,
+      "pct": 10.76923076923077,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "baseline": "Oracle MPC",
+      "metric": "minutes_outside",
+      "delta": -3.86550551963471,
+      "ci": [
+        -15.68959677965415,
+        6.419132093838429
+      ],
+      "p": 0.5823858305811882,
+      "pct": -15.842820725571794,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "baseline": "Oracle MPC",
+      "metric": "kwh",
+      "delta": 13.467544934734448,
+      "ci": [
+        12.012107190227386,
+        14.892349769701038
+      ],
+      "p": 1.8189894035458565e-12,
+      "pct": 88.50390097948278,
+      "holm": 1.6007106751203537e-10
+    },
+    {
+      "task": "tariff",
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "baseline": "Oracle MPC",
+      "metric": "cost",
+      "delta": 20.30241921472375,
+      "ci": [
+        17.6884645316014,
+        22.87456040494187
+      ],
+      "p": 1.8189894035458565e-12,
+      "pct": 88.2451372335699,
+      "holm": 1.6007106751203537e-10
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "baseline": "PID",
+      "metric": "successful",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "baseline": "PID",
+      "metric": "minutes_outside",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": null,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "baseline": "PID",
+      "metric": "kwh",
+      "delta": -1.7603178621030438,
+      "ci": [
+        -2.327480611281179,
+        -1.215482464750012
+      ],
+      "p": 4.209578037261963e-07,
+      "pct": -8.465021105394213,
+      "holm": 2.27317214012146e-05
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "baseline": "PID",
+      "metric": "cost",
+      "delta": -2.7937258763231867,
+      "ci": [
+        -3.640870681126699,
+        -1.9908153699387623
+      ],
+      "p": 3.259629011154175e-08,
+      "pct": -8.745471483897791,
+      "holm": 1.8905848264694214e-06
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "baseline": "Nominal MPC",
+      "metric": "successful",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "baseline": "Nominal MPC",
+      "metric": "minutes_outside",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": null,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "baseline": "Nominal MPC",
+      "metric": "kwh",
+      "delta": 3.786523552249315,
+      "ci": [
+        3.395216298667617,
+        4.176700269160615
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 24.832339413130775,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "baseline": "Nominal MPC",
+      "metric": "cost",
+      "delta": 6.062989138940732,
+      "ci": [
+        5.414999598127955,
+        6.7061872934287186
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 26.26021877056749,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "baseline": "Oracle MPC",
+      "metric": "successful",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "baseline": "Oracle MPC",
+      "metric": "minutes_outside",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": null,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "baseline": "Oracle MPC",
+      "metric": "kwh",
+      "delta": 3.8159238622328084,
+      "ci": [
+        3.4068940470778792,
+        4.233199315578219
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 25.073493242281724,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "baseline": "Oracle MPC",
+      "metric": "cost",
+      "delta": 6.094183579135957,
+      "ci": [
+        5.431490750403412,
+        6.756672840809263
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 26.431040241456486,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "PID",
+      "metric": "successful",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "PID",
+      "metric": "minutes_outside",
+      "delta": 0.12132162704453248,
+      "ci": [
+        0.0,
+        0.32941725068835853
+      ],
+      "p": 0.5,
+      "pct": null,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "PID",
+      "metric": "kwh",
+      "delta": -1.9150946244823523,
+      "ci": [
+        -2.5954141574380865,
+        -1.2399528573085508
+      ],
+      "p": 3.949552774429321e-05,
+      "pct": -9.20931200215314,
+      "holm": 0.0019352808594703674
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "PID",
+      "metric": "cost",
+      "delta": -3.1655220158836848,
+      "ci": [
+        -4.187865447901389,
+        -2.167820593515588
+      ],
+      "p": 7.869675755500793e-08,
+      "pct": -9.909341054604905,
+      "holm": 4.407018423080444e-06
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "Nominal MPC",
+      "metric": "successful",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "Nominal MPC",
+      "metric": "minutes_outside",
+      "delta": 0.12132162704453248,
+      "ci": [
+        0.0,
+        0.32941725068835853
+      ],
+      "p": 0.5,
+      "pct": null,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "Nominal MPC",
+      "metric": "kwh",
+      "delta": 3.6317467898700064,
+      "ci": [
+        3.39710221654818,
+        3.871946143257504
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 23.817300408715933,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "Nominal MPC",
+      "metric": "cost",
+      "delta": 5.691192999380234,
+      "ci": [
+        5.276957823729537,
+        6.106350282166754
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 24.64988305345339,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "Oracle MPC",
+      "metric": "successful",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "Oracle MPC",
+      "metric": "minutes_outside",
+      "delta": 0.12132162704453248,
+      "ci": [
+        0.0,
+        0.32941725068835853
+      ],
+      "p": 0.5,
+      "pct": null,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "Oracle MPC",
+      "metric": "kwh",
+      "delta": 3.6611470998535,
+      "ci": [
+        3.406991747129177,
+        3.921445213293207
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 24.056493363434804,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "Oracle MPC",
+      "metric": "cost",
+      "delta": 5.72238743957546,
+      "ci": [
+        5.295235004564925,
+        6.158256314260442
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 24.818525849867555,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "Archived tariff PPO",
+      "metric": "successful",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "Archived tariff PPO",
+      "metric": "minutes_outside",
+      "delta": 0.12132162704453248,
+      "ci": [
+        0.0,
+        0.32941725068835853
+      ],
+      "p": 0.5,
+      "pct": null,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "Archived tariff PPO",
+      "metric": "kwh",
+      "delta": -0.1547767623793086,
+      "ci": [
+        -0.32512708499998694,
+        0.019184795819003533
+      ],
+      "p": 0.08720785705372691,
+      "pct": -0.8131218313994595,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "baseline": "Archived tariff PPO",
+      "metric": "cost",
+      "delta": -0.37179613956049784,
+      "ci": [
+        -0.6241176944069936,
+        -0.12212421239166425
+      ],
+      "p": 0.016532947774976492,
+      "pct": -1.275410206630724,
+      "holm": 0.6943838065490127
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "PID",
+      "metric": "successful",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "PID",
+      "metric": "minutes_outside",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": null,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "PID",
+      "metric": "kwh",
+      "delta": -1.7603178621030438,
+      "ci": [
+        -2.327480611281179,
+        -1.215482464750012
+      ],
+      "p": 4.209578037261963e-07,
+      "pct": -8.465021105394213,
+      "holm": 2.27317214012146e-05
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "PID",
+      "metric": "cost",
+      "delta": -2.7937258763231867,
+      "ci": [
+        -3.640870681126699,
+        -1.9908153699387623
+      ],
+      "p": 3.259629011154175e-08,
+      "pct": -8.745471483897791,
+      "holm": 1.8905848264694214e-06
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "Nominal MPC",
+      "metric": "successful",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "Nominal MPC",
+      "metric": "minutes_outside",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": null,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "Nominal MPC",
+      "metric": "kwh",
+      "delta": 3.786523552249315,
+      "ci": [
+        3.395216298667617,
+        4.176700269160615
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 24.832339413130775,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "Nominal MPC",
+      "metric": "cost",
+      "delta": 6.062989138940732,
+      "ci": [
+        5.414999598127955,
+        6.7061872934287186
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 26.26021877056749,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "Oracle MPC",
+      "metric": "successful",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "Oracle MPC",
+      "metric": "minutes_outside",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": null,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "Oracle MPC",
+      "metric": "kwh",
+      "delta": 3.8159238622328084,
+      "ci": [
+        3.4068940470778792,
+        4.233199315578219
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 25.073493242281724,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "Oracle MPC",
+      "metric": "cost",
+      "delta": 6.094183579135957,
+      "ci": [
+        5.431490750403412,
+        6.756672840809263
+      ],
+      "p": 4.656612873077393e-10,
+      "pct": 26.431040241456486,
+      "holm": 3.585591912269592e-08
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "Archived tariff PPO",
+      "metric": "successful",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "Archived tariff PPO",
+      "metric": "minutes_outside",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": null,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "Archived tariff PPO",
+      "metric": "kwh",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    },
+    {
+      "task": "tariff",
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "baseline": "Archived tariff PPO",
+      "metric": "cost",
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "pct": 0.0,
+      "holm": 1.0
+    }
+  ],
+  "notes": [
+    "V3 is development only. Nominal goal and stress have separate denominators.",
+    "The archived oracle gap does not identify a single causal mechanism."
+  ]
+}
