@@ -1,0 +1,24 @@
+{
+  "hardware": {
+    "devices": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "python": "3.13.16",
+    "pandas": "2.3.3"
+  },
+  "split_match": {
+    "test_train_v4": {
+      "cases": 320,
+      "identical_hashes": 72
+    },
+    "test_a_v4": {
+      "cases": 80,
+      "identical_hashes": 18
+    }
+  },
+  "source": "https://www.kaggle.com/code/hossamnabil202202228/thermal-v4-dual-t4-training",
+  "evaluation": "All models replayed on the Windows CPU, V4 validation A only."
+}

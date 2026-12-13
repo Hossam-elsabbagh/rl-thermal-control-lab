@@ -1,0 +1,8 @@
+{
+  "source": "https://www.kaggle.com/code/hossamnabil202202228/thermal-v4-dual-t4-training",
+  "version": 1,
+  "status": "successful",
+  "seconds": 394.2,
+  "accelerator": "GPU T4 x2",
+  "provenance": "Kaggle version 1 runtime and terminal status, read from the completed notebook page. Worker training time is recorded separately in source/*.csv and is not wall time."
+}

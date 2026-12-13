@@ -1,0 +1,2 @@
+seed,method,update,seconds,loss,steps
+11,bptt,1,0.066401848000055,1.4491899013519287,4608
