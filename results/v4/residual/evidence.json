@@ -1,0 +1,23 @@
+{
+  "recipe": "frequent",
+  "seconds": 375.35004033100006,
+  "jobs": 15,
+  "active": 73867530,
+  "scheduled": 75202560,
+  "minimum_smoke": 4608,
+  "validation_checks": 25,
+  "maximum_replay_drift": {
+    "max_diff_cost": 4.443363508244147e-07,
+    "max_diff_kwh": 3.083321118424465e-07,
+    "max_diff_mae": 1.578395641965713e-08,
+    "max_diff_outside": 3.300640678105537e-06,
+    "max_diff_success": 0.0,
+    "max_diff_study": 0.0,
+    "max_diff_catastrophic": 0.0
+  },
+  "replications": 5,
+  "confirmation_seeds": 5,
+  "audit_scenarios": 320,
+  "audit_episodes": 13120,
+  "paired_tests": 336
+}

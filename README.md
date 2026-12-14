@@ -1,5 +1,13 @@
 # Adaptive Temperature Control in Thermodynamic Systems Using Reinforcement Learning
 
+## Constrained GRU-PPO tariff study
+
+On 320 new simulated days, the hybrid reduced nominal cost by 4.00% versus the
+previous Kaggle GRU. Both passed every nominal day. Removing the learned correction
+reduced the nominal saving to 3.74%. See the [matched audit and limitations](results/v4/residual/tables.md)
+and [reproduction commands](docs/Residual_Protocol.md). The audit is available in
+`python -m streamlit run app_v4.py`.
+
 <!-- v4 -->
 ## Current V4 study
 

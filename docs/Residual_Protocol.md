@@ -98,3 +98,29 @@ Use Python 3.11 with `requirements-lock.txt`. On Windows, replace `python` with
   the tables from cached results. `python -m scripts.v4_residual_dashboard` runs
   headless UI checks. To explore development scenarios, launch
   `python -m streamlit run app_v4.py`.
+
+## Outcome
+
+The [Kaggle run](https://www.kaggle.com/code/hossamnabil202202228/thermal-lab-constrained-gru-ppo-and-pid)
+completed on two Tesla T4 devices. The selected frequent-update recipe replicated on
+all five fresh training seeds on B. The recorded software versions differ from the
+pinned local CPU environment. CPU development replay reproduced every tariff, study
+and shutdown label. See the [audit and seed tables](../results/v4/residual/tables.md).
+
+The hybrid improved nominal and stress cost against the earlier GRU, while the earlier
+GRU still tracked 22 °C more closely in both families and passed more stress days.
+On randomized equipment, the hybrid matched PID's pass rate at lower cost but had
+higher tracking error. Nominal MPC and structured V4 retained lower nominal costs
+with larger tracking errors. The learned correction added 0.27% nominal savings over
+the same forecast PI loop with correction disabled. Success and safety were nearly
+identical with either loop. The batch comparison estimates the combined effect of
+parallel rollout width and update frequency. The hybrid combines several other
+changes, so the experiment does not isolate each contribution.
+
+On extreme equipment, the hybrid passed 60.75% under the tariff rule, compared with
+61.75% for the earlier GRU and 61.25% with the correction disabled. The physical
+bound rules out passing at least 24 of 80 extreme days. The hybrid still failed 37
+of 400 extreme runs beyond that bound. Heat pulses and sensor noise produced most
+of these additional failures. All observed hybrid shutdowns were physically forced.
+The evaluation is synthetic and single-zone. This experiment covers tariff and study.
+The separate goal evidence remains in the [V4 results](V4_Results.md).

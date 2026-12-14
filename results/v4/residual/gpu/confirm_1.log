@@ -1,0 +1,32 @@
+confirm_frequent_7003_smoke 1 / 1 updates 2.2 s
+confirm_frequent_7003 smoke 4608 steps, initial estimate 301.8 seconds
+confirm_frequent_7003 10 / 136 updates 3.4 s
+confirm_frequent_7003 20 / 136 updates 6.6 s
+confirm_frequent_7003 30 / 136 updates 10.0 s
+confirm_frequent_7003 40 / 136 updates 13.3 s
+confirm_frequent_7003 50 / 136 updates 16.4 s
+confirm_frequent_7003 60 / 136 updates 19.7 s
+confirm_frequent_7003 70 / 136 updates 23.0 s
+confirm_frequent_7003 80 / 136 updates 26.4 s
+confirm_frequent_7003 90 / 136 updates 29.9 s
+confirm_frequent_7003 100 / 136 updates 33.4 s
+confirm_frequent_7003 110 / 136 updates 36.9 s
+confirm_frequent_7003 120 / 136 updates 40.3 s
+confirm_frequent_7003 130 / 136 updates 43.6 s
+confirm_frequent_7003 136 / 136 updates 45.5 s
+confirm_frequent_7013_smoke 1 / 1 updates 0.3 s
+confirm_frequent_7013 smoke 4608 steps, initial estimate 38.0 seconds
+confirm_frequent_7013 10 / 136 updates 3.2 s
+confirm_frequent_7013 20 / 136 updates 6.7 s
+confirm_frequent_7013 30 / 136 updates 10.0 s
+confirm_frequent_7013 40 / 136 updates 13.3 s
+confirm_frequent_7013 50 / 136 updates 16.5 s
+confirm_frequent_7013 60 / 136 updates 19.8 s
+confirm_frequent_7013 70 / 136 updates 23.1 s
+confirm_frequent_7013 80 / 136 updates 26.4 s
+confirm_frequent_7013 90 / 136 updates 29.8 s
+confirm_frequent_7013 100 / 136 updates 33.0 s
+confirm_frequent_7013 110 / 136 updates 36.3 s
+confirm_frequent_7013 120 / 136 updates 39.6 s
+confirm_frequent_7013 130 / 136 updates 43.0 s
+confirm_frequent_7013 136 / 136 updates 44.9 s

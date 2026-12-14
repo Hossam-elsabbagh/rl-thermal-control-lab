@@ -1,0 +1,59 @@
+search_wide_11_smoke 1 / 1 updates 4.9 s
+search_wide_11 smoke 4608 steps, initial estimate 330.0 seconds
+search_wide_11 10 / 68 updates 4.2 s
+search_wide_11 20 / 68 updates 8.3 s
+search_wide_11 30 / 68 updates 12.4 s
+search_wide_11 40 / 68 updates 16.5 s
+search_wide_11 50 / 68 updates 20.8 s
+search_wide_11 60 / 68 updates 24.8 s
+search_wide_11 68 / 68 updates 28.0 s
+search_wide_47_smoke 1 / 1 updates 0.3 s
+search_wide_47 smoke 4608 steps, initial estimate 21.5 seconds
+search_wide_47 10 / 68 updates 4.0 s
+search_wide_47 20 / 68 updates 8.1 s
+search_wide_47 30 / 68 updates 12.4 s
+search_wide_47 40 / 68 updates 16.5 s
+search_wide_47 50 / 68 updates 20.7 s
+search_wide_47 60 / 68 updates 24.7 s
+search_wide_47 68 / 68 updates 27.9 s
+search_wide_101_smoke 1 / 1 updates 0.3 s
+search_wide_101 smoke 4608 steps, initial estimate 20.2 seconds
+search_wide_101 10 / 68 updates 4.1 s
+search_wide_101 20 / 68 updates 8.2 s
+search_wide_101 30 / 68 updates 12.4 s
+search_wide_101 40 / 68 updates 16.5 s
+search_wide_101 50 / 68 updates 20.6 s
+search_wide_101 60 / 68 updates 24.7 s
+search_wide_101 68 / 68 updates 28.0 s
+search_frequent_29_smoke 1 / 1 updates 0.3 s
+search_frequent_29 smoke 4608 steps, initial estimate 38.3 seconds
+search_frequent_29 10 / 136 updates 3.3 s
+search_frequent_29 20 / 136 updates 6.6 s
+search_frequent_29 30 / 136 updates 9.9 s
+search_frequent_29 40 / 136 updates 13.2 s
+search_frequent_29 50 / 136 updates 16.4 s
+search_frequent_29 60 / 136 updates 19.6 s
+search_frequent_29 70 / 136 updates 22.9 s
+search_frequent_29 80 / 136 updates 26.2 s
+search_frequent_29 90 / 136 updates 29.5 s
+search_frequent_29 100 / 136 updates 32.9 s
+search_frequent_29 110 / 136 updates 36.3 s
+search_frequent_29 120 / 136 updates 39.6 s
+search_frequent_29 130 / 136 updates 42.9 s
+search_frequent_29 136 / 136 updates 44.8 s
+search_frequent_71_smoke 1 / 1 updates 0.3 s
+search_frequent_71 smoke 4608 steps, initial estimate 39.6 seconds
+search_frequent_71 10 / 136 updates 3.3 s
+search_frequent_71 20 / 136 updates 6.7 s
+search_frequent_71 30 / 136 updates 10.1 s
+search_frequent_71 40 / 136 updates 13.5 s
+search_frequent_71 50 / 136 updates 16.9 s
+search_frequent_71 60 / 136 updates 20.2 s
+search_frequent_71 70 / 136 updates 23.5 s
+search_frequent_71 80 / 136 updates 26.8 s
+search_frequent_71 90 / 136 updates 30.2 s
+search_frequent_71 100 / 136 updates 33.7 s
+search_frequent_71 110 / 136 updates 37.1 s
+search_frequent_71 120 / 136 updates 40.6 s
+search_frequent_71 130 / 136 updates 44.0 s
+search_frequent_71 136 / 136 updates 46.1 s

@@ -29,6 +29,9 @@ output/
 /models/v4/work/
 /results/v4/*.log
 /results/v4/*.ipynb
+/models/v4/residual/**/*.resume
+/models/v4/residual/**/*.pending
+/results/v4/residual/*.log
 
 # V2 checkpoints and raw runs remain local unless explicitly released.
 /models/v2/

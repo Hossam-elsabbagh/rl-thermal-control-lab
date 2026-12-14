@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "task": "Goal",
+      "controller": "residual"
+    },
+    {
+      "task": "Study",
+      "controller": "guard_ppo"
+    },
+    {
+      "task": "Tariff",
+      "controller": "guard_ppo"
+    },
+    {
+      "task": "Study",
+      "family": "tariff",
+      "controller": "Constrained GRU-PPO + PID",
+      "supervised": false
+    },
+    {
+      "task": "Study",
+      "family": "tariff",
+      "controller": "Forecast PID without GRU",
+      "supervised": true
+    },
+    {
+      "task": "Study",
+      "family": "stress",
+      "controller": "Constrained GRU-PPO + PID",
+      "supervised": false
+    },
+    {
+      "task": "Study",
+      "family": "stress",
+      "controller": "Forecast PID without GRU",
+      "supervised": true
+    },
+    {
+      "task": "Study",
+      "family": "cross",
+      "controller": "Constrained GRU-PPO + PID",
+      "supervised": false
+    },
+    {
+      "task": "Study",
+      "family": "cross",
+      "controller": "Forecast PID without GRU",
+      "supervised": true
+    },
+    {
+      "task": "Tariff",
+      "family": "tariff",
+      "controller": "Constrained GRU-PPO + PID",
+      "supervised": false
+    },
+    {
+      "task": "Tariff",
+      "family": "tariff",
+      "controller": "Forecast PID without GRU",
+      "supervised": true
+    },
+    {
+      "task": "Tariff",
+      "family": "stress",
+      "controller": "Constrained GRU-PPO + PID",
+      "supervised": false
+    },
+    {
+      "task": "Tariff",
+      "family": "stress",
+      "controller": "Forecast PID without GRU",
+      "supervised": true
+    },
+    {
+      "task": "Tariff",
+      "family": "cross",
+      "controller": "Constrained GRU-PPO + PID",
+      "supervised": false
+    },
+    {
+      "task": "Tariff",
+      "family": "cross",
+      "controller": "Forecast PID without GRU",
+      "supervised": true
+    },
+    {
+      "page": "audit",
+      "domain": "ood"
+    },
+    {
+      "page": "audit",
+      "domain": "randomized"
+    },
+    {
+      "page": "audit",
+      "domain": "robustness"
+    },
+    {
+      "page": "audit",
+      "domain": "test"
+    }
+  ]
+}

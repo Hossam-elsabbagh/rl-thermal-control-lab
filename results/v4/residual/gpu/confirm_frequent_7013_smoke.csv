@@ -1,0 +1,2 @@
+seed,update,width,steps,seconds,std,lambda_error,lambda_outside,exposure,cost,kwh,outside,mae,success,catastrophic,study,minutes,movement,returns,loss,value_loss,clip_fraction
+7013,1,16,4608,0.2797625020000396,0.52,0.0,0.19,0.0,32.322833293589184,21.211478502438613,0.0,0.2965312477963786,1.0,0.0,1.0,1440.0,13.646816700644306,-34.15008738630278,0.4056183397769928,6.769390106201172,0.0
