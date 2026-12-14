@@ -1,5 +1,13 @@
 # Adaptive Temperature Control in Thermodynamic Systems Using Reinforcement Learning
 
+## V5 software qualification
+
+V5 adds a continuous two-zone simulator, independent safety arbitration,
+timestamped sensors and forecasts, mock equipment, a read-only control
+monitor and a V5 dashboard. Start with the
+[readiness report](docs/v5/PRODUCTION_READINESS_REPORT.md) or
+[local deployment guide](docs/v5/DEPLOYMENT_GUIDE.md).
+
 ## Constrained GRU-PPO tariff study
 
 On 320 new simulated days, the hybrid reduced nominal cost by 4.00% versus the

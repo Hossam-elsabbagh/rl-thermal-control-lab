@@ -1,0 +1,9 @@
+{
+  "nominal_incremental_percent": -0.2734536915162551,
+  "extreme_tariff": {
+    "recurrent": 0.6175,
+    "residual": 0.6075
+  },
+  "extreme_v4_impossible_days": 24,
+  "extreme_v4_additional_failures": 37
+}

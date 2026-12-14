@@ -1,0 +1,38 @@
+{
+  "capacity_j_per_k": 1700000.000000002,
+  "conductance_w_per_k": 175.0000000000002,
+  "one_step_rmse_c": {
+    "train": 2.5125088584024656e-15,
+    "validation": 3.009629047652429e-15,
+    "test": 3.439632293309025e-15
+  },
+  "usable_transitions": [
+    143,
+    47,
+    47
+  ],
+  "rows": 240,
+  "missing_by_column": {
+    "timestamp": 0,
+    "indoor_c": 0,
+    "outdoor_c": 0,
+    "thermal_w": 0,
+    "internal_w": 0
+  },
+  "valid_bootstraps": 300,
+  "intervals95": [
+    [
+      1699999.9999999993,
+      174.9999999999997
+    ],
+    [
+      1700000.0000000051,
+      175.0000000000007
+    ]
+  ],
+  "provenance": "synthetic",
+  "truth": {
+    "capacity_j_per_k": 1700000.0,
+    "conductance_w_per_k": 175.0
+  }
+}

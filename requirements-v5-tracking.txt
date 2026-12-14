@@ -1,0 +1,2 @@
+# Optional local experiment tracking. Install in a separate environment.
+mlflow==3.18.1

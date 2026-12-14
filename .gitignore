@@ -25,6 +25,7 @@ output/
 .venv-v2/
 .venv-v4/
 .venv-v4-clean/
+.venv-v5/
 .venv-v4-independent-*/
 /models/v4/work/
 /results/v4/*.log

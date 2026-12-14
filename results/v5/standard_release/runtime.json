@@ -1,0 +1,7 @@
+{
+  "seconds": 65.12460810001357,
+  "workers": 3,
+  "episodes": 160,
+  "independent_scenarios": 32,
+  "training_rollouts": 120
+}

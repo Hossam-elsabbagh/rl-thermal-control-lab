@@ -1,0 +1,581 @@
+{
+  "base_commit": "e70dcf9d4ac91b9f228649c942f76d6244ac2ece",
+  "source_sha256_lf": {
+    "__init__.py": "150c6faaf229434db0beb4aa27c3299c7057e90929902568277a4d3713fff4bd",
+    "calibration.py": "7162abd3ab5098b565da239b5160b39301c9e1ddb1c632f613f0c02f9e36b4e6",
+    "device.py": "849c54bee664bb8f00a01bdf331c3569ad4a4055e70817045b74987947ecb2aa",
+    "evaluate.py": "3d3463fb56efc07712ee09ceb3f692778095c73552ed4685de19cb985b1a26f2",
+    "experiment.py": "8afcde4926ef53d3e6ce5dac9d00011d40ded90afbc33f35070adca4682c07bb",
+    "inputs.py": "9249b6e72942eeeb48b8c6aef20f9cb8a3044231b0e809491770e3745c0b2ef3",
+    "monitor.py": "d640c2493c0b86fbaed43cb8b29b0b789a70b09275001f549d4ffaee725bf8da",
+    "physics.py": "2baf528a36d7c4eed4664d52b917374de49e8078f8ae980d9cb549298ce9b09d",
+    "safety.py": "f3f4bbfbfd4724876f14a4841dca869423da26278df72ca6de75159d49a452ae",
+    "service.py": "99b4029ab539e475081eea1e479fa077c68de21bb442603aeb512b11440715cb"
+  },
+  "test_cases": [
+    {
+      "seed": 61000,
+      "family": "typical",
+      "faults": []
+    },
+    {
+      "seed": 61001,
+      "family": "typical",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61002,
+      "family": "typical",
+      "faults": []
+    },
+    {
+      "seed": 61003,
+      "family": "typical",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61004,
+      "family": "typical",
+      "faults": []
+    },
+    {
+      "seed": 61005,
+      "family": "typical",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61006,
+      "family": "typical",
+      "faults": []
+    },
+    {
+      "seed": 61007,
+      "family": "typical",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61100,
+      "family": "winter",
+      "faults": []
+    },
+    {
+      "seed": 61101,
+      "family": "winter",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61102,
+      "family": "winter",
+      "faults": []
+    },
+    {
+      "seed": 61103,
+      "family": "winter",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61104,
+      "family": "winter",
+      "faults": []
+    },
+    {
+      "seed": 61105,
+      "family": "winter",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61106,
+      "family": "winter",
+      "faults": []
+    },
+    {
+      "seed": 61107,
+      "family": "winter",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61200,
+      "family": "heatwave",
+      "faults": []
+    },
+    {
+      "seed": 61201,
+      "family": "heatwave",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61202,
+      "family": "heatwave",
+      "faults": []
+    },
+    {
+      "seed": 61203,
+      "family": "heatwave",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61204,
+      "family": "heatwave",
+      "faults": []
+    },
+    {
+      "seed": 61205,
+      "family": "heatwave",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61206,
+      "family": "heatwave",
+      "faults": []
+    },
+    {
+      "seed": 61207,
+      "family": "heatwave",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61300,
+      "family": "unseen",
+      "faults": []
+    },
+    {
+      "seed": 61301,
+      "family": "unseen",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61302,
+      "family": "unseen",
+      "faults": []
+    },
+    {
+      "seed": 61303,
+      "family": "unseen",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61304,
+      "family": "unseen",
+      "faults": []
+    },
+    {
+      "seed": 61305,
+      "family": "unseen",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    },
+    {
+      "seed": 61306,
+      "family": "unseen",
+      "faults": []
+    },
+    {
+      "seed": 61307,
+      "family": "unseen",
+      "faults": [
+        {
+          "kind": "frozen",
+          "begin": 100,
+          "end": 114
+        },
+        {
+          "kind": "reject",
+          "begin": 100,
+          "end": 105
+        },
+        {
+          "kind": "missing_forecast",
+          "begin": 210,
+          "end": 230
+        },
+        {
+          "kind": "disconnect",
+          "begin": 305,
+          "end": 310
+        }
+      ]
+    }
+  ],
+  "budget": "standard",
+  "training": [
+    41000,
+    41001,
+    41002,
+    41003,
+    41004,
+    41005,
+    41006,
+    41007,
+    41008,
+    41009,
+    41010,
+    41011,
+    41012,
+    41013,
+    41014,
+    41015,
+    41016,
+    41017,
+    41018,
+    41019,
+    41020,
+    41021,
+    41022,
+    41023
+  ],
+  "test": [
+    61000,
+    61001,
+    61002,
+    61003,
+    61004,
+    61005,
+    61006,
+    61007,
+    61100,
+    61101,
+    61102,
+    61103,
+    61104,
+    61105,
+    61106,
+    61107,
+    61200,
+    61201,
+    61202,
+    61203,
+    61204,
+    61205,
+    61206,
+    61207,
+    61300,
+    61301,
+    61302,
+    61303,
+    61304,
+    61305,
+    61306,
+    61307
+  ],
+  "models": {
+    "11": 0.15,
+    "29": 0.25,
+    "47": 0.75
+  },
+  "days": 7,
+  "sha256": "5f138ca99c92c5e653dd20750523a6c7c1df02ccae37e3376a1432a8c764e7c3"
+}

@@ -1,0 +1,56 @@
+services:
+  monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile.v5
+    image: thermal-lab-v5-local
+    init: true
+    # A new journal is created on every start. Existing journals are preserved.
+    command: ["sh", "-ec", "dir=$$(mktemp -d /var/lib/thermal/run.XXXXXX); exec python -m thermal_v5.daemon --journal \"$$dir/events.jsonl\""]
+    ports:
+      - "127.0.0.1:8505:8505"
+    restart: on-failure:3
+    volumes:
+      - journals:/var/lib/thermal
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8765/ready', timeout=1).close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    mem_limit: 512m
+    cpus: 1.0
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  dashboard:
+    image: thermal-lab-v5-local
+    pull_policy: never
+    init: true
+    depends_on:
+      monitor:
+        condition: service_healthy
+    network_mode: "service:monitor"
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - app_v5.py
+      - --server.address=0.0.0.0
+      - --server.port=8505
+      - --server.headless=true
+      - --browser.gatherUsageStats=false
+    restart: on-failure:3
+    mem_limit: 768m
+    cpus: 1.0
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      HOME: /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  journals: {}
