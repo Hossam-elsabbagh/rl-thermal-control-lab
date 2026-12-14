@@ -21,3 +21,6 @@ an independent bank for the fresh-cache control.
 The first container start used an image built before the cooperative
 shutdown entry point was added. Its monitor failed to import that entry
 point. The image was rebuilt from the current Dockerfile before retrying.
+The retry initially returned a Docker Desktop API error during Compose
+startup. The running rebuilt monitor later returned HTTP 200 for
+readiness, and a separate dashboard request returned `ok`.

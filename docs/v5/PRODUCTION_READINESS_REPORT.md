@@ -83,6 +83,14 @@ was 96% for sensor and forecast input validation, 95% for safety arbitration
 and 92% for the service. The mock actuator reached 89%. The V5 notebook
 executed locally with the registered project kernel.
 [Notebook replay](../../results/v5/qualification_replay.ipynb)
+
+The Linux Docker image built locally. Monitor readiness returned HTTP 200
+and the dashboard health endpoint returned `ok` after a Docker Desktop
+timeout. The hosted V5 workflow has not run on this unpublished branch.
+
+The optional local MLflow import requires its separate dependency
+installation to finish. Initial verification attempts hit a partial
+installation. The CSV and JSON evidence was verified independently of MLflow.
 The archived research lock has known vulnerabilities and remains for
 reproduction. The separate runtime lock scan found no known entries at
 scan time. Package scanning does not cover system libraries or undisclosed issues.
