@@ -1,0 +1,22 @@
+{
+  "windows_pytest": {
+    "passed": 143,
+    "warnings": 15,
+    "elapsed_seconds": 429.32
+  },
+  "docker_linux": {
+    "monitor_ready_http": 200,
+    "dashboard_health": "ok",
+    "simulation_family": "winter",
+    "simulation_seed": 41999,
+    "simulation_days": 2,
+    "completed_decisions": 576,
+    "mae_celsius": 0.11519014402938071
+  },
+  "local_mlflow": {
+    "version": "3.18.1",
+    "run_id": "97c5784b946f49aabac8644a4b1ae72b",
+    "status": "completed",
+    "evidence": "results/v5/standard_release"
+  }
+}

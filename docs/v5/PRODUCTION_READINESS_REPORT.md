@@ -86,11 +86,14 @@ executed locally with the registered project kernel.
 
 The Linux Docker image built locally. Monitor readiness returned HTTP 200
 and the dashboard health endpoint returned `ok` after a Docker Desktop
-timeout. The hosted V5 workflow has not run on this unpublished branch.
+timeout. A two-day winter simulation completed all 576 decisions inside
+the Linux container.
 
-The optional local MLflow import requires its separate dependency
-installation to finish. Initial verification attempts hit a partial
-installation. The CSV and JSON evidence was verified independently of MLflow.
+The optional local MLflow import completed after its dependencies finished
+installing. Run `97c5784b946f49aabac8644a4b1ae72b` recorded the simulation
+metrics and artifact hashes in the local tracking store. The CSV and JSON
+evidence remains the portable record.
+[Verification receipt](../../results/v5/verification.json)
 The archived research lock has known vulnerabilities and remains for
 reproduction. The separate runtime lock scan found no known entries at
 scan time. Package scanning does not cover system libraries or undisclosed issues.
