@@ -1,0 +1,17 @@
+{
+  "sb3_steps": 4096,
+  "sb3_seconds": 5.920999499969184,
+  "batched_steps": 4768,
+  "batched_seconds": 0.35081410000566393,
+  "parallel_benchmark": {
+    "steps": 26998,
+    "seconds": 0.6035960000008345,
+    "collection_seconds": 0.2569973000790924,
+    "training_steps_per_second": 44728.59329744179,
+    "environment_steps_per_second": 105051.68728111623,
+    "projected_seconds_per_20m": 447.1412697243014
+  },
+  "logical_cpus": 8,
+  "cuda": false,
+  "interpretation": "Same plant and observation contract. SB3 uses clipped Gaussian actions and fixed rollout lengths. V6 uses a tanh transform and synchronized batches. Smoke throughput is not a convergence comparison."
+}

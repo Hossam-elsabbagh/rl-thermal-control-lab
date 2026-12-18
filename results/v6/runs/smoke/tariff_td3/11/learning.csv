@@ -1,0 +1,2 @@
+steps,active,returns,return_sd,outside,energy,wins,catastrophic,saturation,reversals,dual,policy_loss,value_loss,entropy,explained_variance,action_std,advantage_sd,iteration,collection_seconds,seconds
+4072,4072,-2082.4569087554555,1006.3466385441961,910.3264954304827,19.422489525571336,0.0,3,0.0,0.12107072691552064,0.0,5.891871452331543,10.791391372680664,0.0,,,,1,0.31261350004933774,0.7812423000577837

@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "stage": "smoke",
+  "recipe": {
+    "task": "tariff",
+    "algorithm": "td3",
+    "forecast": 6,
+    "width": 64,
+    "lanes": 16,
+    "steps": 4000,
+    "shaping": 0.45,
+    "comfort": 40.0,
+    "curriculum": false,
+    "mixture": "nominal",
+    "constrain": false,
+    "lr": 0.001,
+    "entropy": 0.003
+  },
+  "name": "tariff_td3",
+  "seed": 11,
+  "device": "cpu",
+  "steps": 4072,
+  "updates": 1,
+  "seconds": 0.7812423000577837,
+  "collection_seconds": 0.31261350004933774,
+  "model": "models/v6/smoke/tariff_td3/11.pt"
+}

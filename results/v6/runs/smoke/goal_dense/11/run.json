@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "stage": "smoke",
+  "recipe": {
+    "task": "goal",
+    "algorithm": "ppo",
+    "forecast": 0,
+    "width": 64,
+    "lanes": 16,
+    "steps": 4000,
+    "shaping": 0.45,
+    "comfort": 40.0,
+    "curriculum": true,
+    "mixture": "nominal",
+    "constrain": false,
+    "lr": 0.001,
+    "entropy": 0.003
+  },
+  "name": "goal_dense",
+  "seed": 11,
+  "device": "cpu",
+  "steps": 6076,
+  "updates": 2,
+  "seconds": 0.6975532999495044,
+  "collection_seconds": 0.5723484000191092,
+  "model": "models/v6/smoke/goal_dense/11.pt"
+}

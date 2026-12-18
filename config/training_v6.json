@@ -1,0 +1,18 @@
+{
+  "search_seeds": [11, 29, 47, 71, 101],
+  "confirmation_seeds": [7001, 7003, 7009, 7013, 7019],
+  "recipes": {
+    "goal_dense": {"task":"goal","forecast":0,"steps":1000000,"lanes":128,"curriculum":true},
+    "goal_no_shaping": {"task":"goal","forecast":0,"steps":1000000,"lanes":128,"curriculum":true,"shaping":0},
+    "goal_wide": {"task":"goal","forecast":0,"steps":1000000,"lanes":128,"curriculum":true,"mixture":"wide"},
+    "tariff_ppo_h0": {"task":"tariff","forecast":0,"steps":1500000},
+    "tariff_ppo_h6": {"task":"tariff","forecast":6,"steps":1500000},
+    "tariff_ppo_h12": {"task":"tariff","forecast":12,"steps":1500000},
+    "tariff_ppo_h24": {"task":"tariff","forecast":24,"steps":1500000},
+    "tariff_ppo_h48": {"task":"tariff","forecast":48,"steps":1500000},
+    "tariff_sac": {"task":"tariff","algorithm":"sac","forecast":6,"steps":1500000},
+    "tariff_td3": {"task":"tariff","algorithm":"td3","forecast":6,"steps":1500000},
+    "tariff_wide": {"task":"tariff","forecast":6,"steps":1500000,"curriculum":true,"mixture":"wide"},
+    "tariff_constrained": {"task":"tariff","forecast":6,"steps":1500000,"curriculum":true,"mixture":"wide","constrain":true}
+  }
+}
