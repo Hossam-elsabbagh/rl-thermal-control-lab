@@ -1,5 +1,28 @@
 # Mathematical background
 
+## V6 policy updates
+
+For a transition with true termination indicator (d_t), the critic
+target uses (r_t + \gamma(1-d_t)V(s_{t+1})). A time limit stops the
+advantage recursion while retaining this bootstrap term. GAE sums the
+resulting residuals with decay (\gamma\lambda). The critic sees the same
+information contract as the actor in the released recipes.
+[Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438)
+
+PPO maximizes the smaller of the unclipped likelihood-ratio objective
+and the clipped ratio objective. The action transformation is the same
+under both policies, so its Jacobian cancels in their probability ratio.
+The entropy bonus is measured in the latent Gaussian.
+[PPO paper](https://arxiv.org/abs/1707.06347)
+
+SAC uses the minimum target critic value minus an entropy term scaled by
+a fixed temperature. Its transformed action log density subtracts the
+log Jacobian of the tanh transform. TD3 applies bounded noise to the target
+action and updates the actor less often than the two critics.
+[SAC paper](https://arxiv.org/abs/1801.01290) · [TD3 paper](https://arxiv.org/abs/1802.09477)
+
+[V6 simulator, reward and comparison protocol](V6_Experiments.md)
+
 <!-- v4 -->
 ## Current V4 study
 

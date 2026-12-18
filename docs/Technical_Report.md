@@ -1,5 +1,9 @@
 # Adaptive Temperature Control in Thermodynamic Systems Using Reinforcement Learning
 
+V6 separates the fully learned policy, measured telemetry, plant constraints
+and classical reference controllers. See the
+[V6 protocol](V6_Experiments.md) and [purity contract](V6_Purity.md).
+
 <!-- v4 -->
 ## Current V4 study
 

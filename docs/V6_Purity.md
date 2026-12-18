@@ -20,6 +20,10 @@ with a horizon, model, provider, noise level and issue-step key, scoped to
 one ordered sequence of scenario identities. Inputs and prices are combined
 with the offsets afresh on each call.
 
+A recurrent variant retains a four-observation window in order. The GRU
+encodes this window with learned weights and consumes the same measurement
+channels as the feed-forward actor.
+
 `tests/test_purity_v6.py` checks imports, zero-weight action behavior,
 and identical initial observations under hidden plant, load and future
 weather changes. V4 structured, residual and neural-skip policies are

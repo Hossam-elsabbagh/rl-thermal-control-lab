@@ -1,5 +1,13 @@
 # Adaptive Temperature Control in Thermodynamic Systems Using Reinforcement Learning
 
+## V6 pure reinforcement learning
+
+V6 trains direct PPO, SAC and TD3 actors on fresh thermal scenarios. The
+research dashboard compares the Tier A controller with PID, nominal and
+oracle MPC, and archived V4 references. See the
+[sealed results](results/v6/final/results.md), [experiment guide](docs/V6_Experiments.md)
+and [purity contract](docs/V6_Purity.md).
+
 ## Constrained GRU-PPO tariff study
 
 On 320 new simulated days, the hybrid reduced nominal cost by 4.00% versus the

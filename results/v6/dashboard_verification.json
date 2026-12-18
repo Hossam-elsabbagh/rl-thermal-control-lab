@@ -1,0 +1,5 @@
+{
+  "simulation_controller_combinations": 9,
+  "result_views": 2,
+  "checks": "Streamlit headless API, data tables and development actions"
+}

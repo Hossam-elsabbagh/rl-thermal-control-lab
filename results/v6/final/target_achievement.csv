@@ -1,0 +1,11 @@
+id,met,observed,objective
+R1,True,"test: 100.00% success, 0 shutdowns, 21.91 versus 86.52 median win minutes","≥95% success, zero shutdowns and median successful time no slower than PID"
+R1,True,"robustness: 99.25% success, 0 shutdowns, 26.57 versus 84.95 median win minutes","≥95% success, zero shutdowns and median successful time no slower than PID"
+R1,True,5/5 seeds,At least four fresh seeds reach 90% success in both validation families
+R2,False,"Cost 30.024, PID 33.101, MPC 24.751; outside 0.000 vs PID 0.000","At least 15% lower than PID, within 5% of MPC and no extra outside minutes"
+R4,False,"robustness: costs 30.883 vs 34.264, success 81.25% vs 82.50%, outside 14.52 vs 10.91",Cost and success match or beat PID; cross-plant also matches or beats outside time
+R3,False,"randomized: costs 38.113 vs 41.097, success 97.75% vs 98.75%, outside 5.72 vs 4.48",Cost and success match or beat PID; cross-plant also matches or beats outside time
+R3,False,"ood: costs 42.550 vs 47.006, success 52.00% vs 57.50%, outside 109.14 vs 94.71",Cost and success match or beat PID; cross-plant also matches or beats outside time
+R5,True,goal: 5/5 confirmation seeds,At least 4/5 reproduce on B
+R5,True,tariff: 5/5 confirmation seeds,At least 4/5 reproduce on B
+R6,True,Sealed scenario-paired inference with confidence intervals and all retained seeds,"Reproducible comparisons with per-seed results, attribution, intervals and effect sizes"

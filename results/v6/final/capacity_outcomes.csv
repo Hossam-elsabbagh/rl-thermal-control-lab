@@ -1,0 +1,25 @@
+family,method,impossible_cases,forced_shutdown_cases,uncertified_failures,excess_shutdowns
+test,Nominal MPC,0,0,0,0
+test,Oracle MPC,0,0,0,0
+test,PID,0,0,0,0
+test,Tier A,0,0,0,0
+test,V4 hybrid,0,0,0,0
+test,V4 structured,0,0,0,0
+robustness,Nominal MPC,9,8,23,0
+robustness,Oracle MPC,9,8,18,0
+robustness,PID,9,8,5,0
+robustness,Tier A,9,8,30,0
+robustness,V4 hybrid,9,8,55,0
+robustness,V4 structured,9,8,35,0
+randomized,Nominal MPC,1,0,2,0
+randomized,Oracle MPC,1,0,2,0
+randomized,PID,1,0,0,0
+randomized,Tier A,1,0,4,0
+randomized,V4 hybrid,1,0,0,0
+randomized,V4 structured,1,0,0,0
+ood,Nominal MPC,24,10,25,0
+ood,Oracle MPC,24,10,22,0
+ood,PID,24,10,10,0
+ood,Tier A,24,10,72,2
+ood,V4 hybrid,24,10,67,5
+ood,V4 structured,24,10,65,0

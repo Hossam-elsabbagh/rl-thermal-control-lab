@@ -1,0 +1,125 @@
+{
+  "artifacts": [
+    {
+      "path": "models/v6/checkpoints/confirm/goal_wide/7001.pt",
+      "stage": "confirm",
+      "recipe": "goal_wide",
+      "seed": 7001,
+      "sha256": "1851c1c746ab00a27129d0cb14cd2092eed18e84662ab207d68068d61b276f02",
+      "bytes": 220556
+    },
+    {
+      "path": "models/v6/checkpoints/confirm/goal_wide/7003.pt",
+      "stage": "confirm",
+      "recipe": "goal_wide",
+      "seed": 7003,
+      "sha256": "c139ae94f4925824a0bac3da7c213b5a7f5af4b09ec18e9c48558c8788dcf1ed",
+      "bytes": 226700
+    },
+    {
+      "path": "models/v6/checkpoints/confirm/goal_wide/7009.pt",
+      "stage": "confirm",
+      "recipe": "goal_wide",
+      "seed": 7009,
+      "sha256": "0fb93024d211a19bc34cb85701909addc7b081bf20176231ffd3c24015a8f70d",
+      "bytes": 223628
+    },
+    {
+      "path": "models/v6/checkpoints/confirm/goal_wide/7013.pt",
+      "stage": "confirm",
+      "recipe": "goal_wide",
+      "seed": 7013,
+      "sha256": "0db35fc086ed841102f7a37267b588100c65882e8ab7619b452a922f2b531474",
+      "bytes": 221260
+    },
+    {
+      "path": "models/v6/checkpoints/confirm/goal_wide/7019.pt",
+      "stage": "confirm",
+      "recipe": "goal_wide",
+      "seed": 7019,
+      "sha256": "6b1680769e42145b6850235d243bfa91f92d2c0cf454ae3fd4350cf241c64fe8",
+      "bytes": 220876
+    },
+    {
+      "path": "models/v6/checkpoints/confirm/tariff_recurrent/7001.pt",
+      "stage": "confirm",
+      "recipe": "tariff_recurrent",
+      "seed": 7001,
+      "sha256": "210a20a7a0382d62233d411678909b9f461ef39fe5572d0f7e8127b5e7a7110f",
+      "bytes": 325708
+    },
+    {
+      "path": "models/v6/checkpoints/confirm/tariff_recurrent/7003.pt",
+      "stage": "confirm",
+      "recipe": "tariff_recurrent",
+      "seed": 7003,
+      "sha256": "6b07f30e70c3d1afaab13b25fdd05f623fd6b3332c1d36e7e5434fa1e5528da5",
+      "bytes": 325708
+    },
+    {
+      "path": "models/v6/checkpoints/confirm/tariff_recurrent/7009.pt",
+      "stage": "confirm",
+      "recipe": "tariff_recurrent",
+      "seed": 7009,
+      "sha256": "c2e433d503a24be32bdf754baa780c1d248e5b06bc670ef1625676fec36091a7",
+      "bytes": 326092
+    },
+    {
+      "path": "models/v6/checkpoints/confirm/tariff_recurrent/7013.pt",
+      "stage": "confirm",
+      "recipe": "tariff_recurrent",
+      "seed": 7013,
+      "sha256": "46dd3b411ca62816ec16a07a538c27298248c044290340f92cbb926170e03352",
+      "bytes": 326092
+    },
+    {
+      "path": "models/v6/checkpoints/confirm/tariff_recurrent/7019.pt",
+      "stage": "confirm",
+      "recipe": "tariff_recurrent",
+      "seed": 7019,
+      "sha256": "f88f4cd74fba057890bab9eebfca3876d975ec5333ff7dfd304540499de5f300",
+      "bytes": 326092
+    },
+    {
+      "path": "models/v6/checkpoints/extended/tariff_recurrent/11.pt",
+      "stage": "extended",
+      "recipe": "tariff_recurrent",
+      "seed": 11,
+      "sha256": "da2cb0c48141a79d29d60d9823d95598a7a6b51e66b21e76a0f1d272fa8ffc99",
+      "bytes": 324570
+    },
+    {
+      "path": "models/v6/checkpoints/extended/tariff_recurrent/29.pt",
+      "stage": "extended",
+      "recipe": "tariff_recurrent",
+      "seed": 29,
+      "sha256": "6fdd4cc568e9451d7eeed60545245a820812b227accf3b06c7212b8d215ffcd9",
+      "bytes": 324186
+    },
+    {
+      "path": "models/v6/checkpoints/extended/tariff_recurrent/47.pt",
+      "stage": "extended",
+      "recipe": "tariff_recurrent",
+      "seed": 47,
+      "sha256": "fbc5da831a6f9f285d2a7a1ff94ca18fd4c386064321c09a18fb652e688fb7ed",
+      "bytes": 324186
+    },
+    {
+      "path": "models/v6/checkpoints/extended/tariff_recurrent/71.pt",
+      "stage": "extended",
+      "recipe": "tariff_recurrent",
+      "seed": 71,
+      "sha256": "ad4c61c5e448b93c7b7849db5b68ef7837b4e5b0531e875f84846001a2d8dbfc",
+      "bytes": 324186
+    },
+    {
+      "path": "models/v6/checkpoints/extended/tariff_recurrent/101.pt",
+      "stage": "extended",
+      "recipe": "tariff_recurrent",
+      "seed": 101,
+      "sha256": "8af9a222a51a7e248a1b2983ddc0cefce5b2924b11ab377b1f37e093a42311c0",
+      "bytes": 325395
+    }
+  ],
+  "retrieval": "Clone or check out the pure-rl-v6 branch"
+}

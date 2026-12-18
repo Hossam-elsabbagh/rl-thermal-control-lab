@@ -1,5 +1,10 @@
 # Thermal Control Lab user guide
 
+Launch the V6 research dashboard with `python -m streamlit run app_v6.py`.
+The development comparison offers a matching PID rollout for each selected
+controller. The sealed results page exposes the separate simulated
+supervisor-off and supervisor-on runs. [V6 command guide](V6_Experiments.md)
+
 <!-- v4 -->
 ## Current V4 study
 

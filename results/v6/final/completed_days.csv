@@ -1,0 +1,81 @@
+task,family,supervised,reference,method,cases,cost
+tariff,ood,False,Nominal MPC,Nominal MPC,69,39.13872137214984
+tariff,ood,False,Nominal MPC,Tier A,69,46.51166601821405
+tariff,ood,False,Oracle MPC,Oracle MPC,69,39.30487097252151
+tariff,ood,False,Oracle MPC,Tier A,69,46.51166601821405
+tariff,ood,False,PID,PID,69,51.33620095311909
+tariff,ood,False,PID,Tier A,69,46.51166601821405
+tariff,ood,False,V4 hybrid,Tier A,68,46.86295524762046
+tariff,ood,False,V4 hybrid,V4 hybrid,68,49.92899120607266
+tariff,ood,False,V4 structured,Tier A,69,46.51166601821405
+tariff,ood,False,V4 structured,V4 structured,69,49.2635280023066
+tariff,ood,True,Nominal MPC,Nominal MPC,69,38.7537340024705
+tariff,ood,True,Nominal MPC,Tier A,69,46.53971372421251
+tariff,ood,True,Oracle MPC,Oracle MPC,69,39.02722092689942
+tariff,ood,True,Oracle MPC,Tier A,69,46.53971372421251
+tariff,ood,True,PID,PID,69,50.76347818504195
+tariff,ood,True,PID,Tier A,69,46.53971372421251
+tariff,ood,True,V4 hybrid,Tier A,68,46.89225154124823
+tariff,ood,True,V4 hybrid,V4 hybrid,68,49.25394205010885
+tariff,ood,True,V4 structured,Tier A,69,46.53971372421251
+tariff,ood,True,V4 structured,V4 structured,69,48.69009580605355
+tariff,randomized,False,Nominal MPC,Nominal MPC,80,32.30115491846076
+tariff,randomized,False,Nominal MPC,Tier A,80,38.11332364643448
+tariff,randomized,False,Oracle MPC,Oracle MPC,80,32.34202581295062
+tariff,randomized,False,Oracle MPC,Tier A,80,38.11332364643448
+tariff,randomized,False,PID,PID,80,41.09731918750812
+tariff,randomized,False,PID,Tier A,80,38.11332364643448
+tariff,randomized,False,V4 hybrid,Tier A,80,38.11332364643448
+tariff,randomized,False,V4 hybrid,V4 hybrid,80,39.94923143505
+tariff,randomized,False,V4 structured,Tier A,80,38.11332364643448
+tariff,randomized,False,V4 structured,V4 structured,80,40.14423782408624
+tariff,randomized,True,Nominal MPC,Nominal MPC,80,32.30534382185927
+tariff,randomized,True,Nominal MPC,Tier A,80,38.11807805090637
+tariff,randomized,True,Oracle MPC,Oracle MPC,80,32.34415843393343
+tariff,randomized,True,Oracle MPC,Tier A,80,38.11807805090637
+tariff,randomized,True,PID,PID,80,41.09358324007253
+tariff,randomized,True,PID,Tier A,80,38.11807805090637
+tariff,randomized,True,V4 hybrid,Tier A,80,38.11807805090637
+tariff,randomized,True,V4 hybrid,V4 hybrid,80,39.94953614541739
+tariff,randomized,True,V4 structured,Tier A,80,38.11807805090637
+tariff,randomized,True,V4 structured,V4 structured,80,40.13432642884229
+tariff,robustness,False,Nominal MPC,Nominal MPC,72,27.108696621968313
+tariff,robustness,False,Nominal MPC,Tier A,72,33.000913122903064
+tariff,robustness,False,Oracle MPC,Oracle MPC,72,27.126308619042632
+tariff,robustness,False,Oracle MPC,Tier A,72,33.000913122903064
+tariff,robustness,False,PID,PID,72,36.68541573814277
+tariff,robustness,False,PID,Tier A,72,33.000913122903064
+tariff,robustness,False,V4 hybrid,Tier A,72,33.000913122903064
+tariff,robustness,False,V4 hybrid,V4 hybrid,72,35.02733941309236
+tariff,robustness,False,V4 structured,Tier A,72,33.000913122903064
+tariff,robustness,False,V4 structured,V4 structured,72,35.09810784845776
+tariff,robustness,True,Nominal MPC,Nominal MPC,72,27.064451916773333
+tariff,robustness,True,Nominal MPC,Tier A,72,32.99764671987269
+tariff,robustness,True,Oracle MPC,Oracle MPC,72,27.088530190908877
+tariff,robustness,True,Oracle MPC,Tier A,72,32.99764671987269
+tariff,robustness,True,PID,PID,72,36.542931232293064
+tariff,robustness,True,PID,Tier A,72,32.99764671987269
+tariff,robustness,True,V4 hybrid,Tier A,72,32.99764671987269
+tariff,robustness,True,V4 hybrid,V4 hybrid,72,34.83236848177881
+tariff,robustness,True,V4 structured,Tier A,72,32.99764671987269
+tariff,robustness,True,V4 structured,V4 structured,72,34.97567476856705
+tariff,test,False,Nominal MPC,Nominal MPC,80,24.751048276764056
+tariff,test,False,Nominal MPC,Tier A,80,30.023581428289273
+tariff,test,False,Oracle MPC,Oracle MPC,80,24.721302441025212
+tariff,test,False,Oracle MPC,Tier A,80,30.023581428289273
+tariff,test,False,PID,PID,80,33.100876927766656
+tariff,test,False,PID,Tier A,80,30.023581428289273
+tariff,test,False,V4 hybrid,Tier A,80,30.023581428289273
+tariff,test,False,V4 hybrid,V4 hybrid,80,31.847181529589953
+tariff,test,False,V4 structured,Tier A,80,30.023581428289273
+tariff,test,False,V4 structured,V4 structured,80,23.38261164455494
+tariff,test,True,Nominal MPC,Nominal MPC,80,24.75077974493622
+tariff,test,True,Nominal MPC,Tier A,80,30.020464779315283
+tariff,test,True,Oracle MPC,Oracle MPC,80,24.719995233591664
+tariff,test,True,Oracle MPC,Tier A,80,30.020464779315283
+tariff,test,True,PID,PID,80,33.100664810385894
+tariff,test,True,PID,Tier A,80,30.020464779315283
+tariff,test,True,V4 hybrid,Tier A,80,30.020464779315283
+tariff,test,True,V4 hybrid,V4 hybrid,80,31.840155669065098
+tariff,test,True,V4 structured,Tier A,80,30.020464779315283
+tariff,test,True,V4 structured,V4 structured,80,23.3824996843478

@@ -20,3 +20,5 @@ jobs:
       - run: python -m scripts.v4_data
       - run: python -m pytest -q
       - run: python -m scripts.v4_reproduce --smoke
+      - run: python -m scripts.audit_release_v6
+      - run: python -m scripts.check_dashboard_v6

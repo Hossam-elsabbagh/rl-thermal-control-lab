@@ -1,0 +1,20 @@
+{
+  "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "logical_processors": 8,
+  "ram_bytes": 8379490304,
+  "available_display_adapters": [
+    "Intel(R) Iris(R) Xe Graphics"
+  ],
+  "torch_cuda_available": false,
+  "job": "first recurrent tariff wave",
+  "sampling_seconds": 6.0352441,
+  "workers": 4,
+  "worker_cpu_aggregate_percent_of_host": 45.63040374787823,
+  "working_set_mib_per_worker": [
+    123.4,
+    121.4,
+    106.6,
+    118.2
+  ],
+  "note": "Point-in-time aggregate utilization and resident working set. Does not estimate peak memory."
+}

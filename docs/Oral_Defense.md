@@ -1,5 +1,40 @@
 # Oral defense · V4
 
+## V6 discussion questions
+
+1. **Where does reinforcement learning enter?** The optimizer changes
+   neural actor weights from simulator outcomes. Inference consumes
+   measured features and emits a single bounded action.
+2. **Why Tier A?** The deployed actor contains learned layers and a
+   bounded output. It has no PID or MPC terms, optimizer, teacher action
+   or emergency-rescue rule.
+3. **How is RL's contribution isolated?** Compare trained and untrained
+   actors on development A, then compare locked policies with PID and
+   MPC on matched final cases.
+4. **Why did prior results vary?** Small validation families amplified
+   selection noise. V4 neural references also used manually specified
+   feedback and forecasts derived from realized disturbances.
+5. **Does waiting earn more goal return?** There is a cost for elapsed
+   time and a discounted terminal bonus. With equivalent success and
+   no intervening failure, telescoping potential shaping preserves the
+   preference for earlier success.
+6. **What prevents leakage?** The code audits seeds and content hashes,
+   enforces a separate final manifest, and uses current measured
+   weather to construct issued forecasts.
+7. **What constitutes generalization?** Outcomes on new equipment,
+   independent cases and stress families. Broader training exposure
+   must be distinguished from evaluation on a genuinely shifted family.
+8. **Can the training be reproduced?** Pinned dependencies, saved
+   training recipes and seeds, optimizer snapshots, and checksum-based
+   verification make the result auditable. A same-seed resume regression
+   compares the resulting weights exactly on CPU.
+9. **Which result determines the best algorithm?** Validation A screens,
+   then the confidence-bound rule chooses from the shortlist on B. Final
+   evidence reports what happened after fresh training seeds.
+10. **What are the main limits?** Synthetic forecasts and a single-zone
+    plant bound the scientific scope. Some severe scenarios exceed
+    actuator capacity. Simulation alone provides no field-safety evidence.
+
 1. **What does the controller optimize?** Goal control minimizes time to a sustained hold. Tariff control minimizes electricity cost under comfort constraints.
 2. **What caused reward hacking?** Accumulating the legacy safe reward could outweigh winning. A time charge, zero terminal potential and explicit shutdown penalty remove the waiting bonus.
 3. **Why did the old validation result collapse?** An easy small set and noisy initialization favored lucky checkpoints. Screening and confirmation now use separate validation and training seeds.

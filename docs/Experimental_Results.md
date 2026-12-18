@@ -1,5 +1,8 @@
 # Experimental results
 
+V6 uses new, hash-locked scenarios. The earlier results on this page keep
+their original split definitions. [V6 comparison and methods](V6_Experiments.md)
+
 <!-- v4 -->
 ## Current V4 study
 
