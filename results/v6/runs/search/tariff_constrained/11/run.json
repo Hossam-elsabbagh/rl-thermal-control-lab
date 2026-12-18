@@ -1,0 +1,35 @@
+{
+  "status": "complete",
+  "stage": "search",
+  "recipe": {
+    "task": "tariff",
+    "algorithm": "ppo",
+    "forecast": 6,
+    "width": 64,
+    "lanes": 128,
+    "steps": 1500000,
+    "shaping": 0.45,
+    "comfort": 40.0,
+    "curriculum": true,
+    "mixture": "randomized",
+    "constrain": true,
+    "lr": 0.001,
+    "entropy": 0.003,
+    "history": 1
+  },
+  "name": "tariff_constrained",
+  "seed": 11,
+  "device": "cpu",
+  "torch": "2.6.0+cpu",
+  "source_sha256_lf": {
+    "training.py": "1dbf8e5622e3b4e894922f2fd50ee631dd1cbeb2abed910525f49cf7b0d61a51",
+    "policy.py": "507dd5d02fa27c27559f10415e8b334d67e385982a006bfff923f0138d82b71b",
+    "simulation.py": "e2044deba409c781753f56dd96df81df1429451a2f65c3e5b92f95dfadbb0d44",
+    "observation.py": "7992667f5387e122156af32967ead2f5248b251fd05d983ef1c060af789c7e93"
+  },
+  "steps": 1500725,
+  "updates": 42,
+  "seconds": 71.3087581996806,
+  "collection_seconds": 28.071497399825603,
+  "model": "models/v6/search/tariff_constrained/11.pt"
+}

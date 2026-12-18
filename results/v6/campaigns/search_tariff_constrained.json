@@ -1,0 +1,12 @@
+{
+  "stage": "search",
+  "names": [
+    "tariff_constrained"
+  ],
+  "workers": 4,
+  "device": "cpu",
+  "wall_seconds": 123.08468540001195,
+  "steps": 7571219,
+  "per_job_seconds": 321.96087809978053,
+  "jobs": 5
+}
