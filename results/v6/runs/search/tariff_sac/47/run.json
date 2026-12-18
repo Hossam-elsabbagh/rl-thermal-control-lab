@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "stage": "search",
+  "recipe": {
+    "task": "tariff",
+    "algorithm": "sac",
+    "forecast": 6,
+    "width": 64,
+    "lanes": 128,
+    "steps": 1500000,
+    "shaping": 0.45,
+    "comfort": 40.0,
+    "curriculum": false,
+    "mixture": "nominal",
+    "constrain": false,
+    "lr": 0.001,
+    "entropy": 0.003
+  },
+  "name": "tariff_sac",
+  "seed": 47,
+  "device": "cpu",
+  "steps": 1511086,
+  "updates": 43,
+  "seconds": 83.29251900059171,
+  "collection_seconds": 29.284984700148925,
+  "model": "models/v6/search/tariff_sac/47.pt"
+}

@@ -12,7 +12,7 @@ import traceback
 import pandas as pd
 import torch
 
-from pure_v6.data import ROOT,RESULTS,MODELS,load,write
+from pure_v6.data import ROOT,RESULTS,MODELS,load,sha,write
 from pure_v6.evaluation import evaluate
 from pure_v6.training import Recipe,Trainer,physical_bank
 
@@ -48,7 +48,7 @@ def worker(job):
     receipt=folder/"run.json"
     if receipt.exists() and json.loads(receipt.read_text()).get("status")=="complete":
         prior=json.loads(receipt.read_text())
-        if not out.exists() or prior["recipe"]!=asdict(r):
+        if not out.exists() or Recipe(**prior["recipe"])!=r:
             raise ValueError(f"Completed artifacts disagree with configuration: {folder}")
         return prior
     attempt=time.time_ns()
@@ -76,7 +76,10 @@ def worker(job):
             validation=pd.concat([evaluate(load(family,split),r.task,name,family,
                              actor=actor,recipe=r,seed=seed)[0] for family in domains(r.task,split)])
             validation.to_csv(folder/f"validation_{split}.csv",index=False)
+        sources={name:sha((ROOT/"pure_v6"/name).read_bytes().replace(b"\r\n",b"\n"))
+                 for name in ("training.py","policy.py","simulation.py","observation.py")}
         run=dict(status="complete",stage=stage,recipe=asdict(r),name=name,seed=seed,device=device,
+            torch=torch.__version__,source_sha256_lf=sources,
             steps=trainer.step_count,updates=len(curve),seconds=sum(c["seconds"] for c in curve),
             collection_seconds=sum(c["collection_seconds"] for c in curve),model=out.relative_to(ROOT).as_posix())
         write(receipt,run)
@@ -89,23 +92,42 @@ def worker(job):
 
 
 def run(names,stage,workers,device,steps=None):
+    if workers<1 or (steps is not None and steps<1):
+        raise ValueError("Positive worker count and training budget required")
+    start=time.perf_counter()
     settings=config()
     seeds=settings["confirmation_seeds"] if stage=="confirm" else settings["search_seeds"]
     if stage=="smoke":
         seeds=seeds[:1]
-    jobs=[(name,seed,stage,device,steps) for name in names for seed in seeds]
+    if stage=="tariff_full":
+        selection=json.loads((RESULTS/"selection/tariff.json").read_text())
+        if names!=[selection["winner"]] or steps!=selection["post_selection_tariff_budget"]:
+            raise ValueError("Extension must match the locked selection and approved budget")
+        jobs=[(names[0],s,cohort,device,steps) for pair in
+              zip(settings["search_seeds"],settings["confirmation_seeds"],strict=True)
+              for s,cohort in zip(pair,("extended","confirm"),strict=True)]
+    else:
+        jobs=[(name,seed,stage,device,steps) for name in names for seed in seeds]
     print(f"{stage}: {len(jobs)} jobs, {workers} workers, {device}",flush=True)
     if workers==1:
-        return [worker(job) for job in jobs]
-    os.environ.setdefault("OMP_NUM_THREADS","1")
-    os.environ.setdefault("MKL_NUM_THREADS","1")
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        return list(pool.map(worker,jobs))
+        receipts=[worker(job) for job in jobs]
+    else:
+        os.environ.setdefault("OMP_NUM_THREADS","1")
+        os.environ.setdefault("MKL_NUM_THREADS","1")
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            receipts=list(pool.map(worker,jobs))
+    identity=stage+"_"+"_".join(names)
+    path=RESULTS/"campaigns"/(identity+".json")
+    if not path.exists():
+        write(path,dict(stage=stage,names=names,workers=workers,device=device,
+            wall_seconds=time.perf_counter()-start,steps=sum(item["steps"] for item in receipts),
+            per_job_seconds=sum(item["seconds"] for item in receipts),jobs=len(jobs)))
+    return receipts
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("stage",choices=["smoke","search","confirm","extended"])
+    parser.add_argument("stage",choices=["smoke","search","confirm","extended","tariff_full"])
     parser.add_argument("--recipes",nargs="+",required=True)
     parser.add_argument("--workers",type=int,default=2)
     parser.add_argument("--device",default="cpu")

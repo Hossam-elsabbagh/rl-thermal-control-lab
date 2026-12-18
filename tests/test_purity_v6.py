@@ -9,7 +9,7 @@ import torch
 
 from environment.batch_v4 import Bank
 from environment.scenarios import generate
-from pure_v6.data import load, verify
+from pure_v6.data import load, manifest_digest, verify
 from pure_v6.observation import ForecastSpec, IssuedForecast, Sensor, WIDTH
 from pure_v6.policy import Actor
 from pure_v6.simulation import Simulation,goal_reward
@@ -66,6 +66,8 @@ def test_holdout_remains_sealed():
     assert len(verify())==22
     with pytest.raises(PermissionError):
         load("test","final")
+    with pytest.raises(PermissionError):
+        load("test","final",seal={"split_manifest_sha256":manifest_digest()})
 
 
 def test_reward_penalizes_delaying_an_equivalent_win():
@@ -81,3 +83,16 @@ def test_out_of_band_actor_action_remains_actor_action_without_supervision():
         sim.step(np.asarray([0.]))
         assert bool(sim.batch.override[0])==supervise
         assert (sim.batch.u[0]>0)==supervise
+
+
+def test_history_frames_shift_and_recurrent_policy_has_no_bypass():
+    case=generate(404)
+    sim=Simulation(Bank([case]),"tariff",[0],0,history=4)
+    before=sim.obs.copy().reshape(4,WIDTH)
+    sim.step(np.asarray([.2]))
+    np.testing.assert_array_equal(sim.obs.reshape(4,WIDTH)[:3],before[1:])
+    actor=Actor(4*WIDTH,width=16,history=4)
+    with torch.no_grad():
+        for p in actor.parameters():
+            p.zero_()
+        assert actor(torch.from_numpy(sim.obs)).item()==0

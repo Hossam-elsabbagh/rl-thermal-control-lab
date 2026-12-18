@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "stage": "smoke",
+  "recipe": {
+    "task": "tariff",
+    "algorithm": "ppo",
+    "forecast": 6,
+    "width": 64,
+    "lanes": 16,
+    "steps": 4000,
+    "shaping": 0.45,
+    "comfort": 40.0,
+    "curriculum": true,
+    "mixture": "randomized",
+    "constrain": false,
+    "lr": 0.001,
+    "entropy": 0.003,
+    "history": 1
+  },
+  "name": "tariff_wide",
+  "seed": 11,
+  "device": "cpu",
+  "steps": 8192,
+  "updates": 2,
+  "seconds": 1.8870666000293568,
+  "collection_seconds": 1.466022799955681,
+  "model": "models/v6/smoke/tariff_wide/11.pt"
+}

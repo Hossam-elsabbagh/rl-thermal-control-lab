@@ -50,8 +50,10 @@
       "catastrophes": 100
     }
   ],
-  "v3_ppo_catastrophes": 0,
-  "v3_ppo_episodes": 0,
+  "v3_ppo_catastrophes": 246,
+  "v3_ppo_episodes": 360,
+  "v3_ppo_nominal_catastrophes": 100,
+  "v3_ppo_nominal_episodes": 160,
   "v3_tariff": [
     {
       "split": "ood_final_v3",

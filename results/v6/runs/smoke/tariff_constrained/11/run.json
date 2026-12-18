@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "stage": "smoke",
+  "recipe": {
+    "task": "tariff",
+    "algorithm": "ppo",
+    "forecast": 6,
+    "width": 64,
+    "lanes": 16,
+    "steps": 4000,
+    "shaping": 0.45,
+    "comfort": 40.0,
+    "curriculum": true,
+    "mixture": "randomized",
+    "constrain": true,
+    "lr": 0.001,
+    "entropy": 0.003,
+    "history": 1
+  },
+  "name": "tariff_constrained",
+  "seed": 11,
+  "device": "cpu",
+  "steps": 8192,
+  "updates": 2,
+  "seconds": 1.7520463998662308,
+  "collection_seconds": 1.3861911999993026,
+  "model": "models/v6/smoke/tariff_constrained/11.pt"
+}

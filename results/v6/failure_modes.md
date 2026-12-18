@@ -13,6 +13,10 @@ and catastrophes together. Evaluation compares identical scenario IDs.
 Legacy aggregate differences cannot establish a causal contribution of any
 single architectural or optimization change.
 
+The archived comparator table separates expert training, differentiable physics
+and fixed-skip references. The new final comparison adds the archived residual
+hybrid using the shared causal comparison input contract.
+
 New training curves record explained variance, entropy, action scale,
 saturation, reversals, advantage spread, returns and catastrophic episodes.
 The archived model and seed spread is in historical_seed_spread.csv.

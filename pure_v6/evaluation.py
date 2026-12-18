@@ -6,6 +6,7 @@ import pandas as pd
 import torch
 
 from controllers.feedback_v4 import Feedback
+from controllers.residual_v4 import Policy as ResidualPolicy, ResidualPID
 from environment.batch_v4 import Bank
 from pure_v6.data import ROOT
 from pure_v6.observation import WIDTH
@@ -17,7 +18,7 @@ from pure_v6.training import Recipe
 def load_actor(path):
     item=torch.load(path,map_location="cpu",weights_only=True)
     recipe=Recipe(**item["recipe"])
-    actor=Actor(WIDTH+2*recipe.forecast,recipe.width,recipe.algorithm=="sac")
+    actor=Actor((WIDTH+2*recipe.forecast)*recipe.history,recipe.width,recipe.algorithm=="sac",recipe.history)
     actor.load_state_dict(item["actor"])
     return actor.eval(),recipe,item["seed"]
 
@@ -46,34 +47,70 @@ def v4_options(task,method,family):
     return method,np.asarray([conf["weights"]]),[0],conf["gains"]
 
 
+def hybrid_weights(seed):
+    path=ROOT/"results/v4/residual/gpu/completed.json"
+    selected=json.loads(path.read_text())["selected"]
+    return ROOT/"models/v4/residual"/f"confirm_{selected}_{seed}.pt"
+
+
 @torch.no_grad()
 def evaluate(cases,task,method,family, *, actor=None,recipe=None,seed=0,supervise=False,
              tariff=None,trace=False):
+    if method=="V4 hybrid" and seed==0:
+        batches=[evaluate(cases,task,method,family,seed=value,supervise=supervise,tariff=tariff,trace=trace)
+                 for value in (7001,7003,7009,7013,7019)]
+        return pd.concat([result for result,_ in batches],ignore_index=True),[
+            row for _,history in batches for row in history]
     bank=Bank(cases)
     reference=actor is None
+    hybrid=method=="V4 hybrid"
     if reference:
-        name,weights,seeds,gains=v4_options(task,method,family)
+        if hybrid:
+            seeds=[seed]
+        else:
+            name,weights,seeds,gains=v4_options(task,method,family)
         causal_baseline_features(bank,tariff or bank.tariff)
     else:
         seeds=[seed]
     ids=np.tile(np.arange(len(cases)),len(seeds))
-    sim=Simulation(bank,task,ids,0 if reference else recipe.forecast,supervise=supervise,tariff=tariff)
+    sim=Simulation(bank,task,ids,0 if reference else recipe.forecast,supervise=supervise,tariff=tariff,
+                   history=1 if reference else recipe.history)
     b=sim.batch
-    if reference:
+    if hybrid:
+        controller=ResidualPID(b)
+        network=ResidualPolicy().eval()
+        state=torch.load(hybrid_weights(seed),map_location="cpu",weights_only=True)
+        network.load_state_dict(state)
+        memory=None
+    elif reference:
         policy=Feedback(b,name,np.repeat(weights,len(cases),axis=0),gains or (.55,1.2),24)
     cost,energy,outside,abserr,peak,violation_max,variation=(np.zeros(len(ids)) for _ in range(7))
+    peak_energy,prepeak_energy=(np.zeros(len(ids)) for _ in range(2))
+    maximum_price=max(b.tariff.hourly_prices)
+    varying_price=maximum_price>min(b.tariff.hourly_prices)
     records=[]
     for tick in range(288):
         before,prev=b.t.copy(),b.u.copy()
         if reference:
             b.measured=sim.sensor.last.copy()
-            b.valid=sim.obs[:,1].astype(bool)
-            action=policy.act(b)
+            b.valid=sim.sensor_valid.copy()
+            if hybrid:
+                controller.observe(b)
+                if tick%6==0:
+                    features=torch.as_tensor(controller.features(b),dtype=torch.float32)
+                    latent,_,memory=network(features[None],memory)
+                action=controller.act(b,latent[0].numpy())
+            else:
+                action=policy.act(b)
         else:
             action=actor(torch.from_numpy(sim.obs)).numpy()
         sim.step(action)
         cost+=b.cost
         energy+=b.energy
+        high=varying_price and b.tariff.price(tick)==maximum_price
+        impending=varying_price and any(b.tariff.price(tick+k)==maximum_price for k in range(1,13))
+        peak_energy+=b.energy*high
+        prepeak_energy+=b.energy*(impending and not high)
         outside+=b.outside/60
         abserr+=(abs(before-b.target)+abs(b.t-b.target))/2*b.duration
         peak=np.maximum(peak,np.divide(3600*b.energy,b.duration,out=np.zeros_like(energy),where=b.duration>0))
@@ -93,4 +130,5 @@ def evaluate(cases,task,method,family, *, actor=None,recipe=None,seed=0,supervis
         success=b.won if task=="goal" else tariff_success,study=tariff_success&(mae<=.8),
         mae_at_most_point_eight=mae<=.8,tariff=tariff_success,catastrophic=b.cat,
         minutes=b.elapsed/60,outside=outside,cost=cost,kwh=energy,mae=mae,
-        peak_kw=peak,violation_max=violation_max,variation=variation)), records
+        peak_kw=peak,violation_max=violation_max,variation=variation,kwh_peak=peak_energy,
+        kwh_prepeak=prepeak_energy)), records

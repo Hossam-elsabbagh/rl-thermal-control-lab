@@ -14,6 +14,7 @@
     "tariff_sac": {"task":"tariff","algorithm":"sac","forecast":6,"steps":1500000},
     "tariff_td3": {"task":"tariff","algorithm":"td3","forecast":6,"steps":1500000},
     "tariff_wide": {"task":"tariff","forecast":6,"steps":1500000,"curriculum":true,"mixture":"randomized"},
+    "tariff_recurrent": {"task":"tariff","forecast":6,"steps":1500000,"curriculum":true,"mixture":"randomized","history":4,"width":32},
     "tariff_constrained": {"task":"tariff","forecast":6,"steps":1500000,"curriculum":true,"mixture":"randomized","constrain":true}
   }
 }

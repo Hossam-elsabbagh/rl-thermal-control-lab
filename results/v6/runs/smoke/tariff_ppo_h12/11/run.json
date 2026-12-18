@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "stage": "smoke",
+  "recipe": {
+    "task": "tariff",
+    "algorithm": "ppo",
+    "forecast": 12,
+    "width": 64,
+    "lanes": 16,
+    "steps": 4000,
+    "shaping": 0.45,
+    "comfort": 40.0,
+    "curriculum": false,
+    "mixture": "nominal",
+    "constrain": false,
+    "lr": 0.001,
+    "entropy": 0.003,
+    "history": 1
+  },
+  "name": "tariff_ppo_h12",
+  "seed": 11,
+  "device": "cpu",
+  "steps": 4009,
+  "updates": 1,
+  "seconds": 0.9685997000196949,
+  "collection_seconds": 0.7752348000649363,
+  "model": "models/v6/smoke/tariff_ppo_h12/11.pt"
+}

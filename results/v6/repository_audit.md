@@ -5,6 +5,7 @@ See the recomputed [archived aggregates](baseline_snapshot.json) before applying
 The V4 neural command includes a hand-coded feedback and feedforward skip connection.
 Its features include a forecast formed from realized future loads plus noise.
 The nominal archived CPU aggregates are reference evidence outside Tier A.
+The V3 goal policy records 100 catastrophes on 160 nominal episodes. Across the nominal and stress families together, it records 246 catastrophes on 360 episodes. The requested 100/360 combines a nominal numerator with a pooled denominator.
 
 The archived selection data illustrates winner's curse. Screening many seeds creates an
 upward bias in the maximum validation score. A disjoint B set and fresh training seeds

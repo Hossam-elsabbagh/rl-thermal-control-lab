@@ -43,14 +43,17 @@ def collect(name,stage="search",split="a"):
             raise FileNotFoundError(f"Missing declared seed {name}:{seed}")
         status=json.loads((folder/"run.json").read_text())
         assert status["status"]=="complete"
-        if split=="a" or stage=="confirm":
-            data=pd.read_csv(folder/f"validation_{split}.csv")
+        validation=folder/f"validation_{split}.csv"
+        if split=="a" or stage=="confirm" or validation.exists():
+            data=pd.read_csv(validation)
         else:
             actor,r,seed=load_actor(ROOT/status["model"])
             data=pd.concat([evaluate(load(family,split),r.task,name,family,actor=actor,recipe=r,seed=seed)[0]
                             for family in domains(r.task,split)])
-            with (folder/f"validation_{split}.csv").open("x",encoding="utf8",newline="") as stream:
+            with validation.open("x",encoding="utf8",newline="") as stream:
                 data.to_csv(stream,index=False)
+        if set(data.seed)!={seed} or set(data.method)!={name} or data.scenario.nunique()!=len(data):
+            raise ValueError(f"Unexpected validation keys: {validation}")
         parts.append(data)
     return pd.concat(parts,ignore_index=True)
 

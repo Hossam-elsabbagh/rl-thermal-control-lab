@@ -1,5 +1,6 @@
 """Batched plant and measurement adapter. The policy receives an observation array."""
 import numpy as np
+from collections import deque
 
 from environment.batch_v4 import Batch
 from pure_v6.observation import ForecastSpec, IssuedForecast, Sensor, encode
@@ -13,7 +14,7 @@ def goal_reward(before, after, duration, won, catastrophe, terminal, gamma=.99, 
 
 class Simulation:
     def __init__(self, bank, task, ids, horizon, *, supervise=False, tariff=None,
-                 initial_scale=1., shaping=.45, comfort=40.):
+                 initial_scale=1., shaping=.45, comfort=40., history=1):
         self.batch = Batch(bank,task,ids,supervise,tariff)
         self.task,self.shaping,self.comfort = task,shaping,comfort
         self.initial_scale = initial_scale
@@ -25,6 +26,7 @@ class Simulation:
         self.forecast = IssuedForecast([bank.cases[i].seed for i in ids],ForecastSpec(horizon))
         self.stuck = np.asarray([bank.cases[i].kind=="stuck_sensor" for i in ids])
         self.frozen = b.measured.copy()
+        self.history=deque(maxlen=history)
         self.obs = self.observe()
 
     def observe(self):
@@ -34,15 +36,24 @@ class Simulation:
             self.frozen = b.measured.copy()
         sample = np.where(self.stuck&(start<=b.i<end),self.frozen,b.measured)
         indoor,valid,delta,age,previous = self.sensor.update(sample,b.valid,b.u)
+        self.sensor_valid=valid
         forecast = self.forecast.at(b.i,b.ambient,b.tariff.hourly_prices)
-        return encode(indoor,valid,b.u,previous,b.target,b.ambient,b.i,
+        frame=encode(indoor,valid,b.u,previous,b.target,b.ambient,b.i,
                       b.tariff.price(b.i),delta,age,forecast)
+        if not self.history:
+            self.history.extend([frame]*self.history.maxlen)
+        else:
+            self.history.append(frame)
+        return frame if self.history.maxlen==1 else np.concatenate(tuple(self.history),axis=-1)
 
     def step(self, action):
         b = self.batch
         before = b.t-b.target
         previous = b.u
         active = ~b.done
+        if b.supervise:
+            b.measured=self.sensor.last.copy()
+            b.valid=self.sensor_valid.copy()
         b.step(action)
         terminated = b.won|b.cat
         if self.task=="goal":

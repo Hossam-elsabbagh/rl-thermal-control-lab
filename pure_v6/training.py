@@ -36,6 +36,7 @@ class Recipe:
     constrain: bool = False
     lr: float = .001
     entropy: float = .003
+    history: int = 1
 
 
 def physical_bank(recipe):
@@ -87,8 +88,8 @@ class Trainer:
         random.seed(seed)
         self.rng=np.random.default_rng(seed)
         self.recipe,self.seed,self.device=recipe,seed,torch.device(device)
-        self.inputs=WIDTH+2*recipe.forecast
-        self.actor=Actor(self.inputs,recipe.width,recipe.algorithm=="sac").to(self.device)
+        self.inputs=(WIDTH+2*recipe.forecast)*recipe.history
+        self.actor=Actor(self.inputs,recipe.width,recipe.algorithm=="sac",recipe.history).to(self.device)
         self.critic=(mlp(self.inputs,recipe.width,1) if recipe.algorithm=="ppo" else
                      nn.ModuleList(mlp(self.inputs+1,recipe.width,1) for _ in range(2))).to(self.device)
         self.actor_opt=torch.optim.Adam(self.actor.parameters(),lr=recipe.lr)
@@ -110,7 +111,7 @@ class Trainer:
         limit=max(320,math.ceil(len(bank.cases)*progress))
         ids=self.rng.integers(limit,size=r.lanes)
         sim=Simulation(bank,r.task,ids,r.forecast,initial_scale=.3+.7*progress,
-                       shaping=r.shaping,comfort=r.comfort+self.dual)
+                       shaping=r.shaping,comfort=r.comfort+self.dual,history=r.history)
         obs=self.tensor(sim.obs)
         device=self.device
         shape=(288,r.lanes)
@@ -255,7 +256,7 @@ class Trainer:
 
     def restore(self,path):
         saved=torch.load(path,map_location="cpu",weights_only=True)
-        if saved["recipe"]!=asdict(self.recipe) or saved["seed"]!=self.seed or saved["device"]!=str(self.device):
+        if Recipe(**saved["recipe"])!=self.recipe or saved["seed"]!=self.seed or saved["device"]!=str(self.device):
             raise ValueError("Incompatible resume configuration")
         self.actor.load_state_dict(saved["actor"])
         self.critic.load_state_dict(saved["critic"])

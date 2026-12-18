@@ -76,7 +76,9 @@ def verify():
 
 def load(family,stage, *, seal=None):
     if stage=="final":
-        if seal is None or seal.get("split_manifest_sha256")!=manifest_digest():
+        lock=RESULTS/"final/evaluation_lock.json"
+        if (seal is None or seal.get("split_manifest_sha256")!=manifest_digest()
+                or not lock.is_file() or json.loads(lock.read_text())!=seal):
             raise PermissionError("Final cases require the locked evaluation manifest")
     elif stage not in ("train","a","b"):
         raise ValueError(stage)

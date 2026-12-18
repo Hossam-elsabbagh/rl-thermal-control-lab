@@ -3,6 +3,7 @@
   "features": ["measured_indoor_error_div_5", "sensor_valid", "applied_action", "previous_applied_action", "target_offset_div_10", "measured_outdoor_offset_div_20", "time_sine", "time_cosine", "time_remaining", "current_price_div_3", "indoor_change_div_2", "sensor_age_div_12"],
   "forecast_channels": ["causal_outdoor_offset_div_20", "published_price_div_3"],
   "allowed_horizons": [0, 6, 12, 24, 48],
+  "history": "A recurrent recipe may receive the current and three previous feature frames in chronological order",
   "actor_output": "tanh of a learned scalar or a sampled learned Gaussian",
   "prohibited": ["true indoor temperature", "internal load", "future true outdoor temperature", "equipment parameters", "comfort overrides", "expert policy outputs"]
 }
