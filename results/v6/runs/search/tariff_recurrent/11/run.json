@@ -1,0 +1,35 @@
+{
+  "status": "complete",
+  "stage": "search",
+  "recipe": {
+    "task": "tariff",
+    "algorithm": "ppo",
+    "forecast": 6,
+    "width": 32,
+    "lanes": 128,
+    "steps": 1500000,
+    "shaping": 0.45,
+    "comfort": 40.0,
+    "curriculum": true,
+    "mixture": "randomized",
+    "constrain": false,
+    "lr": 0.001,
+    "entropy": 0.003,
+    "history": 4
+  },
+  "name": "tariff_recurrent",
+  "seed": 11,
+  "device": "cpu",
+  "torch": "2.6.0+cpu",
+  "source_sha256_lf": {
+    "training.py": "52b1ec291943020de2aac952ef287c48d821e41532f8caae9f77d589630b7458",
+    "policy.py": "507dd5d02fa27c27559f10415e8b334d67e385982a006bfff923f0138d82b71b",
+    "simulation.py": "e2044deba409c781753f56dd96df81df1429451a2f65c3e5b92f95dfadbb0d44",
+    "observation.py": "7992667f5387e122156af32967ead2f5248b251fd05d983ef1c060af789c7e93"
+  },
+  "steps": 1506242,
+  "updates": 42,
+  "seconds": 155.19513280014507,
+  "collection_seconds": 43.19728929980192,
+  "model": "models/v6/search/tariff_recurrent/11.pt"
+}

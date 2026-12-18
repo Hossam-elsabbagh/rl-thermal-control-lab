@@ -1,0 +1,13 @@
+{
+  "stage": "search",
+  "names": [
+    "tariff_wide",
+    "tariff_recurrent"
+  ],
+  "workers": 4,
+  "device": "cpu",
+  "wall_seconds": 393.48772440000903,
+  "steps": 15200046,
+  "per_job_seconds": 1179.444308101316,
+  "jobs": 10
+}
