@@ -7,7 +7,7 @@ import torch
 
 from controllers.feedback_v4 import Feedback
 from environment.batch_v4 import Bank
-from pure_v6.data import ROOT, MODELS
+from pure_v6.data import ROOT
 from pure_v6.observation import WIDTH
 from pure_v6.policy import Actor
 from pure_v6.simulation import Simulation
@@ -65,7 +65,12 @@ def evaluate(cases,task,method,family, *, actor=None,recipe=None,seed=0,supervis
     records=[]
     for tick in range(288):
         before,prev=b.t.copy(),b.u.copy()
-        action=policy.act(b) if reference else actor(torch.from_numpy(sim.obs)).numpy()
+        if reference:
+            b.measured=sim.sensor.last.copy()
+            b.valid=sim.obs[:,1].astype(bool)
+            action=policy.act(b)
+        else:
+            action=actor(torch.from_numpy(sim.obs)).numpy()
         sim.step(action)
         cost+=b.cost
         energy+=b.energy

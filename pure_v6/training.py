@@ -275,6 +275,7 @@ class Trainer:
     def train(self,bank,path):
         while self.step_count<self.recipe.steps:
             begin=time.perf_counter()
+            previous=self.step_count
             batch,stats=self.collect(bank)
             collected=time.perf_counter()-begin
             metrics=self.ppo(batch) if self.recipe.algorithm=="ppo" else self.off_policy(batch)
@@ -283,4 +284,7 @@ class Trainer:
                                           "seconds":time.perf_counter()-begin})
             if self.iteration%8==0 or self.step_count>=self.recipe.steps:
                 self.save(path)
+            if self.recipe.steps>=5_000_000 and self.step_count//1_000_000>previous//1_000_000:
+                print(self.recipe.task,self.recipe.algorithm,self.seed,
+                      self.step_count,"/",self.recipe.steps,"active steps",flush=True)
         return self.curve

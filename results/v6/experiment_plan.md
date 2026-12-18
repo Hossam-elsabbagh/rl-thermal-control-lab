@@ -12,6 +12,11 @@ of a fixed utility dominated by success and catastrophic termination.
 Rank tariff with a fixed utility favoring low bills, comfort and survival.
 Resample scenarios, averaging over seeds within scenario. Retrain the
 selected recipe with seeds 7001, 7003, 7009, 7013 and 7019. Keep all seeds.
+For tariff, both shortlisted recipes are compared at the equal screening
+budget. After that selection is locked, run the winner from scratch for
+20 million active decisions per search seed and per new confirmation seed.
+Compare those cohorts on B for replication. No post-extension search or
+recipe replacement is performed.
 Only then lock weights and run final simulation. Score supervision off
 and the separate secondary supervision-on experiment.
 

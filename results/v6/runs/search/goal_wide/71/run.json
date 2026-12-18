@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "stage": "search",
+  "recipe": {
+    "task": "goal",
+    "algorithm": "ppo",
+    "forecast": 0,
+    "width": 64,
+    "lanes": 128,
+    "steps": 1000000,
+    "shaping": 0.45,
+    "comfort": 40.0,
+    "curriculum": true,
+    "mixture": "wide",
+    "constrain": false,
+    "lr": 0.001,
+    "entropy": 0.003
+  },
+  "name": "goal_wide",
+  "seed": 71,
+  "device": "cpu",
+  "steps": 1000783,
+  "updates": 252,
+  "seconds": 126.91193889989518,
+  "collection_seconds": 97.28720689949114,
+  "model": "models/v6/search/goal_wide/71.pt"
+}

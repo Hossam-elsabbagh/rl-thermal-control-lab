@@ -57,7 +57,6 @@ def worker(job):
         bank=bank_for(replace(r,steps=0,lanes=0,width=0,forecast=0))
         if checkpoint.exists():
             trainer.restore(checkpoint)
-        initial=0
         if stage=="search":
             family=domains(r.task,"a")[0]
             sample=load(family,"a")
@@ -73,7 +72,7 @@ def worker(job):
         folder.mkdir(parents=True,exist_ok=True)
         pd.DataFrame(curve).to_csv(folder/"learning.csv",index=False)
         if stage!="smoke":
-            split="b" if stage=="confirm" else "a"
+            split="b" if stage in ("confirm","extended") else "a"
             validation=pd.concat([evaluate(load(family,split),r.task,name,family,
                              actor=actor,recipe=r,seed=seed)[0] for family in domains(r.task,split)])
             validation.to_csv(folder/f"validation_{split}.csv",index=False)

@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "stage": "search",
+  "recipe": {
+    "task": "goal",
+    "algorithm": "ppo",
+    "forecast": 0,
+    "width": 64,
+    "lanes": 128,
+    "steps": 1000000,
+    "shaping": 0,
+    "comfort": 40.0,
+    "curriculum": true,
+    "mixture": "nominal",
+    "constrain": false,
+    "lr": 0.001,
+    "entropy": 0.003
+  },
+  "name": "goal_no_shaping",
+  "seed": 29,
+  "device": "cpu",
+  "steps": 1000043,
+  "updates": 1129,
+  "seconds": 102.63818269921467,
+  "collection_seconds": 53.3124663005583,
+  "model": "models/v6/search/goal_no_shaping/29.pt"
+}

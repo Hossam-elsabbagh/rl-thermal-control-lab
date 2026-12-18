@@ -25,6 +25,10 @@ def split_name(family,stage):
     return f"{family}_{stage}_v6"
 
 
+def manifest_digest():
+    return sha(MANIFEST.read_bytes().replace(b"\r\n",b"\n"))
+
+
 def freeze():
     if MANIFEST.exists():
         return verify()
@@ -72,7 +76,7 @@ def verify():
 
 def load(family,stage, *, seal=None):
     if stage=="final":
-        if seal is None or seal.get("split_manifest_sha256")!=sha(MANIFEST.read_bytes()):
+        if seal is None or seal.get("split_manifest_sha256")!=manifest_digest():
             raise PermissionError("Final cases require the locked evaluation manifest")
     elif stage not in ("train","a","b"):
         raise ValueError(stage)

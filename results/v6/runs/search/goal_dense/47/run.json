@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "stage": "search",
+  "recipe": {
+    "task": "goal",
+    "algorithm": "ppo",
+    "forecast": 0,
+    "width": 64,
+    "lanes": 128,
+    "steps": 1000000,
+    "shaping": 0.45,
+    "comfort": 40.0,
+    "curriculum": true,
+    "mixture": "nominal",
+    "constrain": false,
+    "lr": 0.001,
+    "entropy": 0.003
+  },
+  "name": "goal_dense",
+  "seed": 47,
+  "device": "cpu",
+  "steps": 1000491,
+  "updates": 1202,
+  "seconds": 76.12468890112359,
+  "collection_seconds": 40.54368630168028,
+  "model": "models/v6/search/goal_dense/47.pt"
+}

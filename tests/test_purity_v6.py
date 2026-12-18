@@ -72,3 +72,12 @@ def test_reward_penalizes_delaying_an_equivalent_win():
     def reward(time):
         return sum(.99**i*goal_reward(.05,.05,300,i==time-1,False,i==time-1) for i in range(time))
     assert all(reward(k)>reward(k+1) for k in range(1,287))
+
+
+def test_out_of_band_actor_action_remains_actor_action_without_supervision():
+    case=generate(222,initial=19)
+    for supervise in (False,True):
+        sim=Simulation(Bank([case]),"tariff",[0],0,supervise=supervise)
+        sim.step(np.asarray([0.]))
+        assert bool(sim.batch.override[0])==supervise
+        assert (sim.batch.u[0]>0)==supervise
