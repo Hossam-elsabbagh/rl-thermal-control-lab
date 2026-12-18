@@ -1,0 +1,12 @@
+{
+  "stage": "tariff_full",
+  "names": [
+    "tariff_recurrent"
+  ],
+  "workers": 4,
+  "device": "cpu",
+  "wall_seconds": 5197.530757799977,
+  "steps": 200128987,
+  "per_job_seconds": 17707.99164990429,
+  "jobs": 10
+}

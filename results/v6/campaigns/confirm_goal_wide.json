@@ -1,0 +1,12 @@
+{
+  "stage": "confirm",
+  "names": [
+    "goal_wide"
+  ],
+  "workers": 3,
+  "device": "cpu",
+  "wall_seconds": 379.7176191000035,
+  "steps": 5008878,
+  "per_job_seconds": 968.1990764978109,
+  "jobs": 5
+}
