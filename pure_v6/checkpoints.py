@@ -35,7 +35,7 @@ def archive():
                 files.append(dict(path=output.relative_to(ROOT).as_posix(),stage=stage,recipe=selected,
                                   seed=seed,sha256=expected,bytes=output.stat().st_size))
     write(RESULTS/"optimizer_checkpoint_manifest.json",
-          dict(artifacts=files,retrieval="git lfs pull --include='models/v6/checkpoints/**'"))
+          dict(artifacts=files,retrieval="Clone or check out the pure-rl-v6 branch"))
     print("Archived",len(files),"optimizer endpoints,",sum(f["bytes"] for f in files),"bytes")
 
 

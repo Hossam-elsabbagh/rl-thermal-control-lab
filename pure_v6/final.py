@@ -27,7 +27,7 @@ FIELDS=["success","study","mae_at_most_point_eight","tariff","catastrophic","cos
 
 def digest(path):
     data=path.read_bytes()
-    if path.suffix in (".py",".json"):
+    if path.suffix in (".py",".json",".md",".ipynb",".sha256",".started"):
         data=data.replace(b"\r\n",b"\n")
     return sha(data)
 

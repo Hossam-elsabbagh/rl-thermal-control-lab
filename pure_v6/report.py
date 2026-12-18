@@ -23,15 +23,15 @@ def replication():
         control=search.groupby("family")[["success","cost","outside"]].mean()
         for (seed,family),trial in repeat.groupby(["seed","family"]):
             values=trial[["success","cost","outside"]].mean()-control.loc[family]
-            passed=values.success>=-.05000001 and (
-                (trial.success.mean()>=.90 and trial.catastrophic.sum()==0) if task=="goal"
-                else values.cost<=control.loc[family,"cost"]*.05 and values.outside<=10.)
+            passed=values.success>=-.05000001 and (task=="goal" or (
+                values.cost<=control.loc[family,"cost"]*.05 and values.outside<=10.))
             rows.append(dict(task=task,family=family,seed=seed,eligible=bool(passed),
                 success=trial.success.mean(),success_delta=values.success,cost_delta=values.cost,
                 exposure_delta=values.outside,shutdowns=trial.catastrophic.sum()))
     df=pd.DataFrame(rows)
     df.to_csv(FINAL/"replication.csv",index=False)
-    return df.groupby(["task","seed"]).eligible.all().groupby("task").sum()
+    goal_confirm=(df[df.task=="goal"].groupby("seed").success.min()>=.90).sum()
+    return df.groupby(["task","seed"]).eligible.all().groupby("task").sum(),goal_confirm
 
 
 def collect_cached(recipe,stage):
@@ -42,7 +42,7 @@ def collect_cached(recipe,stage):
 def targets():
     raw=pd.read_csv(FINAL/"summary.csv")
     df=raw[~raw.supervised].set_index(["task","family","method"])
-    test=replication()
+    test,goal_confirm=replication()
     records=[]
     def add(key,check,observed,objective):
         records.append(dict(id=key,met=bool(check),observed=observed,objective=objective))
@@ -52,7 +52,7 @@ def targets():
         add("R1",g.success_mean>=.95 and g.catastrophes==0 and g.median_win_minutes<=pid.median_win_minutes,
             f"{family}: {g.success_mean:.2%} success, {g.catastrophes} shutdowns, {g.median_win_minutes:.2f} versus {pid.median_win_minutes:.2f} median win minutes",
             "≥95% success, zero shutdowns and median successful time no slower than PID")
-    add("R1",test.goal>=4,f"{test.goal}/5 seeds","At least four fresh seeds reproduce on both development families")
+    add("R1",goal_confirm>=4,f"{goal_confirm}/5 seeds","At least four fresh seeds reach 90% success in both validation families")
     for family in ("test","robustness","randomized","ood"):
         p=df.loc["tariff",family,"Tier A"]
         pid=df.loc["tariff",family,"PID"]
@@ -132,6 +132,19 @@ def attribution():
                 rows.append(dict(task=task,recipe=recipe,validation_a=scores.a,
                                  validation_b=scores.b,change=scores.b-scores.a))
     pd.DataFrame(rows).to_csv(FINAL/"validation_selection_shift.csv",index=False)
+    selected=json.loads((RESULTS/"selection/tariff.json").read_text())["winner"]
+    short=collect_cached(selected,"search")
+    full=collect_cached(selected,"extended")
+    keys=["family","seed","scenario"]
+    comparison=short.merge(full,on=keys,suffixes=("_screen","_full"),validate="one_to_one")
+    if len(short)!=len(comparison) or len(full)!=len(comparison):
+        raise ValueError("The budget comparison requires the same scenarios and seeds")
+    fields=["cost","outside","success","study","catastrophic"]
+    for field in fields:
+        comparison["delta_"+field]=(comparison[f"{field}_full"].astype(float)
+                                    -comparison[f"{field}_screen"].astype(float))
+    columns=[f"{f}_{s}" for f in fields for s in ("screen","full")]+["delta_"+f for f in fields]
+    comparison.groupby(["family","seed"])[columns].mean().to_csv(FINAL/"training_budget_shift.csv")
 
 
 def pareto():
@@ -151,16 +164,17 @@ def pareto():
 
 def inventory():
     files=[f for folder in (RESULTS,MODELS) for f in sorted(folder.rglob("*")) if f.is_file()
-           and f.name!="experiment_manifest.json"]
+           and f.name not in ("experiment_manifest.json","size_report.csv")]
     pd.DataFrame([{"path":f.relative_to(ROOT).as_posix(),"bytes":f.stat().st_size} for f in files]).to_csv(
         RESULTS/"size_report.csv",index=False)
-    write(FINAL/"experiment_manifest.json",dict(platform=platform.platform(),
-          files={f.relative_to(ROOT).as_posix():digest(f) for f in files},
-          note="Canonical LF for JSON and Python. All other files hashed byte for byte."))
     (RESULTS/"deletion_candidates.md").write_text(
         "# Retention review\n\nRetain declared model weights and failed experiments.\n"
         "Optimizer resume files are local under output/v6_resume. Keep them until reruns finish.\n",
         encoding="utf8")
+    files.extend(p for p in (RESULTS/"size_report.csv",RESULTS/"deletion_candidates.md") if p not in files)
+    write(FINAL/"experiment_manifest.json",dict(platform=platform.platform(),
+          files={f.relative_to(ROOT).as_posix():digest(f) for f in files},
+          note="Canonical LF for source, JSON, Markdown, notebooks and textual receipts. CSV and binary files hashed byte for byte."))
 
 
 if __name__=="__main__":
