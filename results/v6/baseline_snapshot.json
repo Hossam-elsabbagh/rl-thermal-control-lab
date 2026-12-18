@@ -1,0 +1,581 @@
+{
+  "sources": [
+    "results/v3/final/goal_episodes.csv",
+    "results/v3/final/tariff_episodes.csv",
+    "results/v4/final/summary.csv",
+    "results/v4/kaggle/cpu_replay.csv.gz",
+    "results/v4/selection_noise.csv"
+  ],
+  "v3_goal": [
+    {
+      "split": "robustness_final_v3",
+      "controller": "PID",
+      "episodes": 40,
+      "success": 1.0,
+      "catastrophes": 0
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "Thermostat",
+      "episodes": 40,
+      "success": 0.925,
+      "catastrophes": 1
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "goal_normalized",
+      "episodes": 200,
+      "success": 0.27,
+      "catastrophes": 146
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "PID",
+      "episodes": 32,
+      "success": 1.0,
+      "catastrophes": 0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Thermostat",
+      "episodes": 32,
+      "success": 0.875,
+      "catastrophes": 0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "goal_normalized",
+      "episodes": 160,
+      "success": 0.375,
+      "catastrophes": 100
+    }
+  ],
+  "v3_ppo_catastrophes": 0,
+  "v3_ppo_episodes": 0,
+  "v3_tariff": [
+    {
+      "split": "ood_final_v3",
+      "controller": "Adaptive MPC",
+      "cost": 39.64143184217439,
+      "minutes_outside": 172.31690098921314,
+      "tariff_rule_success": 0.375,
+      "study_rule_success": 0.0
+    },
+    {
+      "split": "ood_final_v3",
+      "controller": "Feed-forward PID",
+      "cost": 54.57792547092655,
+      "minutes_outside": 147.31964502825613,
+      "tariff_rule_success": 0.475,
+      "study_rule_success": 0.475
+    },
+    {
+      "split": "ood_final_v3",
+      "controller": "Nominal MPC",
+      "cost": 39.51443649623845,
+      "minutes_outside": 210.68762361002956,
+      "tariff_rule_success": 0.35,
+      "study_rule_success": 0.0
+    },
+    {
+      "split": "ood_final_v3",
+      "controller": "Oracle MPC",
+      "cost": 40.044981533374504,
+      "minutes_outside": 157.5356420702561,
+      "tariff_rule_success": 0.4,
+      "study_rule_success": 0.0
+    },
+    {
+      "split": "ood_final_v3",
+      "controller": "PID",
+      "cost": 54.66991197731129,
+      "minutes_outside": 151.2389513144524,
+      "tariff_rule_success": 0.45,
+      "study_rule_success": 0.45
+    },
+    {
+      "split": "ood_final_v3",
+      "controller": "Thermostat",
+      "cost": 57.86768754930047,
+      "minutes_outside": 215.09983199067838,
+      "tariff_rule_success": 0.275,
+      "study_rule_success": 0.275
+    },
+    {
+      "split": "ood_final_v3",
+      "controller": "randomized_curriculum",
+      "cost": 57.23630176021172,
+      "minutes_outside": 209.81822444482427,
+      "tariff_rule_success": 0.32,
+      "study_rule_success": 0.27
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "Adaptive MPC",
+      "cost": 33.37920736196366,
+      "minutes_outside": 12.782624136329797,
+      "tariff_rule_success": 0.90625,
+      "study_rule_success": 0.0
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "Feed-forward PID",
+      "cost": 44.36741383986562,
+      "minutes_outside": 4.865404424058022,
+      "tariff_rule_success": 0.9375,
+      "study_rule_success": 0.9375
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "Nominal MPC",
+      "cost": 33.182026698167896,
+      "minutes_outside": 28.825435587190995,
+      "tariff_rule_success": 0.875,
+      "study_rule_success": 0.0
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "Oracle MPC",
+      "cost": 33.41459805400387,
+      "minutes_outside": 6.606928577232445,
+      "tariff_rule_success": 0.9375,
+      "study_rule_success": 0.0
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "PID",
+      "cost": 43.67697457039601,
+      "minutes_outside": 8.204974280237147,
+      "tariff_rule_success": 0.90625,
+      "study_rule_success": 0.90625
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "Thermostat",
+      "cost": 48.1260618180943,
+      "minutes_outside": 50.49256279892557,
+      "tariff_rule_success": 0.84375,
+      "study_rule_success": 0.84375
+    },
+    {
+      "split": "randomized_final_v3",
+      "controller": "randomized_curriculum",
+      "cost": 46.5137330577851,
+      "minutes_outside": 11.255613023988937,
+      "tariff_rule_success": 0.90625,
+      "study_rule_success": 0.775
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "Adaptive MPC",
+      "cost": 22.79500069556956,
+      "minutes_outside": 23.918102037875286,
+      "tariff_rule_success": 0.7,
+      "study_rule_success": 0.0
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "Feed-forward PID",
+      "cost": 34.69153599756202,
+      "minutes_outside": 9.845824342102631,
+      "tariff_rule_success": 0.825,
+      "study_rule_success": 0.825
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "Nominal MPC",
+      "cost": 22.95326469710745,
+      "minutes_outside": 25.698835915564207,
+      "tariff_rule_success": 0.65,
+      "study_rule_success": 0.0
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "Oracle MPC",
+      "cost": 23.00684190788518,
+      "minutes_outside": 24.399099040459525,
+      "tariff_rule_success": 0.65,
+      "study_rule_success": 0.0
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "PID",
+      "cost": 34.06878446727679,
+      "minutes_outside": 12.046854986160094,
+      "tariff_rule_success": 0.825,
+      "study_rule_success": 0.825
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "Thermostat",
+      "cost": 38.07103115377031,
+      "minutes_outside": 32.33938969441923,
+      "tariff_rule_success": 0.625,
+      "study_rule_success": 0.6
+    },
+    {
+      "split": "robustness_final_v3",
+      "controller": "stress_lagrangian",
+      "cost": 43.30926112260892,
+      "minutes_outside": 20.533593520824816,
+      "tariff_rule_success": 0.72,
+      "study_rule_success": 0.72
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Adaptive MPC",
+      "cost": 23.04716170711537,
+      "minutes_outside": 0.0,
+      "tariff_rule_success": 1.0,
+      "study_rule_success": 0.0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Archived tariff PPO",
+      "cost": 29.151102729738927,
+      "minutes_outside": 0.0,
+      "tariff_rule_success": 1.0,
+      "study_rule_success": 0.94375
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Feed-forward PID",
+      "cost": 32.80725004474566,
+      "minutes_outside": 0.0,
+      "tariff_rule_success": 1.0,
+      "study_rule_success": 1.0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Nominal MPC",
+      "cost": 23.088113590798194,
+      "minutes_outside": 0.0,
+      "tariff_rule_success": 1.0,
+      "study_rule_success": 0.0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Oracle MPC",
+      "cost": 23.05691915060297,
+      "minutes_outside": 0.0,
+      "tariff_rule_success": 1.0,
+      "study_rule_success": 0.0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "PID",
+      "cost": 31.944828606062114,
+      "minutes_outside": 0.0,
+      "tariff_rule_success": 1.0,
+      "study_rule_success": 1.0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "Thermostat",
+      "cost": 34.72440698001091,
+      "minutes_outside": 0.0,
+      "tariff_rule_success": 1.0,
+      "study_rule_success": 1.0
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_12",
+      "cost": 28.77930659017843,
+      "minutes_outside": 0.12132162704453246,
+      "tariff_rule_success": 1.0,
+      "study_rule_success": 0.76875
+    },
+    {
+      "split": "test_final_v3",
+      "controller": "frozen_ppo_24",
+      "cost": 29.151102729738927,
+      "minutes_outside": 0.0,
+      "tariff_rule_success": 1.0,
+      "study_rule_success": 0.94375
+    }
+  ],
+  "v4_unsupervised": [
+    {
+      "task": "goal",
+      "family": "robustness",
+      "controller": "PID",
+      "success": 1.0,
+      "cost": 2.031602452350969,
+      "catastrophes": 0
+    },
+    {
+      "task": "goal",
+      "family": "robustness",
+      "controller": "Thermostat",
+      "success": 0.775,
+      "cost": 19.10168872140661,
+      "catastrophes": 1
+    },
+    {
+      "task": "goal",
+      "family": "robustness",
+      "controller": "residual",
+      "success": 0.9925,
+      "cost": 4.3186554897612535,
+      "catastrophes": 0
+    },
+    {
+      "task": "goal",
+      "family": "test",
+      "controller": "PID",
+      "success": 1.0,
+      "cost": 1.9455871976013088,
+      "catastrophes": 0
+    },
+    {
+      "task": "goal",
+      "family": "test",
+      "controller": "Thermostat",
+      "success": 0.925,
+      "cost": 12.457089564981702,
+      "catastrophes": 0
+    },
+    {
+      "task": "goal",
+      "family": "test",
+      "controller": "residual",
+      "success": 1.0,
+      "cost": 0.6608377546387993,
+      "catastrophes": 0
+    },
+    {
+      "task": "tariff",
+      "family": "ood",
+      "controller": "Feed-forward PID",
+      "success": 0.625,
+      "cost": 50.22200709773741,
+      "catastrophes": 8
+    },
+    {
+      "task": "tariff",
+      "family": "ood",
+      "controller": "Nominal MPC",
+      "success": 0.4375,
+      "cost": 37.72642832964757,
+      "catastrophes": 8
+    },
+    {
+      "task": "tariff",
+      "family": "ood",
+      "controller": "Oracle MPC",
+      "success": 0.5625,
+      "cost": 38.2153592815079,
+      "catastrophes": 8
+    },
+    {
+      "task": "tariff",
+      "family": "ood",
+      "controller": "PID",
+      "success": 0.6,
+      "cost": 48.38246734117935,
+      "catastrophes": 8
+    },
+    {
+      "task": "tariff",
+      "family": "ood",
+      "controller": "Thermostat",
+      "success": 0.3875,
+      "cost": 54.52475045672062,
+      "catastrophes": 8
+    },
+    {
+      "task": "tariff",
+      "family": "ood",
+      "controller": "buffer",
+      "success": 0.5875,
+      "cost": 47.07678333316271,
+      "catastrophes": 40
+    },
+    {
+      "task": "tariff",
+      "family": "randomized",
+      "controller": "Feed-forward PID",
+      "success": 1.0,
+      "cost": 41.81191529018776,
+      "catastrophes": 0
+    },
+    {
+      "task": "tariff",
+      "family": "randomized",
+      "controller": "Nominal MPC",
+      "success": 0.9875,
+      "cost": 32.185727712301286,
+      "catastrophes": 0
+    },
+    {
+      "task": "tariff",
+      "family": "randomized",
+      "controller": "Oracle MPC",
+      "success": 1.0,
+      "cost": 32.36794766125719,
+      "catastrophes": 0
+    },
+    {
+      "task": "tariff",
+      "family": "randomized",
+      "controller": "PID",
+      "success": 1.0,
+      "cost": 40.66578627419601,
+      "catastrophes": 0
+    },
+    {
+      "task": "tariff",
+      "family": "randomized",
+      "controller": "Thermostat",
+      "success": 0.9,
+      "cost": 45.11713803170946,
+      "catastrophes": 0
+    },
+    {
+      "task": "tariff",
+      "family": "randomized",
+      "controller": "buffer",
+      "success": 0.9875,
+      "cost": 40.2442685676941,
+      "catastrophes": 0
+    },
+    {
+      "task": "tariff",
+      "family": "robustness",
+      "controller": "Feed-forward PID",
+      "success": 0.825,
+      "cost": 34.43347142628264,
+      "catastrophes": 8
+    },
+    {
+      "task": "tariff",
+      "family": "robustness",
+      "controller": "Nominal MPC",
+      "success": 0.725,
+      "cost": 25.045287724900128,
+      "catastrophes": 8
+    },
+    {
+      "task": "tariff",
+      "family": "robustness",
+      "controller": "Oracle MPC",
+      "success": 0.7375,
+      "cost": 25.10660556205478,
+      "catastrophes": 8
+    },
+    {
+      "task": "tariff",
+      "family": "robustness",
+      "controller": "PID",
+      "success": 0.8125,
+      "cost": 33.57334252477644,
+      "catastrophes": 8
+    },
+    {
+      "task": "tariff",
+      "family": "robustness",
+      "controller": "Thermostat",
+      "success": 0.5375,
+      "cost": 38.92009083022543,
+      "catastrophes": 8
+    },
+    {
+      "task": "tariff",
+      "family": "robustness",
+      "controller": "buffer",
+      "success": 0.8125,
+      "cost": 31.79232627888612,
+      "catastrophes": 40
+    },
+    {
+      "task": "tariff",
+      "family": "test",
+      "controller": "Feed-forward PID",
+      "success": 1.0,
+      "cost": 32.58698392462987,
+      "catastrophes": 0
+    },
+    {
+      "task": "tariff",
+      "family": "test",
+      "controller": "Nominal MPC",
+      "success": 1.0,
+      "cost": 22.004229315959886,
+      "catastrophes": 0
+    },
+    {
+      "task": "tariff",
+      "family": "test",
+      "controller": "Oracle MPC",
+      "success": 1.0,
+      "cost": 22.018612570175044,
+      "catastrophes": 0
+    },
+    {
+      "task": "tariff",
+      "family": "test",
+      "controller": "PID",
+      "success": 1.0,
+      "cost": 31.95651074735557,
+      "catastrophes": 0
+    },
+    {
+      "task": "tariff",
+      "family": "test",
+      "controller": "Thermostat",
+      "success": 1.0,
+      "cost": 35.506078835831225,
+      "catastrophes": 0
+    },
+    {
+      "task": "tariff",
+      "family": "test",
+      "controller": "guard_ppo",
+      "success": 1.0,
+      "cost": 22.56236993151045,
+      "catastrophes": 0
+    }
+  ],
+  "v4_neural_nominal": [
+    {
+      "method": "bptt",
+      "cost": 34.970391797128194,
+      "outside": 0.0,
+      "success": 1.0
+    },
+    {
+      "method": "dagger",
+      "cost": 35.07604808015706,
+      "outside": 0.0,
+      "success": 1.0
+    },
+    {
+      "method": "ppo",
+      "cost": 36.21036079069782,
+      "outside": 0.0,
+      "success": 1.0
+    },
+    {
+      "method": "recurrent",
+      "cost": 36.15290932857545,
+      "outside": 0.0,
+      "success": 1.0
+    },
+    {
+      "method": "td3",
+      "cost": 30.013196299447458,
+      "outside": 15.423528216186334,
+      "success": 0.88
+    }
+  ],
+  "hardware": {
+    "os": "Windows",
+    "cpu_threads": 8,
+    "torch": "2.6.0+cpu",
+    "cuda_available": false
+  },
+  "base_tests": {
+    "passed": 120,
+    "seconds": 76.84
+  }
+}
