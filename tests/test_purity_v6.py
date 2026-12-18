@@ -68,6 +68,7 @@ def test_holdout_remains_sealed():
         load("test","final")
     with pytest.raises(PermissionError):
         load("test","final",seal={"split_manifest_sha256":manifest_digest()})
+    assert "stuck_sensor" in {case.kind for case in load("robustness","a")}
 
 
 def test_reward_penalizes_delaying_an_equivalent_win():

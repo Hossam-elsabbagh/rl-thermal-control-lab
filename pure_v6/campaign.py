@@ -12,7 +12,7 @@ import traceback
 import pandas as pd
 import torch
 
-from pure_v6.data import ROOT,RESULTS,MODELS,load,sha,write
+from pure_v6.data import ROOT,RESULTS,MODELS,RESUME,load,sha,write
 from pure_v6.evaluation import evaluate
 from pure_v6.training import Recipe,Trainer,physical_bank
 
@@ -44,7 +44,7 @@ def worker(job):
         r=replace(r,steps=override,lanes=16 if stage=="smoke" else r.lanes)
     folder=RESULTS/"runs"/stage/name/str(seed)
     out=MODELS/stage/name/f"{seed}.pt"
-    checkpoint=ROOT/"output/v6_resume"/stage/name/f"{seed}.pt"
+    checkpoint=RESUME/stage/name/f"{seed}.pt"
     receipt=folder/"run.json"
     if receipt.exists() and json.loads(receipt.read_text()).get("status")=="complete":
         prior=json.loads(receipt.read_text())

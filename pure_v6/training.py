@@ -149,8 +149,10 @@ class Trainer:
         self.step_count+=count
         if r.constrain:
             self.dual=max(0.,min(200.,self.dual+np.mean(outside)-14.4))
+        r10,r50,r90=np.percentile(total,[10,50,90])
         bins=dict(steps=self.step_count,active=count,returns=float(total.mean()),
-                  return_sd=float(total.std()),outside=float(outside.mean()),
+                  return_sd=float(total.std()),return_p10=float(r10),return_median=float(r50),
+                  return_p90=float(r90),outside=float(outside.mean()),
                   energy=float(energy.mean()),wins=float(sim.batch.won.mean()),
                   catastrophic=int(sim.batch.cat.sum()),saturation=saturated/count,
                   reversals=changes/count,dual=self.dual)
@@ -182,8 +184,10 @@ class Trainer:
                 self.update(self.critic_opt,self.critic,value)
                 records.append((policy.detach(),value.detach(),entropy.detach()))
         policy,value,entropy=torch.stack([torch.stack(row) for row in records]).mean(0).tolist()
+        a10,a50,a90=torch.quantile(adv,self.tensor(np.array([.1,.5,.9],dtype=np.float32))).tolist()
         return dict(policy_loss=policy,value_loss=value,entropy=entropy,explained_variance=ev.item(),
-                    action_std=self.actor.log_std.exp().item(),advantage_sd=adv.std(unbiased=False).item())
+                    action_std=self.actor.log_std.exp().item(),advantage_sd=adv.std(unbiased=False).item(),
+                    advantage_p10=a10,advantage_median=a50,advantage_p90=a90)
 
     @staticmethod
     def update(opt,net,objective):

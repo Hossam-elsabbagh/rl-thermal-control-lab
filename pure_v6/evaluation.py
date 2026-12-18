@@ -8,7 +8,7 @@ import torch
 from controllers.feedback_v4 import Feedback
 from controllers.residual_v4 import Policy as ResidualPolicy, ResidualPID
 from environment.batch_v4 import Bank
-from pure_v6.data import ROOT
+from pure_v6.data import ROOT,RESULTS
 from pure_v6.observation import WIDTH
 from pure_v6.policy import Actor
 from pure_v6.simulation import Simulation
@@ -35,7 +35,7 @@ def causal_baseline_features(bank,tariff,horizon=24):
                  (features,ratio.argmax(axis=1)+1,ratio.max(axis=1),np.zeros_like(ambient))}
 
 
-def v4_options(task,method,family):
+def v4_options(task,method,family,reference_config=None):
     archive=ROOT/"results/v4"
     if method=="V4 structured":
         key="goal" if task=="goal" else {"test":"tariff","robustness":"stress"}.get(family,"cross")
@@ -44,6 +44,11 @@ def v4_options(task,method,family):
         return model["name"],np.asarray(model["theta"]),list(model["seeds"]),None
     name="goal" if task=="goal" else "tariff"
     conf=json.loads((archive/f"{name}_baselines.json").read_text())[method]
+    chosen=RESULTS/"baseline_selection.json"
+    if reference_config is not None:
+        conf=reference_config
+    elif chosen.exists():
+        conf=json.loads(chosen.read_text())["selected"].get(f"{task}/{method}",conf)
     return method,np.asarray([conf["weights"]]),[0],conf["gains"]
 
 
@@ -55,7 +60,7 @@ def hybrid_weights(seed):
 
 @torch.no_grad()
 def evaluate(cases,task,method,family, *, actor=None,recipe=None,seed=0,supervise=False,
-             tariff=None,trace=False):
+             tariff=None,trace=False,reference_config=None):
     if method=="V4 hybrid" and seed==0:
         batches=[evaluate(cases,task,method,family,seed=value,supervise=supervise,tariff=tariff,trace=trace)
                  for value in (7001,7003,7009,7013,7019)]
@@ -68,7 +73,7 @@ def evaluate(cases,task,method,family, *, actor=None,recipe=None,seed=0,supervis
         if hybrid:
             seeds=[seed]
         else:
-            name,weights,seeds,gains=v4_options(task,method,family)
+            name,weights,seeds,gains=v4_options(task,method,family,reference_config)
         causal_baseline_features(bank,tariff or bank.tariff)
     else:
         seeds=[seed]

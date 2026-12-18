@@ -1,0 +1,231 @@
+{
+  "split": "A",
+  "selected": {
+    "goal/PID": {
+      "gains": [
+        0.35,
+        0.5
+      ],
+      "weights": [
+        0.45,
+        1.0,
+        1.0,
+        1.0,
+        0.65,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "tariff/PID": {
+      "gains": [
+        0.35,
+        0.5
+      ],
+      "weights": [
+        0.45,
+        1.0,
+        1.0,
+        1.0,
+        0.65,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "tariff/Nominal MPC": {
+      "gains": [
+        0.55,
+        0.5
+      ],
+      "weights": [
+        0.55,
+        1.0,
+        1.0,
+        1.15,
+        0.65,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "tariff/Oracle MPC": {
+      "gains": [
+        0.55,
+        0.5
+      ],
+      "weights": [
+        0.55,
+        1.0,
+        1.0,
+        0.65,
+        0.65,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "rankings": [
+    {
+      "task": "goal",
+      "method": "PID",
+      "option": 0,
+      "average": 97.97010014946684,
+      "lcb": 97.58733280901863,
+      "ucb": 98.27842786861011,
+      "seeds": 1,
+      "scenario_count": 160
+    },
+    {
+      "task": "goal",
+      "method": "PID",
+      "option": 1,
+      "average": 97.90261842963031,
+      "lcb": 97.69165879949587,
+      "ucb": 98.09936776570507,
+      "seeds": 1,
+      "scenario_count": 160
+    },
+    {
+      "task": "goal",
+      "method": "PID",
+      "option": 2,
+      "average": 97.38731758316504,
+      "lcb": 95.57220267399008,
+      "ucb": 98.45042809383331,
+      "seeds": 1,
+      "scenario_count": 160
+    },
+    {
+      "task": "goal",
+      "method": "PID",
+      "option": 3,
+      "average": 97.44876974476372,
+      "lcb": 95.60255301176069,
+      "ucb": 98.53683102646569,
+      "seeds": 1,
+      "scenario_count": 160
+    },
+    {
+      "task": "tariff",
+      "method": "PID",
+      "option": 0,
+      "average": -63.49253083443278,
+      "lcb": -69.86388037163593,
+      "ucb": -57.51618726581119,
+      "seeds": 1,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "method": "PID",
+      "option": 1,
+      "average": -63.01186417719915,
+      "lcb": -69.45431546221644,
+      "ucb": -56.92528961077339,
+      "seeds": 1,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "method": "PID",
+      "option": 2,
+      "average": -63.59954777372573,
+      "lcb": -69.978353348593,
+      "ucb": -57.6053312220969,
+      "seeds": 1,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "method": "PID",
+      "option": 3,
+      "average": -63.43482476041598,
+      "lcb": -69.79433856949274,
+      "ucb": -57.434778796100936,
+      "seeds": 1,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "method": "Nominal MPC",
+      "option": 0,
+      "average": -141.52135179363344,
+      "lcb": -151.8405696337354,
+      "ucb": -131.453196532648,
+      "seeds": 1,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "method": "Nominal MPC",
+      "option": 1,
+      "average": -97.44958833930437,
+      "lcb": -106.35455381096818,
+      "ucb": -88.8675453946137,
+      "seeds": 1,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "method": "Nominal MPC",
+      "option": 2,
+      "average": -72.3702853655565,
+      "lcb": -79.44730121204957,
+      "ucb": -65.70642605946735,
+      "seeds": 1,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "method": "Nominal MPC",
+      "option": 3,
+      "average": -72.16995111127927,
+      "lcb": -79.15458933897676,
+      "ucb": -65.58435564203361,
+      "seeds": 1,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "method": "Oracle MPC",
+      "option": 0,
+      "average": -124.3600401642572,
+      "lcb": -133.4151775354488,
+      "ucb": -115.42066714317659,
+      "seeds": 1,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "method": "Oracle MPC",
+      "option": 1,
+      "average": -86.19168651810392,
+      "lcb": -93.80517137458834,
+      "ucb": -78.7131651884558,
+      "seeds": 1,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "method": "Oracle MPC",
+      "option": 2,
+      "average": -69.39600282763625,
+      "lcb": -76.01504456665556,
+      "ucb": -63.14473922209493,
+      "seeds": 1,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "method": "Oracle MPC",
+      "option": 3,
+      "average": -69.40893157953619,
+      "lcb": -76.02447844498631,
+      "ucb": -63.146625457313874,
+      "seeds": 1,
+      "scenario_count": 320
+    }
+  ]
+}

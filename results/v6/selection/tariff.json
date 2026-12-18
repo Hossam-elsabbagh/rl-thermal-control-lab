@@ -1,0 +1,145 @@
+{
+  "winner": "tariff_recurrent",
+  "shortlist": [
+    "tariff_recurrent",
+    "tariff_constrained"
+  ],
+  "search_seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "confirmation_seeds": [
+    7001,
+    7003,
+    7009,
+    7013,
+    7019
+  ],
+  "post_selection_tariff_budget": 20000000,
+  "bootstrap_samples": 10000,
+  "rankings": [
+    {
+      "task": "tariff",
+      "recipe": "tariff_ppo_h0",
+      "split": "a",
+      "average": -90.59405985105741,
+      "lcb": -99.94206928500124,
+      "ucb": -81.527842460566,
+      "seeds": 5,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "recipe": "tariff_ppo_h6",
+      "split": "a",
+      "average": -99.69853807753074,
+      "lcb": -109.04660641197775,
+      "ucb": -90.74469931556256,
+      "seeds": 5,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "recipe": "tariff_ppo_h12",
+      "split": "a",
+      "average": -99.96615050487867,
+      "lcb": -109.22349578306805,
+      "ucb": -90.96835777140863,
+      "seeds": 5,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "recipe": "tariff_ppo_h24",
+      "split": "a",
+      "average": -102.83266355579275,
+      "lcb": -112.2661845056886,
+      "ucb": -93.76869837472009,
+      "seeds": 5,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "recipe": "tariff_ppo_h48",
+      "split": "a",
+      "average": -106.40740940046001,
+      "lcb": -116.18482343684559,
+      "ucb": -97.09589244018127,
+      "seeds": 5,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "recipe": "tariff_sac",
+      "split": "a",
+      "average": -74.27417114901365,
+      "lcb": -80.83344000144334,
+      "ucb": -67.99547386418084,
+      "seeds": 5,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "recipe": "tariff_td3",
+      "split": "a",
+      "average": -78.22141288129056,
+      "lcb": -84.63881106983878,
+      "ucb": -72.0019539451968,
+      "seeds": 5,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "recipe": "tariff_wide",
+      "split": "a",
+      "average": -77.16903376503161,
+      "lcb": -82.96730546474993,
+      "ucb": -71.6816494734182,
+      "seeds": 5,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "recipe": "tariff_recurrent",
+      "split": "a",
+      "average": -68.80936414290878,
+      "lcb": -75.10057123882547,
+      "ucb": -62.80041101568087,
+      "seeds": 5,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "recipe": "tariff_constrained",
+      "split": "a",
+      "average": -72.86089009147273,
+      "lcb": -78.39539879005811,
+      "ucb": -67.66509668286841,
+      "seeds": 5,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "recipe": "tariff_recurrent",
+      "split": "b",
+      "average": -70.0067556607874,
+      "lcb": -76.56144978826671,
+      "ucb": -63.81995341159085,
+      "seeds": 5,
+      "scenario_count": 320
+    },
+    {
+      "task": "tariff",
+      "recipe": "tariff_constrained",
+      "split": "b",
+      "average": -77.07840935238994,
+      "lcb": -83.20351828685753,
+      "ucb": -71.2297845837275,
+      "seeds": 5,
+      "scenario_count": 320
+    }
+  ]
+}

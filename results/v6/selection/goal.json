@@ -1,0 +1,75 @@
+{
+  "winner": "goal_wide",
+  "shortlist": [
+    "goal_wide",
+    "goal_no_shaping"
+  ],
+  "search_seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "confirmation_seeds": [
+    7001,
+    7003,
+    7009,
+    7013,
+    7019
+  ],
+  "post_selection_tariff_budget": null,
+  "bootstrap_samples": 10000,
+  "rankings": [
+    {
+      "task": "goal",
+      "recipe": "goal_dense",
+      "split": "a",
+      "average": 94.70477780261838,
+      "lcb": 92.20386133674644,
+      "ucb": 96.95404326551777,
+      "seeds": 5,
+      "scenario_count": 160
+    },
+    {
+      "task": "goal",
+      "recipe": "goal_no_shaping",
+      "split": "a",
+      "average": 95.40333475112811,
+      "lcb": 92.68669831018377,
+      "ucb": 97.597996822023,
+      "seeds": 5,
+      "scenario_count": 160
+    },
+    {
+      "task": "goal",
+      "recipe": "goal_wide",
+      "split": "a",
+      "average": 97.78084182713808,
+      "lcb": 96.21189770702772,
+      "ucb": 98.95189333385888,
+      "seeds": 5,
+      "scenario_count": 160
+    },
+    {
+      "task": "goal",
+      "recipe": "goal_wide",
+      "split": "b",
+      "average": 97.17462277041,
+      "lcb": 95.28811511013538,
+      "ucb": 98.62737986058178,
+      "seeds": 5,
+      "scenario_count": 160
+    },
+    {
+      "task": "goal",
+      "recipe": "goal_no_shaping",
+      "split": "b",
+      "average": 95.91162605406112,
+      "lcb": 93.62848770864993,
+      "ucb": 97.74013434316358,
+      "seeds": 5,
+      "scenario_count": 160
+    }
+  ]
+}

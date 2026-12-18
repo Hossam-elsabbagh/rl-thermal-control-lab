@@ -3,13 +3,20 @@ import argparse
 from dataclasses import asdict, replace
 import gzip
 import json
+import os
 from pathlib import Path
 
 from scripts.v4_data import ROOT, MANIFEST as V4, distinct, generate_cases, identifiers, decode, sha, write
 
-RESULTS = ROOT/"results/v6"
-MODELS = ROOT/"models/v6"
-MANIFEST = RESULTS/"split_manifest.json"
+MANIFEST = ROOT/"results/v6/split_manifest.json"
+OUTPUT = os.environ.get("V6_EXPERIMENT_OUTPUT")
+if OUTPUT:
+    TRIAL_ROOT = (ROOT/OUTPUT).resolve()
+    if not TRIAL_ROOT.is_relative_to((ROOT/"output").resolve()) or TRIAL_ROOT==(ROOT/"output").resolve():
+        raise ValueError("V6_EXPERIMENT_OUTPUT must identify a new run folder under output/")
+    RESULTS,MODELS,RESUME=TRIAL_ROOT/"results",TRIAL_ROOT/"models",TRIAL_ROOT/"resume"
+else:
+    RESULTS,MODELS,RESUME=ROOT/"results/v6",ROOT/"models/v6",ROOT/"output/v6_resume"
 FAMILIES = ("test","robustness","randomized","ood")
 DEVELOPMENT = ("test","robustness","randomized","ood","goal_test","goal_robustness")
 STAGES = ("train","a","b","final")
