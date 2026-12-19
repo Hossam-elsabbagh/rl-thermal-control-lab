@@ -1,0 +1,17 @@
+{
+  "candidate": "Comfort Follow-up",
+  "qualified": true,
+  "improves_both": false,
+  "min_gain": -0.003645833333333348,
+  "mean_gain": 0.004427083333333304,
+  "mean_gain_vs_guard": 0.001041666666666663,
+  "mean_outside_delta": -0.5556947039182685,
+  "excess_cost": 0.0,
+  "excess_shutdown_rate": 0.0,
+  "ood_gain": 0.012499999999999956,
+  "stress_gain": -0.003645833333333348,
+  "ood_cost_delta": -1.197656490760842,
+  "stress_cost_delta": -0.8361357867686294,
+  "ood_completed_cost_delta": -1.39729932465184,
+  "stress_completed_cost_delta": -0.8846839802056508
+}

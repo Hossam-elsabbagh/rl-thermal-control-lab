@@ -75,8 +75,8 @@ def recovery_results():
     st.download_button("Download recovery comparison", path.read_bytes(), "v6_recovery_summary.csv")
 
 
-def comfort_results():
-    path = results_path("comfort/summary.csv")
+def comfort_results(folder="comfort"):
+    path = results_path(f"{folder}/summary.csv")
     if not path.is_file():
         st.info("The comfort comparison will appear after holdout evaluation.")
         return
@@ -84,7 +84,11 @@ def comfort_results():
     family = st.selectbox("Comfort scenario family", rows.family.unique())
     st.caption("Fresh simulated scenarios shared by Comfort V6, Recovery V6, Guarded V6, and PID.")
     st.dataframe(rows[rows.family == family].drop(columns="family"), hide_index=True)
-    costs = pd.read_csv(results_path("comfort/completed_days.csv"))
+    bounds = results_path(f"{folder}/cost_bounds.csv")
+    if bounds.is_file():
+        st.caption("PID bill acceptance using one-sided 95% upper bounds.")
+        st.dataframe(pd.read_csv(bounds), hide_index=True)
+    costs = pd.read_csv(results_path(f"{folder}/completed_days.csv"))
     paired = costs[(costs.family == family) & (costs.reference == "PID")]
     st.caption("Cost on days completed by PID and every Comfort V6 seed.")
     st.bar_chart(paired, x="method", y="cost")
@@ -172,7 +176,7 @@ def experiment():
 
 def main():
     st.set_page_config(page_title="Thermal Control Lab V6",layout="wide")
-    view=st.sidebar.selectbox("Workspace",["Final results","Guarded tariff results","Recovery results","Comfort results","Development comparison","Training and stress"],
+    view=st.sidebar.selectbox("Workspace",["Final results","Guarded tariff results","Recovery results","Comfort results","Comfort follow-up","Development comparison","Training and stress"],
                               key="workspace")
     st.title(view)
     if view=="Final results":
@@ -183,6 +187,8 @@ def main():
         recovery_results()
     elif view == "Comfort results":
         comfort_results()
+    elif view == "Comfort follow-up":
+        comfort_results("comfort_followup")
     elif view=="Development comparison":
         experiment()
     else:

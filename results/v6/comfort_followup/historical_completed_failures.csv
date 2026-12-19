@@ -1,0 +1,122 @@
+family,method,kind,excursion,runs
+ood,Comfort V6,ambient_jump,>120 min,25
+ood,Comfort V6,cold_start,14.4–30 min,30
+ood,Comfort V6,cold_start,30–120 min,5
+ood,Comfort V6,cold_start,>120 min,20
+ood,Comfort V6,heat_pulse,30–120 min,10
+ood,Comfort V6,heat_pulse,>120 min,25
+ood,Comfort V6,high_capacity,30–120 min,5
+ood,Comfort V6,high_capacity,>120 min,5
+ood,Comfort V6,high_conductance,>120 min,45
+ood,Comfort V6,infeasible_load,>120 min,5
+ood,Comfort V6,low_capacity,14.4–30 min,1
+ood,Comfort V6,low_capacity,30–120 min,1
+ood,Comfort V6,low_capacity,>120 min,35
+ood,Comfort V6,sensor_dropout,30–120 min,15
+ood,Comfort V6,sensor_dropout,>120 min,45
+ood,Comfort V6,sensor_noise,14.4–30 min,5
+ood,Comfort V6,sensor_noise,30–120 min,20
+ood,Comfort V6,sensor_noise,>120 min,10
+ood,Comfort V6,stuck_sensor,14.4–30 min,1
+ood,Comfort V6,stuck_sensor,30–120 min,15
+ood,Comfort V6,stuck_sensor,>120 min,29
+ood,Comfort V6,unseen_weather,>120 min,10
+ood,Guarded V6,ambient_jump,>120 min,25
+ood,Guarded V6,cold_start,14.4–30 min,30
+ood,Guarded V6,cold_start,30–120 min,5
+ood,Guarded V6,cold_start,>120 min,20
+ood,Guarded V6,heat_pulse,30–120 min,10
+ood,Guarded V6,heat_pulse,>120 min,25
+ood,Guarded V6,high_capacity,30–120 min,5
+ood,Guarded V6,high_capacity,>120 min,5
+ood,Guarded V6,high_conductance,>120 min,45
+ood,Guarded V6,infeasible_load,>120 min,5
+ood,Guarded V6,low_capacity,30–120 min,2
+ood,Guarded V6,low_capacity,>120 min,38
+ood,Guarded V6,sensor_dropout,30–120 min,25
+ood,Guarded V6,sensor_dropout,>120 min,30
+ood,Guarded V6,sensor_noise,30–120 min,24
+ood,Guarded V6,sensor_noise,>120 min,11
+ood,Guarded V6,stuck_sensor,14.4–30 min,3
+ood,Guarded V6,stuck_sensor,30–120 min,7
+ood,Guarded V6,stuck_sensor,>120 min,25
+ood,Guarded V6,unseen_weather,>120 min,10
+ood,PID,ambient_jump,>120 min,5
+ood,PID,cold_start,14.4–30 min,6
+ood,PID,cold_start,30–120 min,1
+ood,PID,cold_start,>120 min,4
+ood,PID,heat_pulse,30–120 min,3
+ood,PID,heat_pulse,>120 min,4
+ood,PID,high_capacity,30–120 min,1
+ood,PID,high_capacity,>120 min,1
+ood,PID,high_conductance,>120 min,9
+ood,PID,infeasible_load,>120 min,1
+ood,PID,low_capacity,30–120 min,1
+ood,PID,low_capacity,>120 min,6
+ood,PID,sensor_dropout,30–120 min,5
+ood,PID,sensor_dropout,>120 min,6
+ood,PID,sensor_noise,14.4–30 min,1
+ood,PID,sensor_noise,30–120 min,2
+ood,PID,sensor_noise,>120 min,2
+ood,PID,stuck_sensor,30–120 min,4
+ood,PID,stuck_sensor,>120 min,4
+ood,PID,unseen_weather,>120 min,2
+ood,Recovery V6,ambient_jump,14.4–30 min,2
+ood,Recovery V6,ambient_jump,>120 min,25
+ood,Recovery V6,cold_start,14.4–30 min,30
+ood,Recovery V6,cold_start,30–120 min,5
+ood,Recovery V6,cold_start,>120 min,20
+ood,Recovery V6,heat_pulse,30–120 min,10
+ood,Recovery V6,heat_pulse,>120 min,25
+ood,Recovery V6,high_capacity,30–120 min,5
+ood,Recovery V6,high_capacity,>120 min,5
+ood,Recovery V6,high_conductance,>120 min,45
+ood,Recovery V6,infeasible_load,>120 min,5
+ood,Recovery V6,low_capacity,14.4–30 min,3
+ood,Recovery V6,low_capacity,30–120 min,6
+ood,Recovery V6,low_capacity,>120 min,35
+ood,Recovery V6,sensor_dropout,30–120 min,19
+ood,Recovery V6,sensor_dropout,>120 min,41
+ood,Recovery V6,sensor_noise,30–120 min,18
+ood,Recovery V6,sensor_noise,>120 min,17
+ood,Recovery V6,stuck_sensor,14.4–30 min,1
+ood,Recovery V6,stuck_sensor,30–120 min,4
+ood,Recovery V6,stuck_sensor,>120 min,40
+ood,Recovery V6,unseen_weather,>120 min,10
+randomized,Comfort V6,nominal,30–120 min,5
+randomized,Comfort V6,nominal,>120 min,10
+randomized,Guarded V6,nominal,30–120 min,5
+randomized,Guarded V6,nominal,>120 min,10
+randomized,PID,nominal,30–120 min,1
+randomized,PID,nominal,>120 min,2
+randomized,Recovery V6,nominal,30–120 min,5
+randomized,Recovery V6,nominal,>120 min,10
+robustness,Comfort V6,ambient_jump,>120 min,5
+robustness,Comfort V6,cold_start,14.4–30 min,15
+robustness,Comfort V6,heat_pulse,30–120 min,10
+robustness,Comfort V6,high_conductance,>120 min,5
+robustness,Comfort V6,sensor_dropout,30–120 min,10
+robustness,Comfort V6,stuck_sensor,30–120 min,8
+robustness,Comfort V6,stuck_sensor,>120 min,15
+robustness,Guarded V6,ambient_jump,>120 min,5
+robustness,Guarded V6,cold_start,14.4–30 min,15
+robustness,Guarded V6,heat_pulse,30–120 min,10
+robustness,Guarded V6,high_conductance,>120 min,5
+robustness,Guarded V6,sensor_dropout,14.4–30 min,1
+robustness,Guarded V6,stuck_sensor,30–120 min,16
+robustness,Guarded V6,stuck_sensor,>120 min,18
+robustness,PID,ambient_jump,>120 min,1
+robustness,PID,cold_start,14.4–30 min,3
+robustness,PID,heat_pulse,30–120 min,2
+robustness,PID,high_conductance,>120 min,1
+robustness,PID,stuck_sensor,30–120 min,2
+robustness,PID,stuck_sensor,>120 min,5
+robustness,Recovery V6,ambient_jump,>120 min,5
+robustness,Recovery V6,cold_start,14.4–30 min,15
+robustness,Recovery V6,heat_pulse,30–120 min,5
+robustness,Recovery V6,heat_pulse,>120 min,5
+robustness,Recovery V6,high_conductance,>120 min,5
+robustness,Recovery V6,sensor_dropout,30–120 min,10
+robustness,Recovery V6,stuck_sensor,14.4–30 min,8
+robustness,Recovery V6,stuck_sensor,30–120 min,15
+robustness,Recovery V6,stuck_sensor,>120 min,20
