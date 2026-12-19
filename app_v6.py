@@ -176,7 +176,7 @@ def experiment():
 
 def main():
     st.set_page_config(page_title="Thermal Control Lab V6",layout="wide")
-    view=st.sidebar.selectbox("Workspace",["Final results","Guarded tariff results","Recovery results","Comfort results","Comfort follow-up","Development comparison","Training and stress"],
+    view=st.sidebar.selectbox("Workspace",["Final results","Guarded tariff results","Recovery results","Comfort results","Comfort follow-up","Comfort parity experiment","Development comparison","Training and stress"],
                               key="workspace")
     st.title(view)
     if view=="Final results":
@@ -189,6 +189,8 @@ def main():
         comfort_results()
     elif view == "Comfort follow-up":
         comfort_results("comfort_followup")
+    elif view == "Comfort parity experiment":
+        comfort_results("comfort_parity")
     elif view=="Development comparison":
         experiment()
     else:

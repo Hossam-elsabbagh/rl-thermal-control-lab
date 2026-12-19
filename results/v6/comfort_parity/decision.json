@@ -1,0 +1,19 @@
+{
+  "candidate": "Comfort Parity",
+  "qualified": false,
+  "parity": false,
+  "min_vs_pid": -0.0078125,
+  "improves_both": false,
+  "min_gain": 0.0,
+  "mean_gain": 0.002864583333333337,
+  "mean_gain_vs_guard": 0.005729166666666674,
+  "mean_outside_delta": -0.6509139183509216,
+  "excess_cost": 0.4940530737061479,
+  "excess_shutdown_rate": 0.0,
+  "ood_gain": 0.005729166666666674,
+  "stress_gain": 0.0,
+  "ood_cost_delta": -0.322395607973867,
+  "stress_cost_delta": -0.4423122047786521,
+  "ood_completed_cost_delta": -0.46796513579599974,
+  "stress_completed_cost_delta": -0.4677665811405731
+}
