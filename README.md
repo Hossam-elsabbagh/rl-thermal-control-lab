@@ -8,6 +8,11 @@ oracle MPC, and archived V4 references. See the
 [sealed results](results/v6/final/results.md), [experiment guide](docs/V6_Experiments.md)
 and [purity contract](docs/V6_Purity.md).
 
+The V6 dashboard also compares the released tariff policy with **Guarded V6**,
+which adds sensor-based feedback and limits the learned correction near the
+comfort boundary. The [delivery report](results/v6/delivery/README.md) covers
+the fresh holdout, completed-day costs, and remaining deployment limits.
+
 ## Constrained GRU-PPO tariff study
 
 On 320 new simulated days, the hybrid reduced nominal cost by 4.00% versus the

@@ -1,0 +1,66 @@
+{
+  "chosen": "pid_light",
+  "config": {
+    "kp": 0.35,
+    "ki": 0.5,
+    "authority": 0.1,
+    "edge": 0.5,
+    "setback": 0.15,
+    "recovery": 0.15,
+    "tracking": true
+  },
+  "ranking": [
+    {
+      "candidate": "pid_light",
+      "score": 3.940920837390015
+    },
+    {
+      "candidate": "pid_moderate",
+      "score": 3.356777959935224
+    },
+    {
+      "candidate": "pid_economy",
+      "score": 2.8189240331301932
+    },
+    {
+      "candidate": "pid_recovery",
+      "score": 2.098076589318487
+    },
+    {
+      "candidate": "pid_damped",
+      "score": 1.96840058152139
+    },
+    {
+      "candidate": "center",
+      "score": -3.0892568063236503
+    },
+    {
+      "candidate": "tight",
+      "score": -7.524350244771195
+    },
+    {
+      "candidate": "balanced",
+      "score": -7.615699496743772
+    },
+    {
+      "candidate": "soft",
+      "score": -10.487796329130104
+    },
+    {
+      "candidate": "setback",
+      "score": -14.023354091290114
+    },
+    {
+      "candidate": "economy",
+      "score": -30.515041831533697
+    },
+    {
+      "candidate": "strong_setback",
+      "score": -33.17847787493933
+    }
+  ],
+  "controller_sha256": "08511d769bb0717ba6f78d4851f6c9ec358053065e026dd0d5f6c579545d8f3c",
+  "protocol_sha256": "6b31f6fe69cd3c34e661b33702475ed9e37271799b4ae038c59a9a3ffbdc0f4b",
+  "selection_split": "V6 validation A",
+  "actor_training": "unchanged"
+}

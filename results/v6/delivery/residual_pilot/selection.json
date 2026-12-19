@@ -1,0 +1,44 @@
+{
+  "chosen": "center",
+  "config": {
+    "kp": 0.65,
+    "ki": 1.2,
+    "authority": 0.22,
+    "edge": 0.8,
+    "setback": 0.0
+  },
+  "ranking": [
+    {
+      "candidate": "center",
+      "score": -6.50175680632365
+    },
+    {
+      "candidate": "balanced",
+      "score": -10.165699496743771
+    },
+    {
+      "candidate": "tight",
+      "score": -10.243100244771195
+    },
+    {
+      "candidate": "soft",
+      "score": -11.275296329130104
+    },
+    {
+      "candidate": "setback",
+      "score": -14.810854091290114
+    },
+    {
+      "candidate": "economy",
+      "score": -25.527541831533696
+    },
+    {
+      "candidate": "strong_setback",
+      "score": -27.909727874939335
+    }
+  ],
+  "controller_sha256": "cbe5891902d5782bd22e5366eaa38b55b65b1bf698eb1f33cf5bf0a63f49a37e",
+  "protocol_sha256": "4325ba90dc9bacb65cac3d25155d4db07ecedb7f7ceb8cd5f475d084ce42ff17",
+  "selection_split": "V6 validation A",
+  "actor_training": "unchanged"
+}

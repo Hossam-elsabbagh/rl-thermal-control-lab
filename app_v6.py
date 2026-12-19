@@ -7,6 +7,7 @@ import torch
 
 from pure_v6.data import RESULTS,MODELS,load
 from pure_v6.evaluation import evaluate,load_actor
+from scripts.guarded_control_v6 import GuardConfig, GuardedActor
 
 
 def results_path(path):
@@ -40,6 +41,22 @@ def release():
     st.download_button("Download full result table",summary.read_bytes(),"v6_summary.csv")
 
 
+def guarded_results():
+    path = results_path("delivery/holdout_summary.csv")
+    if not path.is_file():
+        st.info("The guarded controller comparison will appear after holdout evaluation.")
+        return
+    st.caption("Fresh simulated holdout. Guarded V6 combines the released policy with feedback control.")
+    data = pd.read_csv(path)
+    family = st.selectbox("Scenario family", data.family.unique())
+    st.dataframe(data[data.family == family].drop(columns="family"), hide_index=True)
+    completed = results_path("delivery/holdout_completed_days.csv")
+    st.caption("Completed-day costs on scenarios completed by every controller and seed.")
+    costs = pd.read_csv(completed)
+    st.bar_chart(costs[costs.family == family], x="method", y="cost")
+    st.download_button("Download guarded comparison", path.read_bytes(), "v6_guarded_summary.csv")
+
+
 def experiment():
     torch.set_num_threads(1)
     task=st.selectbox("Task",["goal","tariff"],key="development_task")
@@ -52,23 +69,32 @@ def experiment():
     cases=load(family,"b")
     case=st.selectbox("Scenario",list(range(len(cases))),format_func=lambda i:cases[i].identifier,
                       key="development_scenario")
-    model=st.selectbox("Controller",["Tier A","PID","V4 structured"]+
-                       ([] if task=="goal" else ["Nominal MPC","Oracle MPC","V4 hybrid"]),
-                       key="development_controller")
+    options = ["Tier A", "PID", "V4 structured"]
+    guard_path = results_path("delivery/selection.json")
+    if task == "tariff":
+        options.extend(["Nominal MPC", "Oracle MPC", "V4 hybrid"])
+        if guard_path.is_file():
+            options.append("Guarded V6")
+    model = st.selectbox("Controller", options, key="development_controller")
     supervisor=st.checkbox("Supervisor enabled")
     st.caption("This comparison uses validation B. Commands stay inside the simulator.")
     if model=="V4 hybrid":
         st.info("Archived weights and a hand-written control loop with the V6 causal forecast.")
     elif model=="Oracle MPC":
         st.info("Privileged equipment parameters are available to the oracle.")
+    elif model == "Guarded V6":
+        st.info("The V6 policy supplies a bounded correction to sensor-based feedback.")
     if st.button("Run paired simulation"):
         reports=[]
         traces=[]
         for label in dict.fromkeys([model,"PID"]):
             args={}
-            if label=="Tier A":
+            if label in ("Tier A", "Guarded V6"):
                 best=json.loads(outcome.read_text())["winner"]
                 actor,r,seed=load_actor(MODELS/"confirm"/best/"7001.pt")
+                if label == "Guarded V6":
+                    config = GuardConfig(**json.loads(guard_path.read_text())["config"])
+                    actor = GuardedActor(actor, r.forecast, config)
                 args=dict(actor=actor,recipe=r,seed=seed)
             elif label=="V4 hybrid":
                 args={"seed":7001}
@@ -96,11 +122,13 @@ def experiment():
 
 def main():
     st.set_page_config(page_title="Thermal Control Lab V6",layout="wide")
-    view=st.sidebar.selectbox("Workspace",["Final results","Development comparison","Training and stress"],
+    view=st.sidebar.selectbox("Workspace",["Final results","Guarded tariff results","Development comparison","Training and stress"],
                               key="workspace")
     st.title(view)
     if view=="Final results":
         release()
+    elif view == "Guarded tariff results":
+        guarded_results()
     elif view=="Development comparison":
         experiment()
     else:
