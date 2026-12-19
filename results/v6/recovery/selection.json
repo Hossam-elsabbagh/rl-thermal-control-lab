@@ -1,0 +1,57 @@
+{
+  "chosen": "recover_medium",
+  "passes_development_budget": true,
+  "config": {
+    "setback": 0.45,
+    "recovery": 0.25,
+    "residual": 0.08,
+    "prediction": 0.8,
+    "recenter": 2.4,
+    "hold_only": false
+  },
+  "validation_ranking": [
+    {
+      "candidate": "recover_medium",
+      "cost_qualified": true,
+      "maximum_cost_over_pid": 0.0,
+      "score": 0.5739369946474304,
+      "ood_cost_delta": -0.49442802855843127,
+      "stress_cost_delta": -1.2020242801984509,
+      "ood_complete_delta": -0.42403548999379836,
+      "stress_complete_delta": -1.2668904893691817
+    },
+    {
+      "candidate": "recover_strong",
+      "cost_qualified": true,
+      "maximum_cost_over_pid": 0.0,
+      "score": 0.7575699258199614,
+      "ood_cost_delta": -0.7101936268186648,
+      "stress_cost_delta": -1.509676944500363,
+      "ood_complete_delta": -0.6288934625594464,
+      "stress_complete_delta": -1.5913396777578441
+    },
+    {
+      "candidate": "recover_fast",
+      "cost_qualified": true,
+      "maximum_cost_over_pid": 0.0,
+      "score": 0.9575334789413463,
+      "ood_cost_delta": -0.3041358665487195,
+      "stress_cost_delta": -1.3285239258243635,
+      "ood_complete_delta": -0.1901638613163641,
+      "stress_complete_delta": -1.3955680901489913
+    },
+    {
+      "candidate": "recover_light",
+      "cost_qualified": false,
+      "maximum_cost_over_pid": 0.12128550267440374,
+      "score": 0.7839826895310216,
+      "ood_cost_delta": 0.0433312668429906,
+      "stress_cost_delta": -0.5541859011100456,
+      "ood_complete_delta": 0.12128550267440374,
+      "stress_complete_delta": -0.575141769054909
+    }
+  ],
+  "controller_sha256": "0f5bacd45534ae727322266cc8606999893c40169c507327346e1ddd14f34de3",
+  "protocol_sha256": "a71b10ecb8e933eb579a8b353828fab037bd14186dfa5720e5fcaa91e6e24876",
+  "holdout_sha256": "3e6c774428a1e352fc0f2aa2f940de5f686c6e4467ffa34373d639f6eaad32fa"
+}

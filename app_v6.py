@@ -8,6 +8,7 @@ import torch
 from pure_v6.data import RESULTS,MODELS,load
 from pure_v6.evaluation import evaluate,load_actor
 from scripts.guarded_control_v6 import GuardConfig, GuardedActor
+from scripts.recovery_control_v6 import RecoveryActor, RecoveryConfig
 
 
 def results_path(path):
@@ -57,6 +58,22 @@ def guarded_results():
     st.download_button("Download guarded comparison", path.read_bytes(), "v6_guarded_summary.csv")
 
 
+def recovery_results():
+    path = results_path("recovery/summary.csv")
+    if not path.is_file():
+        st.info("The recovery comparison will appear after holdout evaluation.")
+        return
+    data = pd.read_csv(path)
+    family = st.selectbox("Recovery scenario family", data.family.unique())
+    st.caption("Fresh simulated holdout with the same scenarios for Recovery V6, Guarded V6, Pure V6 and PID.")
+    st.dataframe(data[data.family == family].drop(columns="family"), hide_index=True)
+    costs = pd.read_csv(results_path("recovery/completed_days.csv"))
+    paired = costs[(costs.family == family) & (costs.reference == "PID")]
+    st.caption("Cost on days completed by PID and every Recovery V6 seed.")
+    st.bar_chart(paired, x="method", y="cost")
+    st.download_button("Download recovery comparison", path.read_bytes(), "v6_recovery_summary.csv")
+
+
 def experiment():
     torch.set_num_threads(1)
     task=st.selectbox("Task",["goal","tariff"],key="development_task")
@@ -71,10 +88,13 @@ def experiment():
                       key="development_scenario")
     options = ["Tier A", "PID", "V4 structured"]
     guard_path = results_path("delivery/selection.json")
+    recovery_path = results_path("recovery/selection.json")
     if task == "tariff":
         options.extend(["Nominal MPC", "Oracle MPC", "V4 hybrid"])
         if guard_path.is_file():
             options.append("Guarded V6")
+        if recovery_path.is_file():
+            options.append("Recovery V6")
     model = st.selectbox("Controller", options, key="development_controller")
     supervisor=st.checkbox("Supervisor enabled")
     st.caption("This comparison uses validation B. Commands stay inside the simulator.")
@@ -84,17 +104,22 @@ def experiment():
         st.info("Privileged equipment parameters are available to the oracle.")
     elif model == "Guarded V6":
         st.info("The V6 policy supplies a bounded correction to sensor-based feedback.")
+    elif model == "Recovery V6":
+        st.info("An adaptive temperature estimate supports feedback when sensor readings stick or drop out.")
     if st.button("Run paired simulation"):
         reports=[]
         traces=[]
         for label in dict.fromkeys([model,"PID"]):
             args={}
-            if label in ("Tier A", "Guarded V6"):
+            if label in ("Tier A", "Guarded V6", "Recovery V6"):
                 best=json.loads(outcome.read_text())["winner"]
                 actor,r,seed=load_actor(MODELS/"confirm"/best/"7001.pt")
                 if label == "Guarded V6":
                     config = GuardConfig(**json.loads(guard_path.read_text())["config"])
                     actor = GuardedActor(actor, r.forecast, config)
+                elif label == "Recovery V6":
+                    config = RecoveryConfig(**json.loads(recovery_path.read_text())["config"])
+                    actor = RecoveryActor(actor, r.forecast, config)
                 args=dict(actor=actor,recipe=r,seed=seed)
             elif label=="V4 hybrid":
                 args={"seed":7001}
@@ -122,13 +147,15 @@ def experiment():
 
 def main():
     st.set_page_config(page_title="Thermal Control Lab V6",layout="wide")
-    view=st.sidebar.selectbox("Workspace",["Final results","Guarded tariff results","Development comparison","Training and stress"],
+    view=st.sidebar.selectbox("Workspace",["Final results","Guarded tariff results","Recovery results","Development comparison","Training and stress"],
                               key="workspace")
     st.title(view)
     if view=="Final results":
         release()
     elif view == "Guarded tariff results":
         guarded_results()
+    elif view == "Recovery results":
+        recovery_results()
     elif view=="Development comparison":
         experiment()
     else:

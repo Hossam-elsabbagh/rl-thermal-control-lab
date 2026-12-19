@@ -13,6 +13,10 @@ which adds sensor-based feedback and limits the learned correction near the
 comfort boundary. The [delivery report](results/v6/delivery/README.md) covers
 the fresh holdout, completed-day costs, and remaining deployment limits.
 
+**Recovery V6** extends the tariff comparison with an adaptive temperature
+estimate during sensor faults. The [recovery report](results/v6/recovery/README.md)
+compares shutdowns, comfort, and PID cost on a separate fresh holdout.
+
 ## Constrained GRU-PPO tariff study
 
 On 320 new simulated days, the hybrid reduced nominal cost by 4.00% versus the
