@@ -17,6 +17,10 @@ the fresh holdout, completed-day costs, and remaining deployment limits.
 estimate during sensor faults. The [recovery report](results/v6/recovery/README.md)
 compares shutdowns, comfort, and PID cost on a separate fresh holdout.
 
+**Comfort V6** adds projected temperature drift and filtered recovery. Its
+[comfort report](results/v6/comfort/README.md) compares success, shutdowns,
+and completed-day cost with Guarded V6, Recovery V6, and PID.
+
 ## Constrained GRU-PPO tariff study
 
 On 320 new simulated days, the hybrid reduced nominal cost by 4.00% versus the

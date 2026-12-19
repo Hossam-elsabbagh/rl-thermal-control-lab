@@ -1,0 +1,35 @@
+{
+  "chosen": "balanced",
+  "config": {
+    "setback": 0.32,
+    "lead": 2.0,
+    "correction": 0.38,
+    "boundary": 1.15,
+    "model_mix": 0.3,
+    "fault_mix": 0.55,
+    "filter_weight": 0.3,
+    "residual": 0.06
+  },
+  "validation_decision": {
+    "candidate": "balanced",
+    "qualified": true,
+    "improves_both": true,
+    "min_gain": 0.010000000000000009,
+    "mean_gain": 0.012500000000000011,
+    "mean_gain_vs_guard": -0.006249999999999978,
+    "mean_outside_delta": -1.2083029350700034,
+    "excess_cost": 0.0,
+    "excess_shutdown_rate": 0.0,
+    "ood_gain": 0.015000000000000013,
+    "stress_gain": 0.010000000000000009,
+    "ood_cost_delta": -0.7277166419047632,
+    "stress_cost_delta": -1.0036709477593106,
+    "ood_completed_cost_delta": -0.7180455200524989,
+    "stress_completed_cost_delta": -1.0641477316545078
+  },
+  "hashes": {
+    "controller": "6e5c695b173b73ac675927150784520c0acebf7d95c2485818bab0e11e19b4ae",
+    "protocol": "b36414db342831eac0e10cf3dd908e6346616fcd4f1f76c173baaabbc292a56f",
+    "holdout": "c6c4447d0fe616412c088cef7efda9c75687171f4baaaa1a4865600e2cf5f832"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "candidate": "Comfort V6",
+  "qualified": true,
+  "improves_both": true,
+  "min_gain": 0.009375000000000022,
+  "mean_gain": 0.015104166666666696,
+  "mean_gain_vs_guard": -0.005208333333333315,
+  "mean_outside_delta": -3.859627816661085,
+  "excess_cost": 0.0,
+  "excess_shutdown_rate": 0.0,
+  "ood_gain": 0.009375000000000022,
+  "stress_gain": 0.02083333333333337,
+  "ood_cost_delta": -0.3852161623082466,
+  "stress_cost_delta": -0.9652993415599056,
+  "ood_completed_cost_delta": -0.355714079189255,
+  "stress_completed_cost_delta": -1.0152943521340845
+}

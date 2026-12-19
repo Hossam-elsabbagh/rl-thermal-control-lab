@@ -1,0 +1,206 @@
+"""Select a V6 comfort controller under shutdown and PID bill constraints."""
+
+import argparse
+from dataclasses import asdict, replace
+import gzip
+import json
+
+import pandas as pd
+import torch
+
+from environment.batch_v4 import Bank
+from pure_v6.data import ROOT, load
+from pure_v6.evaluation import evaluate
+from scripts.compare_guard_v6 import compare, released_actors, source_hash, summarize
+from scripts.compare_recovery_v6 import OUT as RECOVERY_OUT, guard_config, paired_completed, replay
+from scripts.comfort_control_v6 import ComfortActor, ComfortConfig
+from scripts.recovery_control_v6 import RecoveryConfig
+from scripts.v4_data import decode, distinct, generate_cases, identifiers, sha, write
+from scripts.v4_residual_audit import physical_bounds
+
+
+OUT = ROOT / "results/v6/comfort"
+FAMILIES = ("ood", "robustness", "randomized", "test")
+PRIORITY = FAMILIES[:2]
+CANDIDATE = "Comfort V6"
+GRID = {
+    "balanced": ComfortConfig(),
+    "center": ComfortConfig(.12, fault_mix=.30),
+    "stable": ComfortConfig(.23, correction=.24, filter_weight=.52, fault_mix=.22),
+    "fast": ComfortConfig(.30, lead=2.8, correction=.48, boundary=1.0),
+    "fault_first": ComfortConfig(.25, model_mix=.14, fault_mix=.29, filter_weight=.45),
+    "model_first": ComfortConfig(.32, lead=2.2, model_mix=.58, fault_mix=.75),
+    "early_reserve": ComfortConfig(.35, correction=.46, boundary=.83, fault_mix=.35),
+    "soft_reserve": ComfortConfig(.38, lead=2.3, correction=.30, boundary=.92, fault_mix=.20),
+    "economic": ComfortConfig(.52, lead=1.7, correction=.43, boundary=.97, fault_mix=.35),
+    "quiet": ComfortConfig(.40, lead=1.35, correction=.30, model_mix=.25,
+                           fault_mix=.20, filter_weight=.60, residual=.035),
+}
+
+
+def manifest():
+    path = OUT / "holdout.json"
+    if path.is_file():
+        return json.loads(path.read_text())
+    records = {}
+    for index, family in enumerate(FAMILIES):
+        count = 192 if family in PRIORITY else 96
+        cases = list(generate_cases(family, 7_180_000 + index * 10_000, count))
+        if family in PRIORITY:
+            for i in range(7, len(cases), 13):
+                cases[i] = replace(cases[i], kind="stuck_sensor")
+        rows = [asdict(case) for case in cases]
+        payload = gzip.compress(json.dumps(rows, separators=(",", ":")).encode(), mtime=0)
+        target = ROOT / "data" / f"{family}_comfort_v6" / "cases.json.gz"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as stream:
+            stream.write(payload)
+        records[family] = {"path": target.relative_to(ROOT).as_posix(), "sha256": sha(payload),
+                           "identities": identifiers(rows)}
+    groups = {f"comfort/{name}": rec["identities"] for name, rec in records.items()}
+    for name in ("v4/split_manifest.json", "v6/split_manifest.json", "v6/delivery/holdout.json",
+                 "v6/recovery/holdout.json"):
+        other = json.loads((ROOT / "results" / name).read_text())
+        groups.update({f"{name}/{key}": rec["identities"] for key, rec in other.items()})
+    distinct(groups)
+    write(path, records)
+    return records
+
+
+def previous_configs():
+    settings = json.loads((RECOVERY_OUT / "selection.json").read_text())["config"]
+    return {"PID": None, "Guarded V6": guard_config(), "Recovery V6": RecoveryConfig(**settings)}
+
+
+def trial(cases, family, method, actors, config):
+    if not isinstance(config, ComfortConfig):
+        return replay(cases, family, method, actors, config)
+    return pd.concat([
+        evaluate(cases, "tariff", method, family, seed=seed, recipe=recipe,
+                 actor=ComfortActor(actor, recipe.forecast, config))[0]
+        for actor, recipe, seed in actors
+    ], ignore_index=True)
+
+
+def score(rows, methods):
+    stats = summarize(rows).set_index(["method", "family"])
+    pid, prior, guard = (stats.loc[name].loc[list(PRIORITY)] for name in
+                        ("PID", "Recovery V6", "Guarded V6"))
+    ranked = []
+    for method in methods:
+        point = stats.loc[method].loc[list(PRIORITY)]
+        complete = summarize(paired_completed(rows, method, "PID")).set_index(["method", "family"]).cost
+        gain = point.success - prior.success
+        gain_guard = point.success - guard.success
+        stops = point.catastrophic - pd.concat([prior.catastrophic, guard.catastrophic], axis=1).min(axis=1)
+        cost = point.cost - pid.cost
+        complete_cost = complete.loc[method] - complete.loc["PID"]
+        excess_cost = max(0., cost.max(), complete_cost.max())
+        excess_stops = max(0., stops.max())
+        qualified = excess_cost <= 1e-9 and excess_stops <= 1e-9
+        ranked.append(dict(candidate=method, qualified=bool(qualified),
+                           improves_both=bool((gain > 0).all()),
+                           min_gain=float(gain.min()), mean_gain=float(gain.mean()),
+                           mean_gain_vs_guard=float(gain_guard.mean()),
+                           mean_outside_delta=float((point.outside - prior.outside).mean()),
+                           excess_cost=float(excess_cost), excess_shutdown_rate=float(excess_stops),
+                           ood_gain=float(gain["ood"]), stress_gain=float(gain["robustness"]),
+                           ood_cost_delta=float(cost["ood"]), stress_cost_delta=float(cost["robustness"]),
+                           ood_completed_cost_delta=float(complete_cost["ood"]),
+                           stress_completed_cost_delta=float(complete_cost["robustness"])))
+    # Require both budgets. Maximize the weaker family improvement first.
+    return sorted(ranked, key=lambda row: (not row["qualified"], row["excess_shutdown_rate"], row["excess_cost"],
+                                          -row["min_gain"], -row["mean_gain"],
+                                          row["mean_outside_delta"], row["candidate"]))
+
+
+def hashes():
+    return {name: source_hash(path) for name, path in {
+        "controller": ROOT / "scripts/comfort_control_v6.py",
+        "protocol": ROOT / "scripts/compare_comfort_v6.py",
+        "holdout": OUT / "holdout.json",
+    }.items()}
+
+
+def select():
+    manifest()
+    path = OUT / "selection.json"
+    if path.exists():
+        raise FileExistsError(path)
+    actors, references = released_actors(), previous_configs()
+    candidates = GRID
+    for stage, count in (("a", 2), ("b", len(actors))):
+        result = []
+        for family in PRIORITY:
+            cases = load(family, stage)
+            for method, config in (references | candidates).items():
+                result.append(trial(cases, family, method, actors[:count], config))
+            print(f"Completed validation {stage.upper()}: {family}", flush=True)
+        rows = pd.concat(result, ignore_index=True)
+        ranked = score(rows, candidates)
+        summarize(rows).to_csv(OUT / f"validation_{stage}.csv", index=False)
+        pd.DataFrame(ranked).to_csv(OUT / f"rank_{stage}.csv", index=False)
+        if stage == "a":
+            candidates = {row["candidate"]: GRID[row["candidate"]] for row in ranked[:5]}
+    selected = ranked[0]
+    write(path, {"chosen": selected["candidate"], "config": asdict(GRID[selected["candidate"]]),
+                 "validation_decision": selected, "hashes": hashes()})
+    print(f"Locked {selected['candidate']}", flush=True)
+
+
+def paired(frame):
+    # The delivery comparison helper uses Guarded V6 as its focal label.
+    tagged = frame.assign(method=frame.method.replace({"Guarded V6": "Original guard", CANDIDATE: "Guarded V6"}))
+    return compare(tagged).replace({"Original guard": "Guarded V6"})
+
+
+def assess():
+    selected = json.loads((OUT / "selection.json").read_text())
+    if hashes() != selected["hashes"]:
+        raise ValueError("The locked inputs changed")
+    records = manifest()
+    actors = released_actors()
+    configs = previous_configs() | {CANDIDATE: ComfortConfig(**selected["config"])}
+    with (OUT / "holdout.started").open("x", encoding="utf8") as marker:
+        marker.write(f"Locked {selected['chosen']} before reading the holdout\n")
+    results = []
+    for family, record in records.items():
+        blob = (ROOT / record["path"]).read_bytes()
+        if sha(blob) != record["sha256"]:
+            raise ValueError(f"Holdout changed: {family}")
+        cases = decode(blob)
+        bounds = physical_bounds(Bank(cases)).drop(columns="kind")
+        for method, config in configs.items():
+            results.append(trial(cases, family, method, actors, config).merge(bounds, on="scenario"))
+        print(f"Evaluated holdout: {family}", flush=True)
+    frame = pd.concat(results, ignore_index=True)
+    frame["uncertified_shutdown"] = frame.catastrophic & ~frame.forced_shutdown
+    with (OUT / "episodes.csv.gz").open("xb") as stream:
+        stream.write(gzip.compress(frame.to_csv(index=False).encode(), mtime=0))
+    summarize(frame).to_csv(OUT / "summary.csv", index=False)
+    paired(frame).to_csv(OUT / "paired.csv", index=False)
+    comparison = pd.concat([summarize(paired_completed(frame, CANDIDATE, ref)).assign(reference=ref)
+                            for ref in configs if ref != CANDIDATE], ignore_index=True)
+    comparison.to_csv(OUT / "completed_days.csv", index=False)
+    write(OUT / "decision.json", score(frame[frame.family.isin(PRIORITY)], [CANDIDATE])[0])
+    frame.groupby(["family", "method", "seed"], as_index=False).agg(
+        success=("success", "mean"), cost=("cost", "mean"), outside=("outside", "mean"),
+        shutdowns=("catastrophic", "sum"), uncertified_shutdowns=("uncertified_shutdown", "sum")
+    ).to_csv(OUT / "per_seed.csv", index=False)
+    frame.groupby(["family", "method", "kind"], as_index=False).agg(
+        episodes=("scenario", "size"), success=("success", "mean"),
+        outside=("outside", "mean"), shutdowns=("catastrophic", "sum"),
+        forced=("forced_shutdown", "sum"), cost=("cost", "mean")
+    ).to_csv(OUT / "by_stress.csv", index=False)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage", choices=("select", "holdout"))
+    args = parser.parse_args()
+    torch.set_num_threads(1)
+    (select if args.stage == "select" else assess)()
+
+
+if __name__ == "__main__":
+    main()
